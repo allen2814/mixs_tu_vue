@@ -38,6 +38,7 @@ declare module 'vue-router' {
     hideTab?: boolean;
     // Never show in menu
     hideMenu?: boolean;
+    hidden?: boolean;
     isLink?: boolean;
     // only build for Menu
     ignoreRoute?: boolean;
