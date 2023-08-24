@@ -5,7 +5,7 @@ import { ErrorMessageMode } from '/#/axios';
 
 enum Api {
   Login = '/system/login',
-  Logout = '/logout',
+  Logout = '/system/logout',
   GetUserInfo = '/system/getUserInfo',
   GetPermCode = '/system/getPermCode',
   TestRetry = '/testRetry',
@@ -38,7 +38,7 @@ export function getPermCode() {
 }
 
 export function doLogout() {
-  return defHttp.get({ url: Api.Logout });
+  return defHttp.post({ url: Api.Logout });
 }
 
 export function testRetry() {
