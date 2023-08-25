@@ -3,7 +3,7 @@ import { defHttp } from '/@/utils/http/axios';
 import { UploadFileParams } from '/#/axios';
 import { useGlobSetting } from '/@/hooks/setting';
 
-const { uploadUrl = '' } = useGlobSetting();
+const { uploadUrl = '', uploadImage = '' } = useGlobSetting();
 
 /**
  * @description: Upload interface
@@ -15,6 +15,19 @@ export function uploadApi(
   return defHttp.uploadFile<UploadApiResult>(
     {
       url: uploadUrl,
+      onUploadProgress,
+    },
+    params,
+  );
+}
+
+export function uploadImgApi(
+  params: UploadFileParams,
+  onUploadProgress: (progressEvent: ProgressEvent) => void,
+) {
+  return defHttp.uploadFile<UploadApiResult>(
+    {
+      url: uploadImage,
       onUploadProgress,
     },
     params,

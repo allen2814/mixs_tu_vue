@@ -143,6 +143,7 @@ export interface GlobConfig {
   apiUrl: string;
   // Upload url
   uploadUrl?: string;
+  uploadImage?: string;
   //  Service interface url prefix
   urlPrefix?: string;
   // Project abbreviation
@@ -157,4 +158,5 @@ export interface GlobEnvConfig {
   VITE_GLOB_API_URL_PREFIX?: string;
   // Upload url
   VITE_GLOB_UPLOAD_URL?: string;
+  VITE_GLOB_IMAGE_UPLOAD_URL?: string;
 }

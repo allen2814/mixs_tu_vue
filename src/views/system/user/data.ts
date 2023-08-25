@@ -1,11 +1,10 @@
-import { getAllRoleList, isAccountExist } from '/@/api/demo/system';
+import { getAllRoleList} from '/@/api/demo/system';
 import { BasicColumn, FormSchema } from '/@/components/Table';
 
 export const columns: BasicColumn[] = [
   {
     title: '头像',
     dataIndex: 'avatar',
-    width: 120,
   },
   {
     title: '用户名',
@@ -25,12 +24,11 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '状态',
-    dataIndex: 'statuss',
+    dataIndex: 'status',
   },
   {
     title: '创建时间',
     dataIndex: 'created_at',
-    width: 180,
   },
 ];
 
@@ -51,38 +49,26 @@ export const searchFormSchema: FormSchema[] = [
 
 export const accountFormSchema: FormSchema[] = [
   {
-    field: 'account',
-    label: '用户名',
-    component: 'Input',
-    helpMessage: ['本字段演示异步验证', '不能输入带有admin的用户名'],
-    rules: [
-      {
-        required: true,
-        message: '请输入用户名',
-      },
-      {
-        validator(_, value) {
-          return new Promise((resolve, reject) => {
-            isAccountExist(value)
-              .then(() => resolve())
-              .catch((err) => {
-                reject(err.message || '验证失败');
-              });
-          });
-        },
-      },
-    ],
+    field: 'avatar',
+    label: '头像',
+    component: 'Upload',
+    required: true,
+    //slot: 'avatar',
   },
   {
-    field: 'pwd',
+    field: 'username',
+    label: '用户名',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'password',
     label: '密码',
     component: 'InputPassword',
-    required: true,
-    ifShow: false,
   },
   {
     label: '角色',
-    field: 'role',
+    field: 'user_type',
     component: 'ApiSelect',
     componentProps: {
       api: getAllRoleList,

@@ -1,44 +1,60 @@
 <template>
-  <div>
-    <PageWrapper dense contentFullHeight fixedHeight contentClass="flex">
-      <DeptTree class="w-1/4 xl:w-1/5" @select="handleSelect" />
-      <BasicTable @register="registerTable" class="w-3/4 xl:w-4/5" :searchInfo="searchInfo">
-        <template #toolbar>
-          <a-button type="primary" @click="handleCreate">新增账号</a-button>
+  <PageWrapper dense contentFullHeight fixedHeight contentClass="flex">
+    <DeptTree class="w-1/4 xl:w-1/5" @select="handleSelect" />
+    <BasicTable @register="registerTable" class="w-3/4 xl:w-4/5" :searchInfo="searchInfo">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate">新增账号</a-button>
+      </template>
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'avatar'">
+          <Avatar :src="record.avatar || 'avatar.png'" />
         </template>
-        <template #bodyCell="{ column, record }">
-          <template v-if="column.key === 'avatar'">
-            <Avatar :src="record.avatar || 'avatar.png'" />
-          </template>
-          <template v-else-if="column.key === 'status'">
-            <Switch checkedValue="1" unCheckedValue="2" checked="1" />
-          </template>
-          <template v-if="column.key === 'action'">
-            <TableAction
-              :actions="[
-                {
-                  icon: 'clarity:note-edit-line',
-                  tooltip: '编辑用户资料',
-                  onClick: handleEdit.bind(null, record),
-                },
-                {
-                  icon: 'ant-design:delete-outlined',
-                  color: 'error',
-                  tooltip: '删除此账号',
-                  popConfirm: {
-                    title: '是否确认删除',
-                    placement: 'left',
-                    confirm: handleDelete.bind(null, record),
-                  },
-                },
-              ]"
-            />
-          </template>
+        <template v-else-if="column.key === 'status'">
+          <Switch
+            checkedValue="1"
+            unCheckedValue="2"
+            :checked="record.status === 1"
+            @change="changeStatus($event, record.id)"
+          />
         </template>
-      </BasicTable>
-      <AccountModal @register="registerModal" @success="handleSuccess" />
-    </PageWrapper>
-  </div>
+        <template v-if="column.key === 'action'">
+          <TableAction
+            :actions="[
+              {
+                label: '编辑',
+                icon: 'clarity:note-edit-line',
+                tooltip: '编辑用户资料',
+                onClick: handleEdit.bind(null, record),
+              },
+              {
+                label: '删除',
+                icon: 'ant-design:delete-outlined',
+                color: 'error',
+                tooltip: '删除此账号',
+                popConfirm: {
+                  title: '是否确认删除',
+                  placement: 'left',
+                  confirm: handleDelete.bind(null, record),
+                },
+              },
+            ]"
+            :dropDownActions="[
+              {
+                label: '更新缓存',
+              },
+              {
+                label: '重置密码',
+              },
+              {
+                label: '设置首页',
+              },
+            ]"
+          />
+        </template>
+      </template>
+    </BasicTable>
+    <AccountModal @register="registerModal" @success="handleSuccess" />
+  </PageWrapper>
 </template>
 <script lang="ts" setup>
   import { reactive } from 'vue';
@@ -51,7 +67,7 @@
   import { useModal } from '/@/components/Modal';
   import AccountModal from './AccountModal.vue';
 
-  import { columns, searchFormSchema } from './account.data';
+  import { columns, searchFormSchema } from './data';
   import { Avatar, Switch } from 'ant-design-vue';
 
   const [registerModal, { openModal }] = useModal();
@@ -69,9 +85,10 @@
     useSearchForm: true,
     showTableSetting: true,
     actionColumn: {
-      width: 120,
+      width: 180,
       title: '操作',
       dataIndex: 'action',
+      fixed: 'right',
     },
   });
 
