@@ -1,4 +1,4 @@
-import { getAllRoleList} from '/@/api/demo/system';
+import { getAllRoleList, getDeptList, getPostList } from "/@/api/demo/system";
 import { BasicColumn, FormSchema } from '/@/components/Table';
 
 export const columns: BasicColumn[] = [
@@ -52,8 +52,10 @@ export const accountFormSchema: FormSchema[] = [
     field: 'avatar',
     label: '头像',
     component: 'Upload',
-    required: true,
-    //slot: 'avatar',
+    slot: 'avatar',
+    colProps: {
+      span: 24,
+    },
   },
   {
     field: 'username',
@@ -65,27 +67,40 @@ export const accountFormSchema: FormSchema[] = [
     field: 'password',
     label: '密码',
     component: 'InputPassword',
+    required: true,
   },
+
   {
     label: '角色',
-    field: 'user_type',
+    field: 'role_ids',
     component: 'ApiSelect',
     componentProps: {
       api: getAllRoleList,
-      labelField: 'roleName',
-      valueField: 'roleValue',
+      labelField: 'name',
+      valueField: 'id',
     },
     required: true,
   },
   {
-    field: 'dept',
-    label: '所属部门',
-    component: 'TreeSelect',
+    label: '所属岗位',
+    field: 'post_ids',
+    component: 'ApiSelect',
     componentProps: {
+      api: getPostList,
+      labelField: 'name',
+      valueField: 'id',
+    },
+  },
+  {
+    field: 'dept_ids',
+    label: '所属部门',
+    component: 'ApiTreeSelect',
+    componentProps: {
+      api: getDeptList,
       fieldNames: {
-        label: 'deptName',
+        label: 'label',
         key: 'id',
-        value: 'id',
+        value: 'value',
       },
       getPopupContainer: () => document.body,
     },
@@ -97,17 +112,24 @@ export const accountFormSchema: FormSchema[] = [
     component: 'Input',
     required: true,
   },
+  {
+    label: '手机',
+    field: 'phone',
+    component: 'InputNumber',
+  },
 
   {
     label: '邮箱',
     field: 'email',
     component: 'Input',
-    required: true,
   },
 
   {
     label: '备注',
     field: 'remark',
     component: 'InputTextArea',
+    colProps: {
+      span: 24,
+    },
   },
 ];

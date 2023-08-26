@@ -14,12 +14,16 @@ import { defHttp } from '/@/utils/http/axios';
 
 enum Api {
   AccountList = '/system/user/index',
+  AccountDetail = 'system/user/read',
   IsAccountExist = '/system/accountExist',
   DeptList = '/system/dept/tree',
   setRoleStatus = '/system/setRoleStatus',
   MenuList = '/system/getMenuList',
   RolePageList = '/system/getRoleListByPage',
-  GetAllRoleList = '/system/getAllRoleList',
+  GetAllRoleList = '/system/role/list',
+  PostList = '/system/post/list',
+  AccountUpdate = '/system/user/update',
+  AccountAdd = 'system/user/save',
 }
 
 export const getAccountList = (params: AccountParams) =>
@@ -44,9 +48,20 @@ export const isAccountExist = (account: string) =>
   defHttp.post({ url: Api.IsAccountExist, params: { account } }, { errorMessageMode: 'none' });
 
 export function setAccountStatus(data) {
-  console.log(data)
   return defHttp.put(
     { url: '/system/user/changeStatus', params: data },
     { errorMessageMode: 'modal' },
   );
+}
+
+export function AccountDetail(id) {
+  return defHttp.get({ url: Api.AccountDetail + `/${id}` });
+}
+
+export function getPostList(params) {
+  return defHttp.get({ url: Api.PostList, params });
+}
+
+export function userUpdate(id: number | string, params: any) {
+  return defHttp.put({ url: Api.AccountUpdate + `/${id}`, params });
 }

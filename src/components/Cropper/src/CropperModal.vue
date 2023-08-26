@@ -186,8 +186,8 @@
           const blob = dataURLtoBlob(previewSource.value);
           try {
             setModalProps({ confirmLoading: true });
-            const result = await uploadApi({ name: 'file', file: blob, filename });
-            emit('uploadSuccess', { source: previewSource.value, data: result.url });
+            const result = await uploadApi({ name: 'image', file: blob, filename });
+            emit('uploadSuccess', { source: previewSource.value, data: result.data });
             closeModal();
           } finally {
             setModalProps({ confirmLoading: false });

@@ -1,8 +1,15 @@
 <template>
-  <BasicModal v-bind="$attrs" @register="registerModal" :title="getTitle" @ok="handleSubmit">
+  <BasicModal
+    v-bind="$attrs"
+    @register="registerModal"
+    :title="getTitle"
+    @ok="handleSubmit"
+    width="50%"
+    :maskClosable="false"
+  >
     <BasicForm @register="registerForm">
-      <template #avatars="{ model, field }">
-        <CropperAvatar :uploadApi="uploadApi" :value="model[field]" />
+      <template #avatar="{ model, field }">
+        <CropperAvatar :uploadApi="uploadImgApi" v-model:value="model[field]" width="130" />
       </template>
     </BasicForm>
   </BasicModal>
@@ -12,9 +19,9 @@
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { BasicForm, useForm } from '/@/components/Form/index';
   import { accountFormSchema } from './data';
-  import { getDeptList } from '/@/api/demo/system';
+  import { AccountDetail, getDeptList, userUpdate } from '/@/api/demo/system';
   import { CropperAvatar } from '/@/components/Cropper';
-  import { uploadApi, uploadImgApi } from '/@/api/sys/upload';
+  import { uploadImgApi } from '/@/api/sys/upload';
 
   const emit = defineEmits(['success', 'register']);
   const isUpdate = ref(true);
@@ -22,7 +29,7 @@
 
   const [registerForm, { setFieldsValue, updateSchema, resetFields, validate }] = useForm({
     labelWidth: 100,
-    baseColProps: { span: 24 },
+    baseColProps: { span: 12 },
     schemas: accountFormSchema,
     showActionButtonGroup: false,
     actionColOptions: {
@@ -37,20 +44,31 @@
 
     if (unref(isUpdate)) {
       rowId.value = data.record.id;
+      let detail = await AccountDetail(data.record.id);
+      const { deptList, roleList, postList, ...datas } = detail;
+
+      const dept_ids = deptList.map((item) => item.id);
+      const role_ids = roleList.map((item) => item.id);
+      const post_ids = postList.map((item) => item.id);
+
       setFieldsValue({
-        ...data.record,
+        ...datas,
+        dept_ids,
+        role_ids,
+        post_ids,
       });
     }
 
-    const treeData = await getDeptList();
     updateSchema([
       {
-        field: 'pwd',
+        field: 'password',
         show: !unref(isUpdate),
       },
       {
-        field: 'dept',
-        componentProps: { treeData },
+        field: 'username',
+        componentProps: {
+          disabled: unref(isUpdate),
+        },
       },
     ]);
   });
@@ -60,9 +78,10 @@
   async function handleSubmit() {
     try {
       const values = await validate();
+      console.log(values)
       setModalProps({ confirmLoading: true });
       // TODO custom api
-      console.log(values);
+      await userUpdate(rowId.value, values);
       closeModal();
       emit('success', { isUpdate: unref(isUpdate), values: { ...values, id: rowId.value } });
     } finally {
