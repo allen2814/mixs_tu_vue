@@ -7,17 +7,15 @@ import { useMessage } from '/@/hooks/web/useMessage';
 export const columns: BasicColumn[] = [
   {
     title: '角色名称',
-    dataIndex: 'roleName',
-    width: 200,
+    dataIndex: 'name',
   },
   {
     title: '角色值',
-    dataIndex: 'roleValue',
-    width: 180,
+    dataIndex: 'code',
   },
   {
     title: '排序',
-    dataIndex: 'orderNo',
+    dataIndex: 'sort',
     width: 50,
   },
   {
@@ -29,13 +27,15 @@ export const columns: BasicColumn[] = [
         record.pendingStatus = false;
       }
       return h(Switch, {
-        checked: record.status === '1',
+        checked: record.status == 1,
         checkedChildren: '停用',
         unCheckedChildren: '启用',
+        checkedValue: '1',
+        unCheckedValue: '2',
         loading: record.pendingStatus,
         onChange(checked: boolean) {
           record.pendingStatus = true;
-          const newStatus = checked ? '1' : '0';
+          const newStatus = checked ? '1' : '2';
           const { createMessage } = useMessage();
           setRoleStatus(record.id, newStatus)
             .then(() => {
@@ -54,8 +54,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '创建时间',
-    dataIndex: 'createTime',
-    width: 180,
+    dataIndex: 'created_at',
   },
   {
     title: '备注',

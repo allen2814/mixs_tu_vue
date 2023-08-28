@@ -17,9 +17,9 @@ enum Api {
   AccountDetail = 'system/user/read',
   IsAccountExist = '/system/accountExist',
   DeptList = '/system/dept/tree',
-  setRoleStatus = '/system/setRoleStatus',
+  setRoleStatus = '/system/role/changeStatus',
   MenuList = '/system/getMenuList',
-  RolePageList = '/system/getRoleListByPage',
+  RolePageList = '/system/role/index',
   GetAllRoleList = '/system/role/list',
   PostList = '/system/post/list',
   AccountUpdate = '/system/user/update',
@@ -44,8 +44,8 @@ export const getRoleListByPage = (params?: RolePageParams) =>
 export const getAllRoleList = (params?: RoleParams) =>
   defHttp.get<RoleListGetResultModel>({ url: Api.GetAllRoleList, params });
 
-export const setRoleStatus = (id: number, status: string) =>
-  defHttp.post({ url: Api.setRoleStatus, params: { id, status } });
+export const setRoleStatus = (id: number, status: string|number) =>
+  defHttp.put({ url: Api.setRoleStatus, params: { id, status } });
 
 export const isAccountExist = (account: string) =>
   defHttp.post({ url: Api.IsAccountExist, params: { account } }, { errorMessageMode: 'none' });
