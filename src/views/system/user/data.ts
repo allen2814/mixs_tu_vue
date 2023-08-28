@@ -75,6 +75,7 @@ export const accountFormSchema: FormSchema[] = [
     field: 'role_ids',
     component: 'ApiSelect',
     componentProps: {
+      mode: 'multiple',
       api: getAllRoleList,
       labelField: 'name',
       valueField: 'id',
@@ -86,6 +87,7 @@ export const accountFormSchema: FormSchema[] = [
     field: 'post_ids',
     component: 'ApiSelect',
     componentProps: {
+      mode: 'multiple',
       api: getPostList,
       labelField: 'name',
       valueField: 'id',
@@ -97,6 +99,7 @@ export const accountFormSchema: FormSchema[] = [
     component: 'ApiTreeSelect',
     componentProps: {
       api: getDeptList,
+      multiple: true,
       fieldNames: {
         label: 'label',
         key: 'id',

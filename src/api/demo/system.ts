@@ -23,7 +23,10 @@ enum Api {
   GetAllRoleList = '/system/role/list',
   PostList = '/system/post/list',
   AccountUpdate = '/system/user/update',
-  AccountAdd = 'system/user/save',
+  AccountAdd = '/system/user/save',
+  AccountDel = '/system/user/delete',
+  AccountCache = 'system/user/clearCache',
+  AccountPassword = '/system/user/initUserPassword',
 }
 
 export const getAccountList = (params: AccountParams) =>
@@ -58,10 +61,26 @@ export function AccountDetail(id) {
   return defHttp.get({ url: Api.AccountDetail + `/${id}` });
 }
 
-export function getPostList(params) {
+export function getPostList(params = {}) {
   return defHttp.get({ url: Api.PostList, params });
 }
 
 export function userUpdate(id: number | string, params: any) {
   return defHttp.put({ url: Api.AccountUpdate + `/${id}`, params });
+}
+
+export function userAdd(params = {}) {
+  return defHttp.post({ url: Api.AccountAdd, params });
+}
+
+export function userDel(params) {
+  return defHttp.delete({ url: Api.AccountDel, params });
+}
+
+export function userCache(params) {
+  return defHttp.post({ url: Api.AccountCache, params });
+}
+
+export function resetPassword(params) {
+  return defHttp.put({ url: Api.AccountPassword, params });
 }

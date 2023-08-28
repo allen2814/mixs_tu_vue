@@ -15,17 +15,22 @@
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref, computed, unref } from 'vue';
+  import { ref, computed, unref, onMounted } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { BasicForm, useForm } from '/@/components/Form/index';
   import { accountFormSchema } from './data';
-  import { AccountDetail, getDeptList, userUpdate } from '/@/api/demo/system';
+  import { AccountDetail, getAllRoleList, userAdd, userUpdate } from '/@/api/demo/system';
   import { CropperAvatar } from '/@/components/Cropper';
   import { uploadImgApi } from '/@/api/sys/upload';
 
   const emit = defineEmits(['success', 'register']);
   const isUpdate = ref(true);
   const rowId = ref('');
+  const role = ref();
+
+  onMounted(async () => {
+    role.value = await getAllRoleList();
+  });
 
   const [registerForm, { setFieldsValue, updateSchema, resetFields, validate }] = useForm({
     labelWidth: 100,
@@ -78,10 +83,13 @@
   async function handleSubmit() {
     try {
       const values = await validate();
-      console.log(values)
       setModalProps({ confirmLoading: true });
       // TODO custom api
-      await userUpdate(rowId.value, values);
+      if (unref(isUpdate)) {
+        await userUpdate(rowId.value, values);
+      } else {
+        await userAdd(values);
+      }
       closeModal();
       emit('success', { isUpdate: unref(isUpdate), values: { ...values, id: rowId.value } });
     } finally {

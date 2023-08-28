@@ -3,7 +3,9 @@
     <DeptTree class="w-1/4 xl:w-1/5" @select="handleSelect" />
     <BasicTable @register="registerTable" class="w-3/4 xl:w-4/5" :searchInfo="searchInfo">
       <template #toolbar>
-        <a-button type="primary" @click="handleCreate">新增账号</a-button>
+        <a-button type="primary" @click="handleCreate" v-auth="['system:user:save']"
+          >新增账号</a-button
+        >
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'avatar'">
@@ -25,12 +27,14 @@
                 icon: 'clarity:note-edit-line',
                 tooltip: '编辑用户资料',
                 onClick: handleEdit.bind(null, record),
+                auth: ['system:user:update'],
               },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
                 tooltip: '删除此账号',
+                auth: ['system:user:delete'],
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',
@@ -41,12 +45,20 @@
             :dropDownActions="[
               {
                 label: '更新缓存',
+                auth: ['system:user:cache'],
+                onClick: handleCache.bind(null, record),
               },
               {
                 label: '重置密码',
+                auth: ['system:user:initUserPassword'],
+                popConfirm: {
+                  title: '确定将该用户密码重置为 123456 吗？',
+                  confirm: handlePassword.bind(null, record),
+                },
               },
               {
                 label: '设置首页',
+                auth: ['system:user:homePage'],
               },
             ]"
           />
@@ -60,7 +72,13 @@
   import { reactive } from 'vue';
 
   import { BasicTable, useTable, TableAction } from '/@/components/Table';
-  import { getAccountList, setAccountStatus } from '/@/api/demo/system';
+  import {
+    getAccountList,
+    resetPassword,
+    setAccountStatus,
+    userCache,
+    userDel,
+  } from '/@/api/demo/system';
   import { PageWrapper } from '/@/components/Page';
   import DeptTree from './DeptTree.vue';
 
@@ -105,8 +123,9 @@
     });
   }
 
-  function handleDelete(record) {
-    console.log(record);
+  async function handleDelete(record) {
+    await userDel({ ids: [record.id] });
+    reload();
   }
 
   function handleSuccess({ isUpdate, values }) {
@@ -127,5 +146,13 @@
 
   function changeStatus(status, id) {
     setAccountStatus({ id, status });
+  }
+
+  function handleCache(record) {
+    userCache({ id: record.id });
+  }
+
+  function handlePassword(record) {
+    resetPassword({ id: record.id });
   }
 </script>
