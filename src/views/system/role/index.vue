@@ -2,7 +2,9 @@
   <div>
     <BasicTable @register="registerTable">
       <template #toolbar>
-        <a-button type="primary" @click="handleCreate"> 新增角色 </a-button>
+        <a-button type="primary" @click="handleCreate" v-auth="['system:role:save']">
+          新增角色
+        </a-button>
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'action'">
@@ -12,6 +14,7 @@
                 label: '编辑',
                 icon: 'clarity:note-edit-line',
                 onClick: handleEdit.bind(null, record),
+                auth: ['system:role:update'],
                 ifShow: () => {
                   return record.code !== 'superAdmin';
                 },
@@ -19,7 +22,8 @@
               {
                 label: '菜单权限',
                 icon: 'material-symbols:menu',
-                onClick: handleEdit.bind(null, record),
+                onClick: handleMenu.bind(null, record),
+                auth: ['system:role:menuPermission'],
                 ifShow: () => {
                   return record.code !== 'superAdmin';
                 },
@@ -28,6 +32,7 @@
                 label: '数据权限',
                 icon: 'material-symbols:layers-outline',
                 onClick: handleEdit.bind(null, record),
+                auth: ['system:role:dataPermission'],
                 ifShow: () => {
                   return record.code !== 'superAdmin';
                 },
@@ -38,6 +43,7 @@
       </template>
     </BasicTable>
     <RoleDrawer @register="registerDrawer" @success="handleSuccess" />
+    <MenuDrawer @register="registerMenuDrawer" @success="handleSuccess" />
   </div>
 </template>
 <script lang="ts" setup>
@@ -48,8 +54,10 @@
   import RoleDrawer from './RoleDrawer.vue';
 
   import { columns, searchFormSchema } from './role.data';
+  import MenuDrawer from './MenuDrawer.vue';
 
   const [registerDrawer, { openDrawer }] = useDrawer();
+  const [registerMenuDrawer, { openDrawer: openMenuDrawer }] = useDrawer();
   const [registerTable, { reload }] = useTable({
     title: '角色列表',
     api: getRoleListByPage,
@@ -75,15 +83,15 @@
     });
   }
 
-  function handleEdit(record: Recordable) {
+  function handleEdit(record) {
     openDrawer(true, {
       record,
       isUpdate: true,
     });
   }
 
-  function handleDelete(record: Recordable) {
-    console.log(record);
+  function handleMenu(record) {
+    openMenuDrawer(true, { record });
   }
 
   function handleSuccess() {

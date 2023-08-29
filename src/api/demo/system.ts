@@ -19,6 +19,7 @@ enum Api {
   DeptList = '/system/dept/tree',
   setRoleStatus = '/system/role/changeStatus',
   MenuList = '/system/getMenuList',
+  MenuTree = '/system/menu/tree',
   RolePageList = '/system/role/index',
   GetAllRoleList = '/system/role/list',
   PostList = '/system/post/list',
@@ -27,6 +28,10 @@ enum Api {
   AccountDel = '/system/user/delete',
   AccountCache = 'system/user/clearCache',
   AccountPassword = '/system/user/initUserPassword',
+  RoleUpdate = '/system/role/update',
+  RoleAdd = '/system/role/save',
+  UserRole = '/system/role/getMenuByRole',
+  UserMenuUpdate = '/system/role/menuPermission',
 }
 
 export const getAccountList = (params: AccountParams) =>
@@ -44,15 +49,15 @@ export const getRoleListByPage = (params?: RolePageParams) =>
 export const getAllRoleList = (params?: RoleParams) =>
   defHttp.get<RoleListGetResultModel>({ url: Api.GetAllRoleList, params });
 
-export const setRoleStatus = (id: number, status: string|number) =>
+export const setRoleStatus = (id: number, status: string | number) =>
   defHttp.put({ url: Api.setRoleStatus, params: { id, status } });
 
 export const isAccountExist = (account: string) =>
   defHttp.post({ url: Api.IsAccountExist, params: { account } }, { errorMessageMode: 'none' });
 
-export function setAccountStatus(data) {
+export function setAccountStatus(id: number, status: string | number) {
   return defHttp.put(
-    { url: '/system/user/changeStatus', params: data },
+    { url: '/system/user/changeStatus', params: { id, status } },
     { errorMessageMode: 'modal' },
   );
 }
@@ -83,4 +88,23 @@ export function userCache(params) {
 
 export function resetPassword(params) {
   return defHttp.put({ url: Api.AccountPassword, params });
+}
+
+export function roleUpdate(id, params = {}) {
+  return defHttp.put({ url: Api.RoleUpdate + `/${id}`, params });
+}
+export function roleAdd(params) {
+  return defHttp.post({ url: Api.RoleAdd, params });
+}
+
+export function MenuTree(params = {}) {
+  return defHttp.get({ url: Api.MenuTree, params });
+}
+
+export function getUserRole(id) {
+  return defHttp.get({ url: Api.UserRole + `/${id}` });
+}
+
+export function updateMenuPermission(id, params = {}) {
+  return defHttp.put({ url: Api.UserMenuUpdate + `/${id}`, params });
 }

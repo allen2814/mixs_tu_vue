@@ -27,19 +27,24 @@ export const columns: BasicColumn[] = [
         record.pendingStatus = false;
       }
       return h(Switch, {
-        checked: record.status == 1,
+        checked: record.status,
         checkedChildren: '停用',
         unCheckedChildren: '启用',
-        checkedValue: '1',
-        unCheckedValue: '2',
+        checkedValue: 1,
+        unCheckedValue: 2,
         loading: record.pendingStatus,
-        onChange(checked: boolean) {
+        disabled: record.code === 'superAdmin',
+        onChange(checked: number) {
           record.pendingStatus = true;
-          const newStatus = checked ? '1' : '2';
           const { createMessage } = useMessage();
-          setRoleStatus(record.id, newStatus)
+          if (record.code === 'superAdmin') {
+            createMessage.error('超级管理员角色不能禁用');
+            record.pendingStatus = false;
+            return;
+          }
+          setRoleStatus(record.id, checked)
             .then(() => {
-              record.status = newStatus;
+              record.status = checked;
               createMessage.success(`已成功修改角色状态`);
             })
             .catch(() => {
@@ -85,13 +90,13 @@ export const searchFormSchema: FormSchema[] = [
 
 export const formSchema: FormSchema[] = [
   {
-    field: 'roleName',
+    field: 'name',
     label: '角色名称',
     required: true,
     component: 'Input',
   },
   {
-    field: 'roleValue',
+    field: 'code',
     label: '角色值',
     required: true,
     component: 'Input',
@@ -100,11 +105,11 @@ export const formSchema: FormSchema[] = [
     field: 'status',
     label: '状态',
     component: 'RadioButtonGroup',
-    defaultValue: '0',
+    defaultValue: 1,
     componentProps: {
       options: [
-        { label: '启用', value: '1' },
-        { label: '停用', value: '0' },
+        { label: '启用', value: 1 },
+        { label: '停用', value: 2 },
       ],
     },
   },
@@ -113,10 +118,31 @@ export const formSchema: FormSchema[] = [
     field: 'remark',
     component: 'InputTextArea',
   },
+];
+
+export const menuSchema: FormSchema[] = [
   {
-    label: ' ',
-    field: 'menu',
-    slot: 'menu',
+    field: 'name',
+    label: '角色名称',
+    required: true,
     component: 'Input',
+    componentProps: {
+      disabled: true,
+    },
+  },
+  {
+    field: 'code',
+    label: '角色值',
+    required: true,
+    component: 'Input',
+    componentProps: {
+      disabled: true,
+    },
+  },
+  {
+    label: '菜单列表',
+    field: 'menu_ids',
+    component: 'Input',
+    slot: 'menu',
   },
 ];

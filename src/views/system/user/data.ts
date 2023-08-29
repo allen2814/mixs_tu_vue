@@ -1,5 +1,8 @@
-import { getAllRoleList, getDeptList, getPostList } from "/@/api/demo/system";
+import { getAllRoleList, getDeptList, getPostList, setAccountStatus } from '/@/api/demo/system';
 import { BasicColumn, FormSchema } from '/@/components/Table';
+import { h } from 'vue';
+import { Switch } from 'ant-design-vue';
+import { useMessage } from '@/hooks/web/useMessage';
 
 export const columns: BasicColumn[] = [
   {
@@ -25,6 +28,34 @@ export const columns: BasicColumn[] = [
   {
     title: '状态',
     dataIndex: 'status',
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.status,
+        checkedChildren: '停用',
+        unCheckedChildren: '启用',
+        checkedValue: 1,
+        unCheckedValue: 2,
+        loading: record.pendingStatus,
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          const { createMessage } = useMessage();
+          setAccountStatus(record.id, checked)
+            .then(() => {
+              record.status = checked;
+              createMessage.success(`已成功修改用户状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改用户状态失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
+        },
+      });
+    },
   },
   {
     title: '创建时间',

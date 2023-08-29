@@ -7,18 +7,7 @@
     width="500px"
     @ok="handleSubmit"
   >
-    <BasicForm @register="registerForm">
-      <template #menu="{ model, field }">
-        <BasicTree
-          v-model:value="model[field]"
-          :treeData="treeData"
-          :fieldNames="{ title: 'menuName', key: 'id' }"
-          checkable
-          toolbar
-          title="菜单分配"
-        />
-      </template>
-    </BasicForm>
+    <BasicForm @register="registerForm" />
   </BasicDrawer>
 </template>
 <script lang="ts" setup>
@@ -26,13 +15,14 @@
   import { BasicForm, useForm } from '/@/components/Form/index';
   import { formSchema } from './role.data';
   import { BasicDrawer, useDrawerInner } from '/@/components/Drawer';
-  import { BasicTree, TreeItem } from '/@/components/Tree';
+  import { TreeItem } from '/@/components/Tree';
 
-  import { getMenuList } from '/@/api/demo/system';
+  import { getMenuList, roleAdd, roleUpdate } from '/@/api/demo/system';
 
   const emit = defineEmits(['success', 'register']);
   const isUpdate = ref(true);
   const treeData = ref<TreeItem[]>([]);
+  const rowId = ref<number>();
 
   const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
     labelWidth: 90,
@@ -49,6 +39,7 @@
       treeData.value = (await getMenuList()) as any as TreeItem[];
     }
     isUpdate.value = !!data?.isUpdate;
+    rowId.value = data.record.id;
 
     if (unref(isUpdate)) {
       setFieldsValue({
@@ -64,7 +55,11 @@
       const values = await validate();
       setDrawerProps({ confirmLoading: true });
       // TODO custom api
-      console.log(values);
+      if (unref(isUpdate)) {
+        await roleUpdate(rowId.value, values);
+      } else {
+        await roleAdd(values);
+      }
       closeDrawer();
       emit('success');
     } finally {

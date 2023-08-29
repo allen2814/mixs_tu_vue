@@ -11,14 +11,6 @@
         <template v-if="column.key === 'avatar'">
           <Avatar :src="record.avatar || 'avatar.png'" />
         </template>
-        <template v-else-if="column.key === 'status'">
-          <Switch
-            checkedValue="1"
-            unCheckedValue="2"
-            :checked="record.status === 1"
-            @change="changeStatus($event, record.id)"
-          />
-        </template>
         <template v-if="column.key === 'action'">
           <TableAction
             :actions="[
@@ -75,7 +67,6 @@
   import {
     getAccountList,
     resetPassword,
-    setAccountStatus,
     userCache,
     userDel,
   } from '/@/api/demo/system';
@@ -86,7 +77,7 @@
   import AccountModal from './AccountModal.vue';
 
   import { columns, searchFormSchema } from './data';
-  import { Avatar, Switch } from 'ant-design-vue';
+  import { Avatar } from 'ant-design-vue';
 
   const [registerModal, { openModal }] = useModal();
   const searchInfo = reactive({});
@@ -142,10 +133,6 @@
   function handleSelect(deptId = '') {
     searchInfo.dept_id = deptId;
     reload();
-  }
-
-  function changeStatus(status, id) {
-    setAccountStatus({ id, status });
   }
 
   function handleCache(record) {
