@@ -6,39 +6,46 @@ import Icon from '@/components/Icon/Icon.vue';
 export const columns: BasicColumn[] = [
   {
     title: '菜单名称',
-    dataIndex: 'menuName',
-    width: 200,
+    dataIndex: 'name',
     align: 'left',
   },
   {
     title: '图标',
     dataIndex: 'icon',
-    width: 50,
     customRender: ({ record }) => {
       return h(Icon, { icon: record.icon });
     },
   },
   {
     title: '权限标识',
-    dataIndex: 'permission',
-    width: 180,
+    dataIndex: 'code',
   },
+  { title: '路由地址', dataIndex: 'route'},
   {
     title: '组件',
     dataIndex: 'component',
   },
   {
     title: '排序',
-    dataIndex: 'orderNo',
-    width: 50,
+    dataIndex: 'sort',
+  },
+  {
+    title: '是否菜单',
+    dataIndex: 'is_hidden',
+    customRender: ({ record }) => {
+      const status = record.is_hidden;
+      const enable = status === 2;
+      const color = enable ? 'green' : 'red';
+      const text = enable ? '是' : '否';
+      return h(Tag, { color: color }, () => text);
+    },
   },
   {
     title: '状态',
     dataIndex: 'status',
-    width: 80,
     customRender: ({ record }) => {
       const status = record.status;
-      const enable = ~~status === 0;
+      const enable = ~~status === 1;
       const color = enable ? 'green' : 'red';
       const text = enable ? '启用' : '停用';
       return h(Tag, { color: color }, () => text);
@@ -46,8 +53,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '创建时间',
-    dataIndex: 'createTime',
-    width: 180,
+    dataIndex: 'created_at',
   },
 ];
 

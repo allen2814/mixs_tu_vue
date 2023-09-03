@@ -1,7 +1,6 @@
 import {
   AccountParams,
   DeptListItem,
-  MenuParams,
   RoleParams,
   RolePageParams,
   MenuListGetResultModel,
@@ -18,7 +17,7 @@ enum Api {
   IsAccountExist = '/system/accountExist',
   DeptList = '/system/dept/tree',
   setRoleStatus = '/system/role/changeStatus',
-  MenuList = '/system/getMenuList',
+  MenuList = '/system/menu/index',
   MenuTree = '/system/menu/tree',
   RolePageList = '/system/role/index',
   GetAllRoleList = '/system/role/list',
@@ -40,7 +39,7 @@ export const getAccountList = (params: AccountParams) =>
 export const getDeptList = (params?: DeptListItem) =>
   defHttp.get<DeptListGetResultModel>({ url: Api.DeptList, params });
 
-export const getMenuList = (params?: MenuParams) =>
+export const getMenuList = (params) =>
   defHttp.get<MenuListGetResultModel>({ url: Api.MenuList, params });
 
 export const getRoleListByPage = (params?: RolePageParams) =>

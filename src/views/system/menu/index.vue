@@ -60,12 +60,12 @@
         showTableSetting: true,
         bordered: true,
         showIndexColumn: false,
+        defaultExpandAllRows:false,
         canResize: false,
         actionColumn: {
           width: 80,
           title: '操作',
           dataIndex: 'action',
-          // slots: { customRender: 'action' },
           fixed: undefined,
         },
       });
@@ -93,7 +93,7 @@
 
       function onFetchSuccess() {
         // 演示默认展开所有表项
-        nextTick(expandAll);
+        //nextTick(expandAll);
       }
 
       return {
