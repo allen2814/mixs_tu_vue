@@ -115,9 +115,215 @@ export const Schemas: FormSchema[] = [
     field: 'cover',
     label: '封面',
     component: 'Upload',
+    required: true,
     componentProps: {
       api: uploadImgApi,
       name: 'image',
+    },
+    colProps: {
+      span: 18,
+    },
+  },
+  {
+    field: 'authorid',
+    label: '作者',
+    component: 'ApiSelect',
+    required: true,
+  },
+  {
+    field: 'fullflag',
+    label: '状态',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 2,
+    componentProps: {
+      options: [
+        {
+          label: '连载',
+          value: 1,
+        },
+        {
+          label: '完结',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
+    field: 'is_single_chapter',
+    label: '章节类型',
+    component: 'RadioGroup',
+    defaultValue: 0,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '单章节',
+          value: 1,
+        },
+        {
+          label: '多章节',
+          value: 0,
+        },
+      ],
+    },
+  },
+  {
+    field: 'free_duration',
+    label: '免费时长',
+    component: 'InputNumber',
+    defaultValue: 10,
+    required: true,
+    componentProps: {
+      addonAfter: '秒',
+    },
+    ifShow: ({ values }) => {
+      return values.is_single_chapter === 1;
+    },
+  },
+  {
+    field: 'free_chapter_num',
+    label: '免费章节',
+    component: 'InputNumber',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      addonAfter: '章',
+    },
+    ifShow: ({ values }) => {
+      return values.is_single_chapter === 0;
+    },
+  },
+  {
+    field: 'is_sale',
+    label: '销售状态',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '上架',
+          value: 1,
+        },
+        {
+          label: '下架',
+          value: 0,
+        },
+        {
+          label: '暂停销售',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
+    field: 'publish_status',
+    label: '专辑类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '免费专辑',
+          value: 1,
+        },
+        {
+          label: '会员专辑',
+          value: 3,
+        },
+        {
+          label: '付费专辑',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
+    field: 'album_type',
+    label: '独家类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '非独家',
+          value: 1,
+        },
+        {
+          label: '独家',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
+    field: 'album_variety',
+    label: '有声类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '有声书',
+          value: 1,
+        },
+        {
+          label: '广播剧',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
+    field: 'is_esilver_buy',
+    label: '代金券购买',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '不支持',
+          value: 0,
+        },
+        {
+          label: '支持',
+          value: 1,
+        },
+      ],
+    },
+  },
+  {
+    field: 'bookegold',
+    label: '售价',
+    component: 'InputNumber',
+    defaultValue: 0,
+    required: true,
+    componentProps: {
+      addonAfter: 'FM点',
+    },
+  },
+  {
+    field: 'tags',
+    component: 'InputTextArea',
+    label: '标签',
+    colProps: {
+      span: 20,
+    },
+  },
+  {
+    field: 'intro',
+    label: '简介',
+    component: 'InputTextArea',
+    colProps: {
+      span: 20,
+    },
+    componentProps: {
+      rows: 5,
     },
   },
 ];

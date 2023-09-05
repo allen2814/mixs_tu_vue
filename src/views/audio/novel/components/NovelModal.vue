@@ -1,5 +1,11 @@
 <template>
-  <BasicModal v-bind="$attrs" @register="registerModal" :title="getTitle" width="50%">
+  <BasicModal
+    v-bind="$attrs"
+    @register="registerModal"
+    :title="getTitle"
+    width="50%"
+    maskClosable="false"
+  >
     <BasicForm @register="registerForm"> </BasicForm>
   </BasicModal>
 </template>
@@ -15,6 +21,7 @@
   const getTitle = computed(() => (!unref(isUpdate) ? '新增有声' : '编辑有声'));
   const [registerModal] = useModalInner((data) => {});
   const [registerForm] = useForm({
+    labelWidth: 100,
     schemas: Schemas,
     showActionButtonGroup: false,
     baseColProps: { span: 12 },
