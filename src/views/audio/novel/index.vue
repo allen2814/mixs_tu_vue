@@ -1,6 +1,9 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate">添加有声</a-button>
+      </template>
       <template #bodyCell="{ column, record, text }">
         <template v-if="column.key === 'cover'">
           <TableImg :size="60" :simpleShow="true" :imgList="[text]" />
@@ -51,13 +54,17 @@
       </template>
     </BasicTable>
   </div>
+  <NovelModal @register="registerModal" @success="handelSuccess" />
 </template>
 
 <script lang="ts" setup>
-  import { BasicTable, useTable, TableAction, TableImg, SorterResult } from '/@/components/Table';
+  import { BasicTable, useTable, TableAction, TableImg } from '/@/components/Table';
   import { columns } from '@/views/audio/novel/data';
   import { audioList } from '@/api/audio/novel';
+  import NovelModal from '@/views/audio/novel/components/NovelModal.vue';
+  import { useModal } from '/@/components/Modal';
 
+  const [registerModal, { openModal }] = useModal();
   const [registerTable, { reload }] = useTable({
     title: '有声列表',
     rowKey: 'articleid',
@@ -66,8 +73,8 @@
     showTableSetting: true,
     fetchSetting: { totalField: 'pageInfo.total' },
     defSort: {
-        orderBy: 'articleid',
-        orderType: 'desc',
+      orderBy: 'articleid',
+      orderType: 'desc',
     },
     searchInfo: {
       bookType: 3,
@@ -82,9 +89,19 @@
     },
   });
 
+  function handleCreate() {
+    openModal(true, {
+      isUpdate: false,
+    });
+  }
+
   function handleEdit(record) {
     reload();
   }
 
   function handleDelete(record) {}
+
+  function handelSuccess() {
+    reload();
+  }
 </script>

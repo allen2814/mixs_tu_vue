@@ -1,6 +1,7 @@
-import { BasicColumn } from '/@/components/Table';
+import { BasicColumn, FormSchema } from '/@/components/Table';
 import { h } from 'vue';
 import { Badge, Switch, Tag } from 'ant-design-vue';
+import { uploadImgApi } from '@/api/sys/upload';
 
 export const columns: BasicColumn[] = [
   {
@@ -92,6 +93,31 @@ export const columns: BasicColumn[] = [
       const color = value === 1 ? 'yellow' : 'blue';
       const texts = value === 1 ? '支持' : '不支持';
       return h(Badge, { color: color, text: texts });
+    },
+  },
+];
+
+export const Schemas: FormSchema[] = [
+  {
+    field: 'booktype',
+    label: '类型',
+    component: 'Input',
+    defaultValue: 3,
+    show: false,
+  },
+  {
+    field: 'articlename',
+    label: '书名',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'cover',
+    label: '封面',
+    component: 'Upload',
+    componentProps: {
+      api: uploadImgApi,
+      name: 'image',
     },
   },
 ];
