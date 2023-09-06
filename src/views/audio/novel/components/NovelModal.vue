@@ -4,26 +4,95 @@
     @register="registerModal"
     :title="getTitle"
     width="50%"
-    maskClosable="false"
+    :maskClosable="false"
+    @ok="submit"
   >
-    <BasicForm @register="registerForm"> </BasicForm>
+    <BasicForm @register="registerForm">
+      <template #author="{ model, field }">
+        <ApiSelect
+          :api="authorList"
+          showSearch
+          v-model:value="model[field]"
+          :filterOption="false"
+          resultField="items"
+          labelField="nickname"
+          valueField="authorid"
+          :params="searchParams"
+          @search="onSearch"
+        />
+      </template>
+    </BasicForm>
   </BasicModal>
 </template>
 
 <script setup lang="ts">
   import { BasicModal, useModalInner } from '/@/components/Modal';
-  import { BasicForm, useForm } from '/@/components/Form/index';
-  import { computed, unref } from 'vue';
-  import { ref } from 'vue';
+  import { BasicForm, useForm, ApiSelect } from '/@/components/Form/index';
+  import { computed, unref, ref } from 'vue';
   import { Schemas } from '@/views/audio/novel/data';
+  import { authorList } from '@/api/audio/author';
+  import { useDebounceFn } from '@vueuse/core';
+  import { audioSave, update } from '@/api/audio/novel';
 
   const isUpdate = ref(true);
+  const rowId = ref();
   const getTitle = computed(() => (!unref(isUpdate) ? '新增有声' : '编辑有声'));
-  const [registerModal] = useModalInner((data) => {});
-  const [registerForm] = useForm({
+  const emit = defineEmits(['success']);
+
+  const keyword = ref<string>('');
+  const searchParams = computed(() => {
+    return { keyword: unref(keyword) };
+  });
+
+  const onSearch = useDebounceFn(handelSearch, 400);
+
+  const [registerModal, { setModalProps, closeModal }] = useModalInner((data) => {
+    resetFields();
+    isUpdate.value = data?.isUpdate;
+
+    if (unref(isUpdate)) {
+      rowId.value = data.record.id;
+      let audio = data.record.audio;
+      setFieldsValue({
+        ...data.record,
+        is_single_chapter: audio.is_single_chapter,
+        free_duration: audio.free_duration,
+        free_chapter_num: audio.free_chapter_num,
+        is_sale: audio.is_sale,
+        publish_status: audio.publish_status,
+        album_type: audio.album_type,
+        album_variety: audio.album_variety,
+        is_esilver_buy: audio.is_esilver_buy,
+        bookegold: 1,
+      });
+    }
+  });
+
+  const [registerForm, { validate, resetFields, setFieldsValue }] = useForm({
     labelWidth: 100,
     schemas: Schemas,
     showActionButtonGroup: false,
     baseColProps: { span: 12 },
   });
+
+  async function submit() {
+    try {
+      const values = await validate();
+      console.log(values);
+      setModalProps({ confirmLoading: true });
+      if (unref(isUpdate)) {
+        await update(rowId.value, values);
+      } else {
+        await audioSave(values);
+      }
+      //closeModal();
+      emit('success', { isUpdate: unref(isUpdate), values: { ...values, id: rowId.value } });
+    } finally {
+      setModalProps({ confirmLoading: false });
+    }
+  }
+
+  function handelSearch(value: string) {
+    keyword.value = value;
+  }
 </script>

@@ -119,6 +119,10 @@ export const Schemas: FormSchema[] = [
     componentProps: {
       api: uploadImgApi,
       name: 'image',
+      maxSize: 5,
+      maxNumber: 1,
+      multiple: false,
+      accept: ['image/*'],
     },
     colProps: {
       span: 18,
@@ -127,7 +131,8 @@ export const Schemas: FormSchema[] = [
   {
     field: 'authorid',
     label: '作者',
-    component: 'ApiSelect',
+    component: 'Input',
+    slot: 'author',
     required: true,
   },
   {

@@ -65,7 +65,7 @@
   import { useModal } from '/@/components/Modal';
 
   const [registerModal, { openModal }] = useModal();
-  const [registerTable, { reload }] = useTable({
+  const [registerTable, { reload, updateTableDataRecord }] = useTable({
     title: '有声列表',
     rowKey: 'articleid',
     columns,
@@ -96,12 +96,22 @@
   }
 
   function handleEdit(record) {
+    openModal(true, {
+      isUpdate: true,
+      record,
+    });
+  }
+
+  function handleDelete(record) {
     reload();
   }
 
-  function handleDelete(record) {}
-
-  function handelSuccess() {
-    reload();
+  function handelSuccess({ isUpdate, values }) {
+    if (isUpdate) {
+      const result = updateTableDataRecord(values.id, values);
+      console.log(result);
+    } else {
+      reload();
+    }
   }
 </script>
