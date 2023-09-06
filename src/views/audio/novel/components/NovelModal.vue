@@ -51,19 +51,21 @@
     isUpdate.value = data?.isUpdate;
 
     if (unref(isUpdate)) {
-      rowId.value = data.record.id;
+      rowId.value = data.record.articleid;
       let audio = data.record.audio;
+
       setFieldsValue({
         ...data.record,
-        is_single_chapter: audio.is_single_chapter,
-        free_duration: audio.free_duration,
-        free_chapter_num: audio.free_chapter_num,
-        is_sale: audio.is_sale,
-        publish_status: audio.publish_status,
-        album_type: audio.album_type,
-        album_variety: audio.album_variety,
-        is_esilver_buy: audio.is_esilver_buy,
-        bookegold: 1,
+        cover: data.record.cover ? [data.record.cover] : '',
+        is_single_chapter: audio?.is_single_chapter,
+        free_duration: audio?.free_duration,
+        free_chapter_num: audio?.free_chapter_num,
+        is_sale: audio?.is_sale,
+        publish_status: audio?.publish_status,
+        album_type: audio?.album_type,
+        album_variety: audio?.album_variety,
+        is_esilver_buy: audio?.is_esilver_buy,
+        bookegold: data.record.sell.bookegold,
       });
     }
   });
@@ -78,14 +80,13 @@
   async function submit() {
     try {
       const values = await validate();
-      console.log(values);
       setModalProps({ confirmLoading: true });
       if (unref(isUpdate)) {
         await update(rowId.value, values);
       } else {
         await audioSave(values);
       }
-      //closeModal();
+      closeModal();
       emit('success', { isUpdate: unref(isUpdate), values: { ...values, id: rowId.value } });
     } finally {
       setModalProps({ confirmLoading: false });

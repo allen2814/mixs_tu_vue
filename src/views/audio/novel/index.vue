@@ -80,6 +80,7 @@
       bookType: 3,
       showAuthor: true,
       showSort: true,
+      showSell: true,
     },
     actionColumn: {
       width: 180,
@@ -108,8 +109,7 @@
 
   function handelSuccess({ isUpdate, values }) {
     if (isUpdate) {
-      const result = updateTableDataRecord(values.id, values);
-      console.log(result);
+      updateTableDataRecord(values.id, values);
     } else {
       reload();
     }
