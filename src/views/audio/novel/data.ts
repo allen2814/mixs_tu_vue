@@ -350,13 +350,24 @@ export const chapterColumns: BasicColumn[] = [
   {
     title: '收费章节',
     dataIndex: 'ispay',
+    customRender: ({ value }) => {
+      const color = value === 1 ? 'gold' : 'lime';
+      const texts = value === 1 ? '收费' : '免费';
+      return h(Badge, { color: color, text: texts });
+    },
   },
   {
     title: '审核状态',
     dataIndex: 'display',
+    customRender: ({ value }) => {
+      const enable = value === 1;
+      const color = enable ? 'green' : 'pink';
+      const texts = enable ? '正常' : '隐藏';
+      return h(Tag, { color: color }, () => texts);
+    },
   },
   {
     title: '排序',
-    dataIndex: 'sort',
+    dataIndex: 'chapterorder',
   },
 ];

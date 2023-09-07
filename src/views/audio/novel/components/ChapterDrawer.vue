@@ -30,8 +30,13 @@
   const articleId = ref<number>(1);
 
   watch(articleId, () => {
-    reload();
+    reload({
+      searchInfo: {
+        articleid: articleId.value,
+      },
+    });
   });
+
   const [registerDrawer] = useDrawerInner((data) => {
     articleId.value = data.record.articleid;
   });
@@ -44,9 +49,6 @@
     defSort: {
       orderBy: 'chapterid',
       orderType: 'asc',
-    },
-    searchInfo: {
-      articleid: articleId.value,
     },
     actionColumn: {
       width: 180,
