@@ -95,6 +95,11 @@ export const columns: BasicColumn[] = [
       return h(Badge, { color: color, text: texts });
     },
   },
+  {
+    title: '按钮组',
+    dataIndex: 'button',
+    fixed: 'right',
+  },
 ];
 
 export const Schemas: FormSchema[] = [
@@ -330,5 +335,28 @@ export const Schemas: FormSchema[] = [
     componentProps: {
       rows: 5,
     },
+  },
+];
+
+export const chapterColumns: BasicColumn[] = [
+  {
+    title: 'ID',
+    dataIndex: 'chapterid',
+  },
+  {
+    title: '章节名',
+    dataIndex: 'name',
+  },
+  {
+    title: '收费章节',
+    dataIndex: 'ispay',
+  },
+  {
+    title: '审核状态',
+    dataIndex: 'display',
+  },
+  {
+    title: '排序',
+    dataIndex: 'sort',
   },
 ];

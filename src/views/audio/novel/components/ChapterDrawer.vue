@@ -1,0 +1,58 @@
+<template>
+  <BasicDrawer
+    width="70%"
+    title="章节管理"
+    @register="registerDrawer"
+    v-bind="$attrs"
+    :isDetail="true"
+    :showFooter="false"
+    :loading="loading"
+    :loadingText="loadingText"
+    :maskClosable="false"
+  >
+    <BasicTable @register="registerTable">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate">添加章节</a-button>
+      </template>
+    </BasicTable>
+  </BasicDrawer>
+</template>
+
+<script setup lang="ts">
+  import { BasicDrawer, useDrawerInner } from '@/components/Drawer';
+  import { BasicTable, useTable, TableAction } from '@/components/Table';
+  import { ref, watch } from 'vue';
+  import { chapterColumns } from '@/views/audio/novel/data';
+  import { chapterList } from '@/api/audio/chapter';
+
+  const loading = ref<boolean>(false);
+  const loadingText = '加载中..';
+  const articleId = ref<number>(1);
+
+  watch(articleId, () => {
+    reload();
+  });
+  const [registerDrawer] = useDrawerInner((data) => {
+    articleId.value = data.record.articleid;
+  });
+  const [registerTable, { reload }] = useTable({
+    title: '章节列表',
+    api: chapterList,
+    columns: chapterColumns,
+    fetchSetting: { totalField: 'pageInfo.total' },
+    immediate: false,
+    defSort: {
+      orderBy: 'chapterid',
+      orderType: 'asc',
+    },
+    searchInfo: {
+      articleid: articleId.value,
+    },
+    actionColumn: {
+      width: 180,
+      title: '操作',
+      dataIndex: 'action',
+      fixed: 'right',
+    },
+  });
+</script>

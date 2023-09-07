@@ -26,6 +26,9 @@
             </div>
           </div>
         </template>
+        <template v-else-if="column.key === 'button'">
+          <a-button type="primary" @click="handleChapter(record)" size="small"> 章节管理 </a-button>
+        </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
@@ -55,6 +58,7 @@
     </BasicTable>
   </div>
   <NovelModal @register="registerModal" @success="handelSuccess" />
+  <ChapterDrawer @register="registerDrawer" />
 </template>
 
 <script lang="ts" setup>
@@ -63,8 +67,11 @@
   import { audioList } from '@/api/audio/novel';
   import NovelModal from '@/views/audio/novel/components/NovelModal.vue';
   import { useModal } from '/@/components/Modal';
+  import { useDrawer } from '/@/components/Drawer';
+  import ChapterDrawer from '@/views/audio/novel/components/ChapterDrawer.vue';
 
   const [registerModal, { openModal }] = useModal();
+  const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerTable, { reload, updateTableDataRecord }] = useTable({
     title: '有声列表',
     rowKey: 'articleid',
@@ -113,5 +120,11 @@
     } else {
       reload();
     }
+  }
+
+  function handleChapter(record) {
+    openDrawer(true, {
+      record,
+    });
   }
 </script>
