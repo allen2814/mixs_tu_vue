@@ -46,6 +46,8 @@
   import { useI18n } from '/@/hooks/web/useI18n';
   import type { ButtonProps } from '/@/components/Button';
   import Icon from '@/components/Icon/Icon.vue';
+  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { storageModeEnum } from '@/enums/uploadEnum';
 
   const props = {
     width: { type: [String, Number], default: '200px' },
@@ -92,7 +94,7 @@
       );
 
       function handleUploadSuccess({ source, data }) {
-        sourceValue.value = source;
+        sourceValue.value = attachUrl(data.url, storageModeEnum[data.storage_mode + 's']);
         emit('change', { source, data });
         createMessage.success(t('component.cropper.uploadSuccess'));
       }

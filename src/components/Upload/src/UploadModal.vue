@@ -61,6 +61,8 @@
   import { warn } from '/@/utils/log';
   import FileList from './FileList.vue';
   import { useI18n } from '/@/hooks/web/useI18n';
+  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { storageModeEnum } from '@/enums/uploadEnum';
 
   export default defineComponent({
     components: { BasicModal, Upload, Alert, FileList },
@@ -252,7 +254,12 @@
         for (const item of fileListRef.value) {
           const { status, responseData } = item;
           if (status === UploadResultStatus.SUCCESS && responseData) {
-            fileList.push(responseData.url);
+            fileList.push(
+              attachUrl(
+                responseData.data.url,
+                storageModeEnum[responseData.data.storage_mode + 's'],
+              ),
+            );
           }
         }
         // 存在一个上传成功的即可保存
