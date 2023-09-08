@@ -33,3 +33,7 @@ export function uploadImgApi(
     params,
   );
 }
+
+export function storageConfig(storage: string) {
+  return defHttp.get({ url: '/system/storage/config', params: { storage } });
+}

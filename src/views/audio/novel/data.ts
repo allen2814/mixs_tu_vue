@@ -371,3 +371,98 @@ export const chapterColumns: BasicColumn[] = [
     dataIndex: 'chapterorder',
   },
 ];
+
+export const chapterSchemas: FormSchema[] = [
+  {
+    field: 'articleid',
+    label: '书单ID',
+    component: 'InputNumber',
+    required: true,
+    show: false,
+  },
+  {
+    field: 'name',
+    label: '章节名',
+    required: true,
+    component: 'Input',
+  },
+  {
+    field: 'ispay',
+    label: '收费章节',
+    required: true,
+    component: 'RadioGroup',
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '免费',
+          value: 0,
+        },
+        {
+          label: '收费',
+          value: 1,
+        },
+      ],
+    },
+  },
+  {
+    field: 'display',
+    label: '审核状态',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '待审核',
+          value: -1,
+        },
+        {
+          label: '待发布',
+          value: 0,
+        },
+        {
+          label: '正常',
+          value: 1,
+        },
+        {
+          label: '已屏蔽',
+          value: -2,
+        },
+        {
+          label: '审核失败',
+          value: -9,
+        },
+      ],
+    },
+  },
+  {
+    field: 'price',
+    label: '章节价格',
+    component: 'InputNumber',
+    defaultValue: 3,
+    required: true,
+    ifShow: ({ values }) => {
+      return values.ispay === 1;
+    },
+  },
+  {
+    field: 'audio_url',
+    label: '音频文件',
+    component: 'Upload',
+    required: true,
+    slot: 'audio_url',
+  },
+  {
+    field: 'lrc_url',
+    label: '字幕文件',
+    component: 'Upload',
+    slot: 'lrc_url',
+  },
+  {
+    field: 'chapterorder',
+    label: '排序',
+    component: 'Input',
+    defaultValue: 1,
+  },
+];
