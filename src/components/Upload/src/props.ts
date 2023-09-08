@@ -42,6 +42,11 @@ export const basicProps = {
     type: String as PropType<string>,
     default: null,
   },
+  //是否直传oss
+  direct: {
+    type: Boolean as PropType<boolean>,
+    default: false,
+  },
 };
 
 export const uploadContainerProps = {

@@ -1,6 +1,6 @@
 export enum StorageEnum {
   LOCAL = 'http://127.0.0.1:9504',
-  OSS = '',
+  OSS = 'https://fm-mixs-cn-radio.oss-cn-hangzhou.aliyuncs.com/',
   COS = '',
   QINIU = '',
 }

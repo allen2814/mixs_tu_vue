@@ -63,6 +63,8 @@
   import { useI18n } from '/@/hooks/web/useI18n';
   import { attachUrl } from '@/utils/helper/uploadHelper';
   import { storageModeEnum } from '@/enums/uploadEnum';
+  import OSS from 'ali-oss';
+  import { storageConfig } from '@/api/sys/upload';
 
   export default defineComponent({
     components: { BasicModal, Upload, Alert, FileList },
@@ -182,23 +184,58 @@
         }
         try {
           item.status = UploadResultStatus.UPLOADING;
-          const ret = await props.api?.(
-            {
-              data: {
-                ...(props.uploadParams || {}),
+          if (props.direct) {
+            //直传阿里云oss
+            storageConfig('oss').then(async (ret) => {
+              const option = {
+                endpoint: ret.endpoint,
+                accessKeyId: ret.accessId,
+                accessKeySecret: ret.accessSecret,
+                bucket: ret.bucket,
+                secure: true,
+                cname: false,
+              };
+              const progress = (p, _checkpoint) => {
+                // p Object的上传进度。
+                // _checkpoint 分片上传的断点信息。
+                item.percent = p * 100;
+              };
+              const client = new OSS(option);
+              try {
+                const filename = item.file.uid + '.' + item.file.name.split('.')[1];
+                const result = await client.multipartUpload(props.filename + filename, item.file, {
+                  progress,
+                });
+                item.status = UploadResultStatus.SUCCESS;
+                item.responseData = { data: { url: result.name, storage_mode: '2' } };
+              } catch (e) {
+                item.status = UploadResultStatus.ERROR;
+                return {
+                  success: false,
+                  error: e,
+                };
+              }
+            });
+          } else {
+            //本地上传
+            const ret = await props.api?.(
+              {
+                data: {
+                  ...(props.uploadParams || {}),
+                },
+                file: item.file,
+                name: props.name,
+                filename: props.filename,
               },
-              file: item.file,
-              name: props.name,
-              filename: props.filename,
-            },
-            function onUploadProgress(progressEvent: ProgressEvent) {
-              const complete = ((progressEvent.loaded / progressEvent.total) * 100) | 0;
-              item.percent = complete;
-            },
-          );
-          const { data } = ret;
-          item.status = UploadResultStatus.SUCCESS;
-          item.responseData = data;
+              function onUploadProgress(progressEvent: ProgressEvent) {
+                const complete = ((progressEvent.loaded / progressEvent.total) * 100) | 0;
+                item.percent = complete;
+              },
+            );
+            const { data } = ret;
+            item.status = UploadResultStatus.SUCCESS;
+            item.responseData = data;
+          }
           return {
             success: true,
             error: null,
