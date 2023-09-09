@@ -1,7 +1,9 @@
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { h } from 'vue';
 import { Badge, Switch, Tag } from 'ant-design-vue';
-import { uploadImgApi } from '@/api/sys/upload';
+import { uploadApi, uploadImgApi } from '@/api/sys/upload';
+import { useMessage } from '@/hooks/web/useMessage';
+import { changeStatus } from '@/api/audio/novel';
 
 export const columns: BasicColumn[] = [
   {
@@ -45,13 +47,33 @@ export const columns: BasicColumn[] = [
     title: '上架状态',
     dataIndex: ['audio', 'is_sale'],
     fixed: 'right',
-    customRender: ({ value }) => {
+    customRender: ({ record }) => {
+      console.log(record);
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
       return h(Switch, {
-        checked: value,
+        checked: record.audio.is_sale,
         checkedChildren: '上架',
         unCheckedChildren: '下架',
         checkedValue: 1,
         unCheckedValue: 0,
+        loading: record.pendingStatus,
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          const { createMessage } = useMessage();
+          changeStatus(record.articleid, checked)
+            .then(() => {
+              record.audio.is_sale = checked;
+              createMessage.success(`已成功修改书单状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改书单状态失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
+        },
       });
     },
   },
@@ -289,6 +311,29 @@ export const Schemas: FormSchema[] = [
     },
   },
   {
+    field: 'theater_type',
+    label: '剧场类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '无剧场',
+          value: 1,
+        },
+        {
+          label: '悬疑剧场',
+          value: 2,
+        },
+        {
+          label: '甜宠剧场',
+          value: 3,
+        },
+      ],
+    },
+  },
+  {
     field: 'is_esilver_buy',
     label: '代金券购买',
     component: 'RadioGroup',
@@ -451,13 +496,27 @@ export const chapterSchemas: FormSchema[] = [
     label: '音频文件',
     component: 'Upload',
     required: true,
-    slot: 'audio_url',
+    componentProps: {
+      api: uploadApi,
+      maxSize: 500,
+      maxNumber: 1,
+      multiple: false,
+      accept: ['audio/*'],
+      direct: true,
+    },
   },
   {
     field: 'lrc_url',
     label: '字幕文件',
     component: 'Upload',
-    slot: 'lrc_url',
+    componentProps: {
+      api: uploadApi,
+      maxSize: 500,
+      maxNumber: 1,
+      multiple: false,
+      accept: ['lrc/*'],
+      direct: true,
+    },
   },
   {
     field: 'chapterorder',

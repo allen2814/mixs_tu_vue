@@ -4,6 +4,7 @@ enum Api {
   ChapterList = '/audio/chapter/index',
   UpdateChapter = '/audio/chapter/update',
   AddChapter = '/audio/chapter/save',
+  DeleteChapter = '/audio/chapter/delete',
 }
 
 export function chapterList(params: any) {
@@ -16,4 +17,8 @@ export function addChapter(params: any) {
 
 export function updateChapter(id: number, params: any) {
   return defHttp.put({ url: Api.UpdateChapter + `/${id}`, params });
+}
+
+export function deleteChapter(id: number) {
+  return defHttp.delete({ url: Api.DeleteChapter, params: { ids: id } });
 }

@@ -3,6 +3,7 @@ import { defHttp } from '/@/utils/http/axios';
 enum Api {
   GetAudioList = '/audio/novel/index',
   UpdateAudio = '/audio/novel/update',
+  DeleteNovel = '/audio/novel/delete',
 }
 
 export function audioList(params = {}) {
@@ -12,6 +13,18 @@ export function audioList(params = {}) {
 export function audioSave(params = {}) {
   return defHttp.post({ url: Api.GetAudioList, params });
 }
+
 export function update(id: number, params: any) {
   return defHttp.put({ url: Api.UpdateAudio + `/${id}`, params });
+}
+
+export function changeStatus(id: number, status: string | number) {
+  return defHttp.put(
+    { url: '/audio/novel/changeStatus', params: { id, status } },
+    { errorMessageMode: 'modal' },
+  );
+}
+
+export function deleteNovel(id: number) {
+  return defHttp.delete({ url: Api.DeleteNovel, params: { ids: id } });
 }

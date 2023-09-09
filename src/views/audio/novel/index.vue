@@ -64,7 +64,7 @@
 <script lang="ts" setup>
   import { BasicTable, useTable, TableAction, TableImg } from '/@/components/Table';
   import { columns } from '@/views/audio/novel/data';
-  import { audioList } from '@/api/audio/novel';
+  import { audioList, deleteNovel } from '@/api/audio/novel';
   import NovelModal from '@/views/audio/novel/components/NovelModal.vue';
   import { useModal } from '/@/components/Modal';
   import { useDrawer } from '/@/components/Drawer';
@@ -72,7 +72,7 @@
 
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
-  const [registerTable, { reload, updateTableDataRecord }] = useTable({
+  const [registerTable, { reload, updateTableDataRecord, deleteTableDataRecord }] = useTable({
     title: '有声列表',
     rowKey: 'articleid',
     columns,
@@ -111,7 +111,9 @@
   }
 
   function handleDelete(record) {
-    reload();
+    deleteNovel(record.articleid).then(() => {
+      deleteTableDataRecord(record.articleid);
+    });
   }
 
   function handelSuccess({ isUpdate, values }) {

@@ -1,32 +1,7 @@
 <template>
   <BasicModal @register="registerModal" v-bind="$attrs" :title="getTitle" width="40%" @ok="submit">
     <div class="p-2">
-      <BasicForm @register="registerForm">
-        <template #audio_url="{ model, field }">
-          <BasicUpload
-            :value="model[field] ? [model[field]] : []"
-            :api="uploadApi"
-            maxSize="500"
-            maxNumber="1"
-            :multiple="false"
-            :accept="accept"
-            :direct="true"
-            :filename="ossPath + '/mp3/'"
-          />
-        </template>
-        <template #lrc_url="{ model, field }">
-          <BasicUpload
-            :value="model[field] ? [model[field]] : []"
-            :api="uploadApi"
-            maxSize="500"
-            maxNumber="1"
-            :multiple="false"
-            :accept="accept"
-            :direct="true"
-            :filename="ossPath + '/lrc/'"
-          />
-        </template>
-      </BasicForm>
+      <BasicForm @register="registerForm" />
     </div>
   </BasicModal>
 </template>
@@ -36,11 +11,8 @@
   import { BasicForm, useForm } from '@/components/Form';
   import { computed, unref, ref } from 'vue';
   import { chapterSchemas } from '@/views/audio/novel/data';
-  import BasicUpload from '@/components/Upload/src/BasicUpload.vue';
-  import { uploadApi } from '@/api/sys/upload';
   import { addChapter, updateChapter } from '@/api/audio/chapter';
 
-  const accept = ['audio/*'];
   const isUpdate = ref<boolean>(false);
   const rowId = ref(0);
   const articleId = ref();
@@ -61,15 +33,29 @@
     setFieldsValue({
       articleid: aid,
     });
+    updateSchema([
+      {
+        field: 'audio_url',
+        componentProps: {
+          filename: ossPath.value + '/mp3/',
+        },
+      },
+    ]);
     if (unref(isUpdate)) {
       rowId.value = data.record.chapterid;
+
+      setFieldsValue({
+        ...data.record,
+        audio_url: [data.record.audio.audio_url],
+        lrc_url: data.record.audio.lrc_url ? [data.record.audio.lrc_url] : '',
+      });
     } else {
       setFieldsValue({
         chapterorder: chapters.value + 1,
       });
     }
   });
-  const [registerForm, { resetFields, validate, setFieldsValue }] = useForm({
+  const [registerForm, { resetFields, validate, setFieldsValue, updateSchema }] = useForm({
     showActionButtonGroup: false,
     schemas: chapterSchemas,
     baseColProps: { span: 18 },
@@ -79,13 +65,13 @@
   async function submit() {
     try {
       const values = await validate();
-      console.log(values);
       setModalProps({ confirmLoading: true });
       if (!unref(isUpdate)) {
         await addChapter(values);
       } else {
         await updateChapter(rowId.value, values);
       }
+      closeModal();
       emits('success', { isUpdate: unref(isUpdate), values: { ...values, id: rowId.value } });
     } finally {
       setModalProps({ confirmLoading: false });
