@@ -19,7 +19,7 @@
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { BasicForm, useForm } from '/@/components/Form/index';
   import { accountFormSchema } from './data';
-  import { AccountDetail, getAllRoleList, userAdd, userUpdate } from '/@/api/demo/system';
+  import { AccountDetail, getAllRoleList, userAdd, userUpdate } from '/src/api/sys/system';
   import { CropperAvatar } from '/@/components/Cropper';
   import { uploadImgApi } from '/@/api/sys/upload';
 

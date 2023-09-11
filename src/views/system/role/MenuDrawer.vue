@@ -35,7 +35,7 @@
     roleAdd,
     roleUpdate,
     updateMenuPermission,
-  } from '/@/api/demo/system';
+  } from '/src/api/sys/system';
 
   const emit = defineEmits(['success', 'register']);
   const treeData = ref<TreeItem[]>([]);

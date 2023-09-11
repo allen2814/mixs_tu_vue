@@ -16,7 +16,7 @@
   import { formSchema } from './menu.data';
   import { BasicDrawer, useDrawerInner } from '/@/components/Drawer';
 
-  import { menuAdd, MenuTree, menuUpdate } from '/@/api/demo/system';
+  import { menuAdd, MenuTree, menuUpdate } from '/src/api/sys/system';
 
   const emit = defineEmits(['success', 'register']);
   const isUpdate = ref(true);

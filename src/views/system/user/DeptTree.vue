@@ -17,7 +17,7 @@
   import { onMounted, ref } from 'vue';
 
   import { BasicTree, TreeItem } from '/@/components/Tree';
-  import { getDepTree } from '/@/api/demo/system';
+  import { getDepTree } from '/src/api/sys/system';
 
   const treeData = ref<TreeItem[]>([]);
   const emit = defineEmits(['select']);

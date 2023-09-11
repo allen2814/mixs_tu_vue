@@ -39,7 +39,7 @@
   import { nextTick } from 'vue';
 
   import { BasicTable, useTable, TableAction } from '/@/components/Table';
-  import { getMenuList, menuDelete } from '/@/api/demo/system';
+  import { getMenuList, menuDelete } from '/src/api/sys/system';
 
   import { useDrawer } from '/@/components/Drawer';
   import MenuDrawer from './MenuDrawer.vue';

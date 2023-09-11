@@ -1,15 +1,4 @@
-import {
-  AccountParams,
-  DeptListItem,
-  RoleParams,
-  RolePageParams,
-  MenuListGetResultModel,
-  DeptListGetResultModel,
-  AccountListGetResultModel,
-  RolePageListGetResultModel,
-  RoleListGetResultModel,
-} from './model/systemModel';
-import { defHttp } from '/@/utils/http/axios';
+import { defHttp } from '/src/utils/http/axios';
 
 enum Api {
   AccountList = '/system/user/index',
@@ -32,22 +21,19 @@ enum Api {
   RoleAdd = '/system/role/save',
   UserRole = '/system/role/getMenuByRole',
   UserMenuUpdate = '/system/role/menuPermission',
+  DepAdd = 'system/dept/save',
+  DepUpdate = 'system/dept/update',
 }
 
-export const getAccountList = (params: AccountParams) =>
-  defHttp.get<AccountListGetResultModel>({ url: Api.AccountList, params });
+export const getAccountList = (params) => defHttp.get({ url: Api.AccountList, params });
 
-export const getDeptList = (params?: DeptListItem) =>
-  defHttp.get<DeptListGetResultModel>({ url: Api.DeptList, params });
+export const getDeptList = (params?) => defHttp.get({ url: Api.DeptList, params });
 
-export const getMenuList = (params) =>
-  defHttp.get<MenuListGetResultModel>({ url: Api.MenuList, params });
+export const getMenuList = (params) => defHttp.get({ url: Api.MenuList, params });
 
-export const getRoleListByPage = (params?: RolePageParams) =>
-  defHttp.get<RolePageListGetResultModel>({ url: Api.RolePageList, params });
+export const getRoleListByPage = (params) => defHttp.get({ url: Api.RolePageList, params });
 
-export const getAllRoleList = (params?: RoleParams) =>
-  defHttp.get<RoleListGetResultModel>({ url: Api.GetAllRoleList, params });
+export const getAllRoleList = (params?) => defHttp.get({ url: Api.GetAllRoleList, params });
 
 export const setRoleStatus = (id: number, status: string | number) =>
   defHttp.put({ url: Api.setRoleStatus, params: { id, status } });
@@ -62,7 +48,7 @@ export function setAccountStatus(id: number, status: string | number) {
   );
 }
 
-export const getDepTree = (params?: DeptListItem) => defHttp.get({ url: Api.DepTree, params });
+export const getDepTree = (params?) => defHttp.get({ url: Api.DepTree, params });
 
 export function AccountDetail(id) {
   return defHttp.get({ url: Api.AccountDetail + `/${id}` });
@@ -121,4 +107,12 @@ export function menuUpdate(id: number, params: any) {
 
 export function menuDelete(params) {
   return defHttp.delete({ url: 'system/menu/delete', params });
+}
+
+export function depAdd(params) {
+  return defHttp.post({ url: Api.DepAdd, params });
+}
+
+export function depUpdate(id, params) {
+  return defHttp.put({ url: Api.DepUpdate + `/${id}`, params });
 }

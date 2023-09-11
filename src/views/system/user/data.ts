@@ -1,4 +1,4 @@
-import { getAllRoleList, getPostList, setAccountStatus, getDepTree } from '/@/api/demo/system';
+import { getAllRoleList, getPostList, setAccountStatus, getDepTree } from '/src/api/sys/system';
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { h } from 'vue';
 import { Switch } from 'ant-design-vue';

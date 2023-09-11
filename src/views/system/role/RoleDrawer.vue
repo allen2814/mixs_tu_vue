@@ -17,7 +17,7 @@
   import { BasicDrawer, useDrawerInner } from '/@/components/Drawer';
   import { TreeItem } from '/@/components/Tree';
 
-  import { getMenuList, roleAdd, roleUpdate } from '/@/api/demo/system';
+  import { getMenuList, roleAdd, roleUpdate } from '/src/api/sys/system';
 
   const emit = defineEmits(['success', 'register']);
   const isUpdate = ref(true);
