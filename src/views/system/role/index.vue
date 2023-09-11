@@ -28,15 +28,15 @@
                   return record.code !== 'superAdmin';
                 },
               },
-              {
-                label: '数据权限',
-                icon: 'material-symbols:layers-outline',
-                onClick: handleEdit.bind(null, record),
-                auth: ['system:role:dataPermission'],
-                ifShow: () => {
-                  return record.code !== 'superAdmin';
-                },
-              },
+              // {
+              //   label: '数据权限',
+              //   icon: 'material-symbols:layers-outline',
+              //   onClick: handleEdit.bind(null, record),
+              //   auth: ['system:role:dataPermission'],
+              //   ifShow: () => {
+              //     return record.code !== 'superAdmin';
+              //   },
+              // },
             ]"
           />
         </template>

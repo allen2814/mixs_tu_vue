@@ -1,4 +1,4 @@
-import { getAllRoleList, getDeptList, getPostList, setAccountStatus } from '/@/api/demo/system';
+import { getAllRoleList, getPostList, setAccountStatus, getDepTree } from '/@/api/demo/system';
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { h } from 'vue';
 import { Switch } from 'ant-design-vue';
@@ -129,7 +129,7 @@ export const accountFormSchema: FormSchema[] = [
     label: '所属部门',
     component: 'ApiTreeSelect',
     componentProps: {
-      api: getDeptList,
+      api: getDepTree,
       multiple: true,
       fieldNames: {
         label: 'label',

@@ -17,12 +17,12 @@
   import { onMounted, ref } from 'vue';
 
   import { BasicTree, TreeItem } from '/@/components/Tree';
-  import { getDeptList } from '/@/api/demo/system';
+  import { getDepTree } from '/@/api/demo/system';
 
   const treeData = ref<TreeItem[]>([]);
   const emit = defineEmits(['select']);
   async function fetch() {
-    treeData.value = (await getDeptList()) as unknown as TreeItem[];
+    treeData.value = (await getDepTree()) as unknown as TreeItem[];
     treeData.value.unshift({ label: '所有部门', id: '' });
   }
 

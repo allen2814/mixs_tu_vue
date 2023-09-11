@@ -15,7 +15,8 @@ enum Api {
   AccountList = '/system/user/index',
   AccountDetail = 'system/user/read',
   IsAccountExist = '/system/accountExist',
-  DeptList = '/system/dept/tree',
+  DepTree = '/system/dept/tree',
+  DeptList = '/system/dept/index',
   setRoleStatus = '/system/role/changeStatus',
   MenuList = '/system/menu/index',
   MenuTree = '/system/menu/tree',
@@ -60,6 +61,8 @@ export function setAccountStatus(id: number, status: string | number) {
     { errorMessageMode: 'modal' },
   );
 }
+
+export const getDepTree = (params?: DeptListItem) => defHttp.get({ url: Api.DepTree, params });
 
 export function AccountDetail(id) {
   return defHttp.get({ url: Api.AccountDetail + `/${id}` });
@@ -106,4 +109,16 @@ export function getUserRole(id) {
 
 export function updateMenuPermission(id, params = {}) {
   return defHttp.put({ url: Api.UserMenuUpdate + `/${id}`, params });
+}
+
+export function menuAdd(params: any) {
+  return defHttp.post({ url: 'system/menu/save', params });
+}
+
+export function menuUpdate(id: number, params: any) {
+  return defHttp.put({ url: `system/menu/update/${id}`, params });
+}
+
+export function menuDelete(params) {
+  return defHttp.delete({ url: 'system/menu/delete', params });
 }
