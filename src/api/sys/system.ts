@@ -21,8 +21,8 @@ enum Api {
   RoleAdd = '/system/role/save',
   UserRole = '/system/role/getMenuByRole',
   UserMenuUpdate = '/system/role/menuPermission',
-  DepAdd = 'system/dept/save',
-  DepUpdate = 'system/dept/update',
+  DepAdd = '/system/dept/save',
+  DepUpdate = '/system/dept/update',
 }
 
 export const getAccountList = (params) => defHttp.get({ url: Api.AccountList, params });
@@ -115,4 +115,24 @@ export function depAdd(params) {
 
 export function depUpdate(id, params) {
   return defHttp.put({ url: Api.DepUpdate + `/${id}`, params });
+}
+
+export function postList(params: any) {
+  return defHttp.get({ url: '/system/post/index', params });
+}
+
+export function postAdd(params) {
+  return defHttp.post({ url: '/system/post/save', params });
+}
+
+export function postUpdate(id: number, params: {}) {
+  return defHttp.put({ url: `/system/post/update/${id}`, params });
+}
+
+export function postDel(params) {
+  return defHttp.delete({ url: 'system/post/delete', params });
+}
+
+export function depDel(params) {
+  return defHttp.delete({ url: 'system/dept/delete', params });
 }
