@@ -11,10 +11,10 @@
       <template #author="{ model, field }">
         <ApiSelect
           :api="authorList"
-          showSearch
+          :showSearch="true"
           v-model:value="model[field]"
-          :filterOption="false"
-          resultField="items"
+          optionFilterProp="label"
+          :filterOption="true"
           labelField="nickname"
           valueField="authorid"
           :params="searchParams"

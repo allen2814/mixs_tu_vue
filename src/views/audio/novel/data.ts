@@ -48,7 +48,6 @@ export const columns: BasicColumn[] = [
     dataIndex: ['audio', 'is_sale'],
     fixed: 'right',
     customRender: ({ record }) => {
-      console.log(record);
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;
       }
@@ -150,9 +149,6 @@ export const Schemas: FormSchema[] = [
       maxNumber: 1,
       multiple: false,
       accept: ['image/*'],
-    },
-    colProps: {
-      span: 18,
     },
   },
   {
