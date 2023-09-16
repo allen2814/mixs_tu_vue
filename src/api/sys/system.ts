@@ -98,15 +98,15 @@ export function updateMenuPermission(id, params = {}) {
 }
 
 export function menuAdd(params: any) {
-  return defHttp.post({ url: 'system/menu/save', params });
+  return defHttp.post({ url: '/system/menu/save', params });
 }
 
 export function menuUpdate(id: number, params: any) {
-  return defHttp.put({ url: `system/menu/update/${id}`, params });
+  return defHttp.put({ url: `/system/menu/update/${id}`, params });
 }
 
 export function menuDelete(params) {
-  return defHttp.delete({ url: 'system/menu/delete', params });
+  return defHttp.delete({ url: '/system/menu/delete', params });
 }
 
 export function depAdd(params) {
