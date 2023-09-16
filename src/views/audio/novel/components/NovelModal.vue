@@ -66,6 +66,7 @@
         album_variety: audio?.album_variety,
         is_esilver_buy: audio?.is_esilver_buy,
         bookegold: data.record.sell.bookegold,
+        bookname: data.record.name.bookname,
       });
     }
   });

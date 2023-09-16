@@ -12,8 +12,12 @@ export const columns: BasicColumn[] = [
     width: '80px',
   },
   {
-    title: '书名',
+    title: '推广标题',
     dataIndex: 'articlename',
+  },
+  {
+    title: '原书名',
+    dataIndex: ['name', 'bookname'],
   },
   {
     title: '封面图',
@@ -136,6 +140,11 @@ export const Schemas: FormSchema[] = [
     label: '书名',
     component: 'Input',
     required: true,
+  },
+  {
+    field: 'bookname',
+    label: '原书名',
+    component: 'Input',
   },
   {
     field: 'cover',
