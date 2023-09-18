@@ -56,9 +56,9 @@
         </template>
       </template>
     </BasicTable>
+    <NovelModal @register="registerModal" @success="handelSuccess" />
+    <ChapterDrawer @register="registerDrawer" />
   </div>
-  <NovelModal @register="registerModal" @success="handelSuccess" />
-  <ChapterDrawer @register="registerDrawer" />
 </template>
 
 <script lang="ts" setup>
