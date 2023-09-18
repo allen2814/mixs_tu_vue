@@ -14,10 +14,12 @@ export const columns: BasicColumn[] = [
   {
     title: '推广标题',
     dataIndex: 'articlename',
+    ellipsis: false,
   },
   {
     title: '原书名',
     dataIndex: ['name', 'bookname'],
+    ellipsis: false,
   },
   {
     title: '封面图',
@@ -42,6 +44,10 @@ export const columns: BasicColumn[] = [
     title: '分类',
     dataIndex: ['sort', 'name'],
     width: 100,
+  },
+  {
+    title: '标签',
+    dataIndex: 'tags',
   },
   {
     title: '章节类型',
@@ -96,7 +102,7 @@ export const columns: BasicColumn[] = [
     width: 100,
     customRender: ({ value }) => {
       const color = value === 1 ? 'geekblue' : 'magenta';
-      const texts = value === 1 ? '非独家' : '独家';
+      const texts = value === 1 ? '独家' : '非独家';
       return h(Badge, { color: color, text: texts });
     },
   },
@@ -106,13 +112,14 @@ export const columns: BasicColumn[] = [
     width: 100,
     customRender: ({ value }) => {
       const color = value === 1 ? 'gold' : 'lime';
-      const texts = value === 1 ? '有声书' : '广播剧';
+      const texts = value === 1 ? '短播剧' : '广播剧';
       return h(Badge, { color: color, text: texts });
     },
   },
   {
     title: '代金券购买',
     dataIndex: ['audio', 'is_esilver_buy'],
+    defaultHidden: true,
     width: 100,
     customRender: ({ value }) => {
       const color = value === 1 ? 'yellow' : 'blue';
@@ -287,11 +294,11 @@ export const Schemas: FormSchema[] = [
       options: [
         {
           label: '非独家',
-          value: 1,
+          value: 0,
         },
         {
           label: '独家',
-          value: 2,
+          value: 1,
         },
       ],
     },
@@ -305,7 +312,7 @@ export const Schemas: FormSchema[] = [
     componentProps: {
       options: [
         {
-          label: '有声书',
+          label: '短播剧',
           value: 1,
         },
         {
