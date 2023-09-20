@@ -1,7 +1,19 @@
 <template>
   <BasicModal @register="registerModal" v-bind="$attrs" :title="getTitle" width="40%" @ok="submit">
     <div class="p-2">
-      <BasicForm @register="registerForm" />
+      <BasicForm @register="registerForm">
+        <template #audio_url="{ model, field }">
+          <BasicUpload
+            :api="uploadApi"
+            :maxSize="300"
+            :maxNumber="1"
+            :multiple="false"
+            :accept="['audio/*']"
+            :direct="true"
+            @upload="handleUpload"
+          />
+        </template>
+      </BasicForm>
     </div>
   </BasicModal>
 </template>
@@ -11,7 +23,9 @@
   import { BasicForm, useForm } from '@/components/Form';
   import { computed, unref, ref } from 'vue';
   import { chapterSchemas } from '@/views/audio/novel/data';
-  import { addChapter, updateChapter } from '@/api/audio/chapter';
+  import { addChapter, updateChapter, chapterDuration } from '@/api/audio/chapter';
+  import BasicUpload from '@/components/Upload/src/BasicUpload.vue';
+  import { uploadApi } from '@/api/sys/upload';
 
   const isUpdate = ref<boolean>(false);
   const rowId = ref(0);
@@ -48,6 +62,7 @@
         ...data.record,
         audio_url: [data.record.audio.audio_url],
         lrc_url: data.record.audio.lrc_url ? [data.record.audio.lrc_url] : '',
+        duration: data.record.audio.duration,
       });
     } else {
       setFieldsValue({
@@ -76,5 +91,13 @@
     } finally {
       setModalProps({ confirmLoading: false });
     }
+  }
+
+  function handleUpload(e) {
+    const data = e[0];
+    chapterDuration({ file: data.file }).then((e) => {
+      const duration = e.data.data.seconds;
+      setFieldsValue({ duration });
+    });
   }
 </script>

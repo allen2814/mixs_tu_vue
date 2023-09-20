@@ -4,6 +4,7 @@ enum Api {
   GetAudioList = '/audio/novel/index',
   UpdateAudio = '/audio/novel/update',
   DeleteNovel = '/audio/novel/delete',
+  NovelType = '/audio/type/index',
 }
 
 export function audioList(params = {}) {
@@ -27,4 +28,8 @@ export function changeStatus(id: number, status: string | number) {
 
 export function deleteNovel(id: number) {
   return defHttp.delete({ url: Api.DeleteNovel, params: { ids: id } });
+}
+
+export function typeList(params = {}) {
+  return defHttp.get({ url: Api.NovelType, params });
 }

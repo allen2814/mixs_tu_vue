@@ -33,6 +33,7 @@
   import { authorList } from '@/api/audio/author';
   import { useDebounceFn } from '@vueuse/core';
   import { audioSave, update } from '@/api/audio/novel';
+  import { last } from 'lodash-es';
 
   const isUpdate = ref(true);
   const rowId = ref();
@@ -54,6 +55,13 @@
       rowId.value = data.record.articleid;
       let audio = data.record.audio;
 
+      updateSchema({
+        field: 'sortid',
+        componentProps: {
+          displayRenderArray: data.record.sortname,
+        },
+      });
+
       setFieldsValue({
         ...data.record,
         cover: data.record.cover ? [data.record.cover] : '',
@@ -72,7 +80,7 @@
     }
   });
 
-  const [registerForm, { validate, resetFields, setFieldsValue }] = useForm({
+  const [registerForm, { validate, resetFields, setFieldsValue, updateSchema }] = useForm({
     labelWidth: 100,
     schemas: Schemas,
     showActionButtonGroup: false,
@@ -82,6 +90,7 @@
   async function submit() {
     try {
       const values = await validate();
+      values.sortid = last(values.sortid);
       setModalProps({ confirmLoading: true });
       if (unref(isUpdate)) {
         await update(rowId.value, values);

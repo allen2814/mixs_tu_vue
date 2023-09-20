@@ -25,6 +25,7 @@
       @register="registerUploadModal"
       @change="handleChange"
       @delete="handleDelete"
+      @upload="handleUpload"
     />
 
     <UploadPreviewModal
@@ -52,7 +53,7 @@
     name: 'BasicUpload',
     components: { UploadModal, Space, UploadPreviewModal, Icon, Tooltip },
     props: uploadContainerProps,
-    emits: ['change', 'delete', 'preview-delete', 'update:value'],
+    emits: ['change', 'delete', 'preview-delete', 'update:value', 'upload'],
 
     setup(props, { emit, attrs }) {
       const { t } = useI18n();
@@ -105,6 +106,10 @@
         emit('preview-delete', url);
       }
 
+      function handleUpload(file: File) {
+        emit('upload', file);
+      }
+
       return {
         registerUploadModal,
         openUploadModal,
@@ -118,6 +123,7 @@
         handleDelete,
         handlePreviewDelete,
         t,
+        handleUpload,
       };
     },
   });

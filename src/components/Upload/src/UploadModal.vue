@@ -75,7 +75,7 @@
         default: () => [],
       },
     },
-    emits: ['change', 'register', 'delete'],
+    emits: ['change', 'register', 'delete', 'upload'],
     setup(props, { emit }) {
       const state = reactive<{ fileList: FileItem[] }>({
         fileList: [],
@@ -303,6 +303,7 @@
         if (fileList.length <= 0) {
           return createMessage.warning(t('component.upload.saveError'));
         }
+        emit('upload', fileListRef.value);
         fileListRef.value = [];
         closeModal();
         emit('change', fileList);

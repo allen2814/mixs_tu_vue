@@ -3,7 +3,8 @@ import { h } from 'vue';
 import { Badge, Switch, Tag } from 'ant-design-vue';
 import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 import { useMessage } from '@/hooks/web/useMessage';
-import { changeStatus } from '@/api/audio/novel';
+import { changeStatus, typeList } from '@/api/audio/novel';
+import { chapterDuration } from '@/api/audio/chapter';
 
 export const columns: BasicColumn[] = [
   {
@@ -191,6 +192,24 @@ export const Schemas: FormSchema[] = [
           value: 2,
         },
       ],
+    },
+  },
+  {
+    field: 'sortid',
+    label: '分类',
+    component: 'ApiCascader',
+    componentProps: {
+      api: typeList,
+      asyncFetchParamKey: 'pid',
+      dataField: 'data',
+      labelField: 'name',
+      valueField: 'typeid',
+      initFetchParams: {
+        pid: '0',
+      },
+      isLeaf: (record) => {
+        return record.topid !== 0;
+      },
     },
   },
   {
@@ -508,13 +527,32 @@ export const chapterSchemas: FormSchema[] = [
     label: '音频文件',
     component: 'Upload',
     required: true,
+    slot: 'audio_url',
+    // componentProps: ({ formModel }) => {
+    //   return {
+    //     api: uploadApi,
+    //     maxSize: 500,
+    //     maxNumber: 1,
+    //     multiple: false,
+    //     accept: ['audio/*'],
+    //     direct: true,
+    //     onUpload: (e) => {
+    //       const data = e[0];
+    //       chapterDuration({ file: data.file }).then((e) => {
+    //         formModel.duration = e.data.data.seconds;
+    //       });
+    //     },
+    //   };
+    // },
+  },
+  {
+    field: 'duration',
+    label: '音频时长',
+    component: 'InputNumber',
+    defaultValue: 0,
     componentProps: {
-      api: uploadApi,
-      maxSize: 500,
-      maxNumber: 1,
-      multiple: false,
-      accept: ['audio/*'],
-      direct: true,
+      disabled: true,
+      addonAfter: '秒',
     },
   },
   {

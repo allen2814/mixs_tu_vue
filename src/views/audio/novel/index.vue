@@ -117,11 +117,12 @@
   }
 
   function handelSuccess({ isUpdate, values }) {
-    if (isUpdate) {
-      updateTableDataRecord(values.id, values);
-    } else {
-      reload();
-    }
+    // if (isUpdate) {
+    //   console.log(values);
+    //   updateTableDataRecord(values.id, values);
+    // } else {
+    reload();
+    // }
   }
 
   function handleChapter(record) {
