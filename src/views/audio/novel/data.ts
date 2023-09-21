@@ -4,7 +4,6 @@ import { Badge, Switch, Tag } from 'ant-design-vue';
 import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus, typeList } from '@/api/audio/novel';
-import { chapterDuration } from '@/api/audio/chapter';
 
 export const columns: BasicColumn[] = [
   {
