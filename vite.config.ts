@@ -17,7 +17,7 @@ export default defineApplicationConfig({
     server: {
       proxy: {
         '/api': {
-          target: 'http://127.0.0.1:9504',
+          target: 'http://127.0.0.1:9501',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/api`), ''),
@@ -25,13 +25,13 @@ export default defineApplicationConfig({
           // secure: false
         },
         '/uploadFile': {
-          target: 'http://127.0.0.1:9504/system/uploadFile',
+          target: 'http://127.0.0.1:9501/system/uploadFile',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/uploadFile`), ''),
         },
         '/uploadImage': {
-          target: 'http://127.0.0.1:9504/system/uploadImage',
+          target: 'http://127.0.0.1:9501/system/uploadImage',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/uploadImage`), ''),
