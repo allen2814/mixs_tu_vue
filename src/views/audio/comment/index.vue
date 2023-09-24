@@ -9,7 +9,7 @@
         >
           <div
             class="flex items-center p-2 border-b-1 border-gray-100 cursor-pointer relative"
-            :class="[item.articleid === audioId ? 'bg-primary bg-opacity-5 active' : '']"
+            :class="[item.articleid === audioId ? 'bg-blue-700 bg-opacity-5 active' : '']"
             v-for="(item, key) in audio"
             :key="key"
             @click="handleAudio(item.articleid)"
@@ -26,7 +26,7 @@
       </div>
     </div>
     <div class="bg-white min-w-0 flex-1 relative overscroll-auto ml-3">
-      <BasicTable @register="registerTable">
+      <BasicTable @register="registerTable" v-show="audioId">
         <template #toolbar>
           <a-button type="primary" @click="handleCreate" v-auth="['audio:comment:save']"
             >新增评论</a-button
@@ -41,7 +41,9 @@
           </template>
         </template>
       </BasicTable>
+      <Empty description="请选择需要查看的课程" v-show="!audioId" />
     </div>
+    <CommentDrawer @register="registerDrawer" />
   </PageWrapper>
 </template>
 
@@ -51,9 +53,11 @@
   import { PageWrapper } from '/@/components/Page';
   import { onMounted, ref, unref, watch, reactive } from 'vue';
   import { audioList } from '@/api/audio/novel';
-  import { Image, Spin, Avatar } from 'ant-design-vue';
+  import { Image, Spin, Avatar, Empty } from 'ant-design-vue';
   import { columns } from '@/views/audio/comment/data';
   import { commentList } from '@/api/audio/comment';
+  import CommentDrawer from '@/views/audio/comment/components/CommentDrawer.vue';
+  import { useDrawer } from '@/components/Drawer';
 
   const audioId = ref();
   const audio = ref([]);
@@ -62,6 +66,8 @@
   const totalPage = ref(1);
   const loading = ref<boolean>(false);
   const search = reactive({});
+
+  const [registerDrawer, { openDrawer }] = useDrawer();
 
   const [registerTable, { reload }] = useTable({
     api: commentList,
@@ -77,7 +83,6 @@
   });
 
   watch(page, (page) => {
-    console.log(page);
     fetch();
   });
 
@@ -96,18 +101,19 @@
   }
 
   function handleCreate() {
-    console.log(
-      getScroll().getScrollWrap().scrollHeight,
-      getScroll().getScrollWrap().clientHeight,
-      getScroll().getScrollWrap().scrollTop,
-    );
+    openDrawer(true, { isUpdate: false, article_id: audioId.value });
   }
 
-  function handleEdit() {}
+  function handleEdit(record) {
+    openDrawer(true, {
+      isUpdate: true,
+      record,
+    });
+  }
 
   function handleAudio(id) {
-    console.log(id);
     search.article_id = id;
+    audioId.value = id;
     reload();
   }
 
@@ -130,3 +136,17 @@
     return scroll;
   }
 </script>
+
+<style lang="less">
+  .active:after {
+    --tw-bg-opacity: 1;
+    background-color: rgba(64, 128, 255, var(--tw-bg-opacity));
+    display: block;
+    height: 100%;
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    width: 3px;
+    content: '';
+  }
+</style>

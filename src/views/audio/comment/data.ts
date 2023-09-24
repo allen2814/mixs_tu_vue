@@ -1,8 +1,10 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Badge, Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/audio/comment';
+import dayjs, { Dayjs } from 'dayjs';
+import { chapterList } from '@/api/audio/chapter';
 
 export const columns: BasicColumn[] = [
   {
@@ -107,6 +109,89 @@ export const columns: BasicColumn[] = [
             });
         },
       });
+    },
+  },
+];
+
+export const Schemas: FormSchema[] = [
+  {
+    field: 'article_id',
+    label: '短播剧',
+    component: 'Input',
+    show: false,
+  },
+  {
+    field: 'chapter_id',
+    label: '评论章节',
+    component: 'ApiSelect',
+    required: true,
+    //slot: 'chapter',
+    componentProps: ({ formModel }) => {
+      return {
+        api: chapterList,
+        params: { articleid: formModel['article_id'] },
+        resultField: 'items',
+        labelField: 'name',
+        valueField: 'chapterid',
+        immediate: false,
+      };
+    },
+  },
+  {
+    field: 'is_fake',
+    label: '虚拟评价',
+    component: 'Input',
+    defaultValue: 1,
+    required: true,
+    show: false,
+  },
+  {
+    label: '评论时间',
+    field: 'date_type',
+    component: 'RadioGroup',
+    defaultValue: '1',
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '随机',
+          value: '1',
+        },
+        {
+          label: '当前时间',
+          value: '2',
+        },
+        {
+          label: '指定时间',
+          value: '3',
+        },
+      ],
+    },
+  },
+  {
+    label: '选择时间',
+    field: 'date',
+    component: 'DatePicker',
+    required: true,
+    componentProps: {
+      showTime: true,
+      disabledDate: (current: Dayjs) => {
+        return current && current > dayjs();
+      },
+    },
+    ifShow: ({ values }) => {
+      return values.date_type === '3';
+    },
+  },
+  {
+    label: '评论内容',
+    field: 'content',
+    component: 'InputTextArea',
+    required: true,
+    componentProps: {
+      showCount: true,
+      maxlength: 200,
+      autosize: true,
     },
   },
 ];
