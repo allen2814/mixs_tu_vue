@@ -123,19 +123,8 @@ export const Schemas: FormSchema[] = [
   {
     field: 'chapter_id',
     label: '评论章节',
-    component: 'ApiSelect',
+    component: 'Cascader',
     required: true,
-    //slot: 'chapter',
-    componentProps: ({ formModel }) => {
-      return {
-        api: chapterList,
-        params: { articleid: formModel['article_id'] },
-        resultField: 'items',
-        labelField: 'name',
-        valueField: 'chapterid',
-        immediate: false,
-      };
-    },
   },
   {
     field: 'is_fake',
@@ -191,7 +180,30 @@ export const Schemas: FormSchema[] = [
     componentProps: {
       showCount: true,
       maxlength: 200,
-      autosize: true,
+      autoSize: true,
+    },
+  },
+  {
+    label: '审核',
+    field: 'status',
+    component: 'RadioGroup',
+    defaultValue: 0,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '待审核',
+          value: 0,
+        },
+        {
+          label: '审核通过',
+          value: 1,
+        },
+        {
+          label: '审核拒绝',
+          value: -1,
+        },
+      ],
     },
   },
 ];

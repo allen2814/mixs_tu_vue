@@ -2,6 +2,9 @@
   <PageWrapper contentClass="flex" contentFullHeight fixedHeight>
     <div class="bg-white w-1/6">
       <div class="h-full flex flex-col">
+        <div class="p-2 shadow-sm flex-shrink-0">
+          <InputSearch enter-button placeholder="短播剧关键词搜素" @search="handleSearch" />
+        </div>
         <div
           ref="scrollRef"
           class="flex-1 min-h-0 overscroll-contain overflow-y-auto relative"
@@ -35,15 +38,41 @@
         <template #bodyCell="{ column, record, text }">
           <template v-if="column.key === 'user'">
             <div class="flex flex-col items-center">
-              <Avatar :src="record.user.avatar" />
-              <span>{{ record.user.nickname }}</span>
+              <Avatar :src="record.user?.avatar || 'avatar.png'" />
+              <span>{{ record.user?.nickname }}</span>
             </div>
+          </template>
+
+          <template v-else-if="column.key === 'action'">
+            <TableAction
+              :actions="[
+                {
+                  label: '编辑',
+                  icon: 'clarity:note-edit-line',
+                  tooltip: '编辑评论信息',
+                  onClick: handleEdit.bind(null, record),
+                  auth: ['audio:comment:update'],
+                },
+                {
+                  label: '删除',
+                  icon: 'ant-design:delete-outlined',
+                  color: 'error',
+                  tooltip: '删除此评论',
+                  auth: ['audio:comment:delete'],
+                  popConfirm: {
+                    title: '是否确认删除',
+                    placement: 'left',
+                    confirm: handleDelete.bind(null, record),
+                  },
+                },
+              ]"
+            />
           </template>
         </template>
       </BasicTable>
       <Empty description="请选择需要查看的课程" v-show="!audioId" />
     </div>
-    <CommentDrawer @register="registerDrawer" />
+    <CommentDrawer @register="registerDrawer" @success="handleSuccess" />
   </PageWrapper>
 </template>
 
@@ -53,9 +82,9 @@
   import { PageWrapper } from '/@/components/Page';
   import { onMounted, ref, unref, watch, reactive } from 'vue';
   import { audioList } from '@/api/audio/novel';
-  import { Image, Spin, Avatar, Empty } from 'ant-design-vue';
+  import { Image, Spin, Avatar, Empty, Input } from 'ant-design-vue';
   import { columns } from '@/views/audio/comment/data';
-  import { commentList } from '@/api/audio/comment';
+  import { commentList, destory } from '@/api/audio/comment';
   import CommentDrawer from '@/views/audio/comment/components/CommentDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
 
@@ -66,12 +95,15 @@
   const totalPage = ref(1);
   const loading = ref<boolean>(false);
   const search = reactive({});
+  const InputSearch = Input.Search;
+  const searchValue = ref('');
 
   const [registerDrawer, { openDrawer }] = useDrawer();
 
-  const [registerTable, { reload }] = useTable({
+  const [registerTable, { reload, deleteTableDataRecord }] = useTable({
     api: commentList,
     title: '评论列表',
+    rowKey: 'article_comment_id',
     columns: columns,
     searchInfo: search,
     immediate: false,
@@ -80,9 +112,15 @@
       orderType: 'desc',
     },
     showIndexColumn: false,
+    actionColumn: {
+      width: 180,
+      title: '操作',
+      dataIndex: 'action',
+      fixed: 'right',
+    },
   });
 
-  watch(page, (page) => {
+  watch([page, searchValue], () => {
     fetch();
   });
 
@@ -92,7 +130,13 @@
 
   function fetch() {
     loading.value = true;
-    audioList({ bookType: 3, page: page.value, pageSize: 10 }).then((res) => {
+    const audioSearch = {
+      bookType: 3,
+      page: page.value,
+      pageSize: 10,
+      articlename: searchValue.value,
+    };
+    audioList(audioSearch).then((res) => {
       const items = res.items.map((item) => ({ ...item }));
       audio.value.push(...items);
       totalPage.value = res.pageInfo.totalPage;
@@ -108,6 +152,13 @@
     openDrawer(true, {
       isUpdate: true,
       record,
+      article_id: audioId.value,
+    });
+  }
+
+  function handleDelete(record) {
+    destory(record.article_comment_id).then(() => {
+      deleteTableDataRecord(record.article_comment_id);
     });
   }
 
@@ -115,6 +166,17 @@
     search.article_id = id;
     audioId.value = id;
     reload();
+  }
+
+  function handleSuccess() {
+    reload();
+  }
+
+  function handleSearch(e) {
+    console.log(e);
+    audio.value = [];
+    searchValue.value = e;
+    page.value = 1;
   }
 
   function handleScroll() {
