@@ -173,7 +173,6 @@
   }
 
   function handleSearch(e) {
-    console.log(e);
     audio.value = [];
     searchValue.value = e;
     page.value = 1;

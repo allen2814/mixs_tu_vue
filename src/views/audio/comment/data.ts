@@ -4,7 +4,6 @@ import { Badge, Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/audio/comment';
 import dayjs, { Dayjs } from 'dayjs';
-import { chapterList } from '@/api/audio/chapter';
 
 export const columns: BasicColumn[] = [
   {
