@@ -4,10 +4,21 @@
       <template #toolbar>
         <a-button type="primary" @click="handleCreate">添加模块</a-button>
       </template>
-      <template #bodyCell="{ column, record, text }">
+      <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'action'">
           <TableAction
             :actions="[
+              {
+                color: 'success',
+                label: '安装数据',
+                icon: 'clarity:install-line',
+                tooltip: '安装模块',
+                onClick: handleInstall.bind(null, record),
+                auth: ['setting:module:install'],
+                ifShow: () => {
+                  return !(record.name == 'System' || record.name == 'Setting');
+                },
+              },
               {
                 label: record.enabled ? '停用' : '启用',
                 icon: 'clarity:note-edit-line',
@@ -18,6 +29,7 @@
                   return !(record.name == 'System' || record.name == 'Setting');
                 },
               },
+
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
@@ -45,7 +57,7 @@
 <script setup lang="ts">
   import BasicTable from '@/components/Table/src/BasicTable.vue';
   import { TableAction, useTable } from '@/components/Table';
-  import { changeStatus, destroy, list } from '@/api/setting/module';
+  import { changeStatus, destroy, install, list } from '@/api/setting/module';
   import { columns } from '@/views/setting/module/data';
   import ModuleDrawer from '@/views/setting/module/components/ModuleDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
@@ -56,7 +68,6 @@
     api: list,
     columns: columns,
     actionColumn: {
-      width: 180,
       title: '操作',
       dataIndex: 'action',
       fixed: 'right',
@@ -83,5 +94,9 @@
 
   function handelSuccess() {
     reload();
+  }
+
+  function handleInstall(record) {
+    install(record.name);
   }
 </script>

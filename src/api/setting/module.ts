@@ -15,3 +15,10 @@ export function destroy(name: string) {
 export function changeStatus(params = {}) {
   return defHttp.post({ url: '/setting/module/modifyStatus', params });
 }
+
+export function install(name: string) {
+  return defHttp.put(
+    { url: '/setting/module/install', params: { name } },
+    { successMessageMode: 'message' },
+  );
+}
