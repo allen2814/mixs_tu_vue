@@ -78,7 +78,6 @@
     columns,
     api: audioList,
     showTableSetting: true,
-    fetchSetting: { totalField: 'pageInfo.total' },
     defSort: {
       orderBy: 'articleid',
       orderType: 'desc',

@@ -105,6 +105,7 @@
     columns: columns,
     searchInfo: search,
     showTableSetting: true,
+    fetchSetting: { totalField: 'pageInfo.total' },
     immediate: false,
     defSort: {
       orderBy: 'novel_audio_captions_id',

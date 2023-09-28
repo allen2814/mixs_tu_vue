@@ -113,6 +113,7 @@
     },
     showTableSetting: true,
     showIndexColumn: false,
+    fetchSetting: { totalField: 'pageInfo.total' },
     actionColumn: {
       width: 180,
       title: '操作',
