@@ -111,6 +111,7 @@
       orderBy: 'article_comment_id',
       orderType: 'desc',
     },
+    showTableSetting: true,
     showIndexColumn: false,
     actionColumn: {
       width: 180,

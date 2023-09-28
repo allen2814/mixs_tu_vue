@@ -110,6 +110,38 @@ export const columns: BasicColumn[] = [
       });
     },
   },
+  {
+    dataIndex: 'is_recom',
+    title: '推荐置顶',
+    width: 100,
+    helpMessage: '开启后评论置顶',
+    customRender: ({ record, column }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.is_recom,
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingStatus,
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          const { createMessage } = useMessage();
+          changeStatus(record.article_comment_id, checked, column.dataIndex)
+            .then(() => {
+              record.is_recom = checked;
+              createMessage.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
+        },
+      });
+    },
+  },
 ];
 
 export const Schemas: FormSchema[] = [

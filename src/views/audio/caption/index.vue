@@ -100,10 +100,11 @@
 
   const [registerTable, { reload, deleteTableDataRecord }] = useTable({
     api: captionList,
-    title: '评论列表',
+    title: '弹幕列表',
     rowKey: 'novel_audio_captions_id',
     columns: columns,
     searchInfo: search,
+    showTableSetting: true,
     immediate: false,
     defSort: {
       orderBy: 'novel_audio_captions_id',
