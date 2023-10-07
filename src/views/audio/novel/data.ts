@@ -5,6 +5,40 @@ import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus, typeList } from '@/api/audio/novel';
 
+export const search: FormSchema[] = [
+  {
+    field: 'articleid',
+    label: 'ID',
+    component: 'InputNumber',
+  },
+  {
+    field: 'articlename',
+    label: '推广标题',
+    component: 'Input',
+  },
+  {
+    field: 'bookname',
+    label: '原书名',
+    component: 'Input',
+  },
+  {
+    field: 'fullflag',
+    label: '状态',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '完结',
+          value: 2,
+        },
+        {
+          label: '连载',
+          value: 1,
+        },
+      ],
+    },
+  },
+];
 export const columns: BasicColumn[] = [
   {
     title: 'ID',

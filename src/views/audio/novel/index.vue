@@ -63,7 +63,7 @@
 
 <script lang="ts" setup>
   import { BasicTable, useTable, TableAction, TableImg } from '/@/components/Table';
-  import { columns } from '@/views/audio/novel/data';
+  import { columns, search } from '@/views/audio/novel/data';
   import { audioList, deleteNovel } from '@/api/audio/novel';
   import NovelModal from '@/views/audio/novel/components/NovelModal.vue';
   import { useModal } from '/@/components/Modal';
@@ -87,6 +87,12 @@
       showAuthor: true,
       showSort: true,
       showSell: true,
+    },
+    useSearchForm: true,
+    formConfig: {
+      baseColProps: { span: 6 },
+      labelWidth: 100,
+      schemas: search,
     },
     actionColumn: {
       width: 180,

@@ -41,7 +41,7 @@
 <script setup lang="ts">
   import BasicTable from '@/components/Table/src/BasicTable.vue';
   import { TableAction, useTable } from '@/components/Table';
-  import { tableColumns } from '@/views/audio/promotion/data';
+  import { search, tableColumns } from '@/views/audio/promotion/data';
   import { destory, list } from '@/api/audio/promotion';
   import PromotionDrawer from '@/views/audio/promotion/components/PromotionDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
@@ -57,6 +57,12 @@
     defSort: {
       orderBy: 'novel_audio_promotion_keyword_id',
       orderType: 'desc',
+    },
+    useSearchForm: true,
+    formConfig: {
+      baseColProps: { span: 6 },
+      labelWidth: 100,
+      schemas: search,
     },
     actionColumn: {
       width: 180,
