@@ -29,9 +29,13 @@
       </div>
     </div>
     <div class="bg-white min-w-0 flex-1 relative overscroll-auto ml-3">
-      <BasicTable @register="registerTable" v-show="audioId">
+      <BasicTable @register="registerTable">
         <template #toolbar>
-          <a-button type="primary" @click="handleCreate" v-auth="['audio:comment:save']"
+          <a-button
+            type="primary"
+            @click="handleCreate"
+            v-auth="['audio:comment:save']"
+            v-if="audioId"
             >新增评论</a-button
           >
         </template>
@@ -70,7 +74,7 @@
           </template>
         </template>
       </BasicTable>
-      <Empty description="请选择需要查看的课程" v-show="!audioId" />
+      <!--      <Empty description="请选择需要查看的课程" v-show="!audioId" />-->
     </div>
     <CommentDrawer @register="registerDrawer" @success="handleSuccess" />
   </PageWrapper>
@@ -106,7 +110,7 @@
     rowKey: 'article_comment_id',
     columns: columns,
     searchInfo: search,
-    immediate: false,
+    //immediate: false,
     defSort: {
       orderBy: 'article_comment_id',
       orderType: 'desc',

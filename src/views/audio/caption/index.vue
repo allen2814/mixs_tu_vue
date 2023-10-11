@@ -29,7 +29,7 @@
       </div>
     </div>
     <div class="bg-white min-w-0 flex-1 relative overscroll-auto ml-3">
-      <BasicTable @register="registerTable" v-show="audioId">
+      <BasicTable @register="registerTable">
         <template #toolbar>
           <!--          <a-button type="primary" @click="handleCreate" v-auth="['audio:comment:save']"-->
           <!--            >新增评论</a-button-->
@@ -70,7 +70,7 @@
           </template>
         </template>
       </BasicTable>
-      <Empty description="请选择需要查看的课程" v-show="!audioId" />
+      <!--      <Empty description="请选择需要查看的课程" v-show="!audioId" />-->
     </div>
   </PageWrapper>
 </template>
@@ -106,7 +106,7 @@
     searchInfo: search,
     showTableSetting: true,
     fetchSetting: { totalField: 'pageInfo.total' },
-    immediate: false,
+    // immediate: false,
     defSort: {
       orderBy: 'novel_audio_captions_id',
       orderType: 'desc',
