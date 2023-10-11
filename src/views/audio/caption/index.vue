@@ -107,6 +107,8 @@
     showTableSetting: true,
     fetchSetting: { totalField: 'pageInfo.total' },
     // immediate: false,
+    // canResize: true,
+    resizeHeightOffset: 18,
     defSort: {
       orderBy: 'novel_audio_captions_id',
       orderType: 'desc',

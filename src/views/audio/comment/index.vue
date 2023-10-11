@@ -111,6 +111,8 @@
     columns: columns,
     searchInfo: search,
     //immediate: false,
+    //canResize: true,
+    resizeHeightOffset: 18,
     defSort: {
       orderBy: 'article_comment_id',
       orderType: 'desc',
