@@ -151,13 +151,13 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    title: '代金券购买',
-    dataIndex: ['audio', 'is_esilver_buy'],
-    defaultHidden: true,
+    title: '版权类型',
+    dataIndex: ['audio', 'copyright_type'],
+    defaultHidden: false,
     width: 100,
     customRender: ({ value }) => {
       const color = value === 1 ? 'yellow' : 'blue';
-      const texts = value === 1 ? '支持' : '不支持';
+      const texts = value === 1 ? '自制' : '第三方';
       return h(Badge, { color: color, text: texts });
     },
   },
@@ -398,20 +398,20 @@ export const Schemas: FormSchema[] = [
     },
   },
   {
-    field: 'is_esilver_buy',
-    label: '代金券购买',
+    field: 'copyright_type',
+    label: '版权来源',
     component: 'RadioGroup',
     defaultValue: 1,
     required: true,
     componentProps: {
       options: [
         {
-          label: '不支持',
-          value: 0,
+          label: '自制',
+          value: 1,
         },
         {
-          label: '支持',
-          value: 1,
+          label: '第三方',
+          value: 2,
         },
       ],
     },

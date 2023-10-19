@@ -72,7 +72,7 @@
         publish_status: audio?.publish_status,
         album_type: audio?.album_type,
         album_variety: audio?.album_variety,
-        is_esilver_buy: audio?.is_esilver_buy,
+        copyright_type: audio?.copyright_type,
         bookegold: data.record.sell.bookegold,
         bookname: data.record.name.bookname,
         theater_type: audio?.theater_type,
