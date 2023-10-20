@@ -59,10 +59,10 @@ export const columns: BasicColumn[] = [
     title: '封面图',
     dataIndex: 'cover',
   },
-  {
+  /*{
     title: '创作者',
     dataIndex: ['author', 'nickname'],
-  },
+  },*/
   {
     title: '状态',
     dataIndex: 'fullflag',
@@ -201,13 +201,13 @@ export const Schemas: FormSchema[] = [
       accept: ['image/*'],
     },
   },
-  {
+  /*{
     field: 'authorid',
     label: '作者',
     component: 'Input',
     slot: 'author',
     required: true,
-  },
+  },*/
   {
     field: 'fullflag',
     label: '状态',
@@ -230,19 +230,13 @@ export const Schemas: FormSchema[] = [
   {
     field: 'sortid',
     label: '分类',
-    component: 'ApiCascader',
+    component: 'ApiSelect',
     componentProps: {
       api: typeList,
-      asyncFetchParamKey: 'pid',
+      params: { pid: 19 },
       dataField: 'data',
       labelField: 'name',
       valueField: 'typeid',
-      initFetchParams: {
-        pid: '0',
-      },
-      isLeaf: (record) => {
-        return record.topid !== 0;
-      },
     },
   },
   {

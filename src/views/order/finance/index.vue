@@ -28,6 +28,10 @@
               <span class="text-gray-400">用户昵称: </span>
               <span class="text-amber-500">{{ record.user.nickname }}</span>
             </div>
+            <div>
+              <span class="text-gray-400">绑定手机号: </span>
+              <span class="text-amber-500">{{ record.user.auth.identifier }}</span>
+            </div>
           </div>
         </template>
         <template v-else-if="column.key === 'money'">

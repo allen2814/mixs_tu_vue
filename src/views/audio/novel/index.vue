@@ -84,7 +84,7 @@
     },
     searchInfo: {
       bookType: 3,
-      showAuthor: true,
+      showAuthor: false,
       showSort: true,
       showSell: true,
     },

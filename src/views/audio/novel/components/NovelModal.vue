@@ -55,12 +55,12 @@
       rowId.value = data.record.articleid;
       let audio = data.record.audio;
 
-      updateSchema({
+      /*updateSchema({
         field: 'sortid',
         componentProps: {
           displayRenderArray: data.record.sortname,
         },
-      });
+      });*/
 
       setFieldsValue({
         ...data.record,
