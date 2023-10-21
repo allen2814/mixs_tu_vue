@@ -12,7 +12,9 @@
   >
     <BasicTable @register="registerTable" @fetchSuccess="fetchSuccess">
       <template #toolbar>
-        <a-button type="primary" @click="handleCreate">添加章节</a-button>
+        <a-button type="primary" @click="handleCreate" v-auth="['novel:chapter:save']"
+          >添加章节</a-button
+        >
       </template>
       <template #bodyCell="{ column, record, text }">
         <template v-if="column.key === 'action'">
@@ -23,14 +25,14 @@
                 icon: 'clarity:note-edit-line',
                 tooltip: '编辑书单信息',
                 onClick: handleEdit.bind(null, record),
-                auth: ['system:user:update'],
+                auth: ['novel:chapter:update'],
               },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
                 tooltip: '删除此书单',
-                auth: ['system:user:delete'],
+                auth: ['novel:chapter:delete'],
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',

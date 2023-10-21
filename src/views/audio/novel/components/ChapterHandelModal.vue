@@ -11,6 +11,7 @@
             :accept="['audio/*']"
             :direct="true"
             @upload="handleUpload"
+            :value="model[field]"
           />
         </template>
       </BasicForm>

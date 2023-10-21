@@ -2,7 +2,9 @@
   <div class="p-2">
     <BasicTable @register="registerTable">
       <template #toolbar>
-        <a-button type="primary" @click="handleCreate">添加有声</a-button>
+        <a-button type="primary" @click="handleCreate" v-auth="['audio:novel:save']"
+          >添加有声</a-button
+        >
       </template>
       <template #bodyCell="{ column, record, text }">
         <template v-if="column.key === 'cover'">
@@ -27,7 +29,7 @@
           </div>
         </template>
         <template v-else-if="column.key === 'button'">
-          <a-button type="primary" @click="handleChapter(record)" size="small"> 章节管理 </a-button>
+          <a-button type="primary" @click="handleChapter(record)" size="small">声音管理 </a-button>
         </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
@@ -37,14 +39,14 @@
                 icon: 'clarity:note-edit-line',
                 tooltip: '编辑书单信息',
                 onClick: handleEdit.bind(null, record),
-                auth: ['system:user:update'],
+                auth: ['audio:novel:update'],
               },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
                 tooltip: '删除此书单',
-                auth: ['system:user:delete'],
+                auth: ['audio:novel:delete'],
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',
