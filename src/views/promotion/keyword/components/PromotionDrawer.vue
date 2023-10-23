@@ -17,8 +17,8 @@
   import { computed, ref, unref } from 'vue';
   import BasicForm from '@/components/Form/src/BasicForm.vue';
   import { useForm } from '@/components/Form';
-  import { Schemas } from '@/views/audio/promotion/data';
-  import { save, update } from '@/api/audio/promotion';
+  import { Schemas } from '@/views/promotion/keyword/data';
+  import { save, update } from '@/api/promotion/keyword';
 
   const isUpdate = ref<Boolean>(false);
   const rowId = ref<Number>();
@@ -33,6 +33,8 @@
 
       await setFieldsValue({
         ...data.record,
+        promotion_cost_ratio: data.record.promotion_cost_ratio * 100,
+        promotion_fee_ratio: data.record.promotion_fee_ratio * 100,
       });
       await updateSchema({
         field: 'article_id',

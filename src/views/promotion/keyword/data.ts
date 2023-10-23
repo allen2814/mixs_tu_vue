@@ -1,13 +1,20 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { audioList } from '@/api/audio/novel';
-import { computed, ref, unref } from 'vue';
+import { computed, ref, unref, watch } from 'vue';
 import { userList } from '@/api/user/user';
+
+const articlename = ref();
+const userKey = ref();
+const searchUser = ref();
 
 const searchParams = computed(() => {
   return { articlename: unref(articlename), bookType: 3, pageSize: 10 };
 });
-const searchUser = computed(() => {
+/*const searchUser = computed(() => {
   return { keyword: unref(userKey), pageSize: 10 };
+});*/
+watch(userKey, (key) => {
+  searchUser.value = { keyword: unref(key), pageSize: 10 };
 });
 
 export const search: FormSchema[] = [
@@ -45,7 +52,7 @@ export const search: FormSchema[] = [
       labelField: 'nickname',
       valueField: 'userid',
       showSearch: true,
-      initFetchParams: searchUser,
+      initFetchParams: searchUser.value,
       isLeaf: () => {
         return true;
       },
@@ -114,9 +121,6 @@ export const tableColumns: BasicColumn[] = [
   },
 ];
 
-const articlename = ref();
-const userKey = ref();
-
 let timeoutId;
 export const Schemas: FormSchema[] = [
   {
@@ -150,9 +154,8 @@ export const Schemas: FormSchema[] = [
     component: 'ApiCascader',
     componentProps: {
       api: userList,
-      asyncFetchParamKey: 'pid',
       resultField: 'items',
-      labelField: 'nickname',
+      labelField: 'valuelable',
       valueField: 'userid',
       showSearch: true,
       initFetchParams: searchUser,

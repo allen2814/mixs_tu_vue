@@ -41,9 +41,9 @@
 <script setup lang="ts">
   import BasicTable from '@/components/Table/src/BasicTable.vue';
   import { TableAction, useTable } from '@/components/Table';
-  import { search, tableColumns } from '@/views/audio/promotion/data';
-  import { destory, list } from '@/api/audio/promotion';
-  import PromotionDrawer from '@/views/audio/promotion/components/PromotionDrawer.vue';
+  import { search, tableColumns } from '@/views/promotion/keyword/data';
+  import { destory, list } from '@/api/promotion/keyword';
+  import PromotionDrawer from '@/views/promotion/keyword/components/PromotionDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
 
   const [registerDrawer, { openDrawer }] = useDrawer();
