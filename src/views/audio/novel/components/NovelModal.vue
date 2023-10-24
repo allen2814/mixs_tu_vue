@@ -90,7 +90,7 @@
   async function submit() {
     try {
       const values = await validate();
-      values.sortid = last(values.sortid);
+      //values.sortid = last(values.sortid);
       setModalProps({ confirmLoading: true });
       if (unref(isUpdate)) {
         await update(rowId.value, values);

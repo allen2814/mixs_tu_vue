@@ -11,7 +11,8 @@
             :accept="['audio/*']"
             :direct="true"
             @upload="handleUpload"
-            :value="model[field]"
+            v-model:value="model[field]"
+            @change="handleChange"
           />
         </template>
       </BasicForm>
@@ -100,5 +101,9 @@
       const duration = e.data.data.seconds;
       setFieldsValue({ duration });
     });
+  }
+
+  function handleChange(e) {
+    // setFieldsValue({ audio_url: e });
   }
 </script>
