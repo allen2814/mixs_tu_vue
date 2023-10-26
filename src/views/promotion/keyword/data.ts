@@ -187,7 +187,7 @@ export const Schemas: FormSchema[] = [
   },
   {
     field: 'promotion_cost_money',
-    label: '推广陈本',
+    label: '推广成本',
     component: 'InputNumber',
     defaultValue: 0,
     componentProps: {

@@ -10,6 +10,7 @@
             :multiple="false"
             :accept="['audio/*']"
             :direct="true"
+            :filename="ossPath + '/mp3/'"
             @upload="handleUpload"
             v-model:value="model[field]"
             @change="handleChange"
@@ -51,9 +52,9 @@
     });
     updateSchema([
       {
-        field: 'audio_url',
+        field: 'lrc_url',
         componentProps: {
-          filename: ossPath.value + '/mp3/',
+          filename: ossPath.value + '/lrc/',
         },
       },
     ]);
