@@ -33,3 +33,7 @@ export function deleteNovel(id: number) {
 export function typeList(params = {}) {
   return defHttp.get({ url: Api.NovelType, params });
 }
+
+export function novelDetail(id: number, params = {}) {
+  return defHttp.get({ url: `/audio/novel/detail/${id}`, params });
+}

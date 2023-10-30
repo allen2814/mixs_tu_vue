@@ -35,6 +35,13 @@
           <TableAction
             :actions="[
               {
+                label: '查看数据',
+                icon: 'clarity:note-edit-line',
+                tooltip: '查看数据详情',
+                onClick: handlStat.bind(null, record),
+                auth: ['audio:novel:stat'],
+              },
+              {
                 label: '编辑',
                 icon: 'clarity:note-edit-line',
                 tooltip: '编辑书单信息',
@@ -71,10 +78,12 @@
   import { useModal } from '/@/components/Modal';
   import { useDrawer } from '/@/components/Drawer';
   import ChapterDrawer from '@/views/audio/novel/components/ChapterDrawer.vue';
+  import { useGo } from '/@/hooks/web/usePage';
 
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
-  const [registerTable, { reload, updateTableDataRecord, deleteTableDataRecord }] = useTable({
+  const go = useGo();
+  const [registerTable, { reload, deleteTableDataRecord }] = useTable({
     title: '有声列表',
     rowKey: 'articleid',
     columns,
@@ -97,7 +106,7 @@
       schemas: search,
     },
     actionColumn: {
-      width: 180,
+      width: 230,
       title: '操作',
       dataIndex: 'action',
       fixed: 'right',
@@ -136,5 +145,9 @@
     openDrawer(true, {
       record,
     });
+  }
+
+  function handlStat(record) {
+    go(`/novel/stat/index/${record.articleid}`);
   }
 </script>
