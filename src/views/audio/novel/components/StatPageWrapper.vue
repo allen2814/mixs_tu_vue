@@ -7,9 +7,11 @@
       @tab-change="onTabChange"
     >
       <p v-if="activeKey === 'tab1'">
-        <ReadStat />
+        <ReadStat :id="articleId" />
       </p>
-      <p v-if="activeKey === 'tab2'"> </p>
+      <p v-if="activeKey === 'tab2'">
+        <FollowStat :id="articleId" />
+      </p>
       <p v-if="activeKey === 'tab3'"> </p>
     </Card>
   </PageWrapper>
@@ -21,13 +23,20 @@
   import { useRoute } from 'vue-router';
   import { novelDetail } from '@/api/audio/novel';
   import ReadStat from '@/views/audio/novel/components/ReadStat.vue';
+  import { useTabs } from '/@/hooks/web/useTabs';
+  import FollowStat from '@/views/audio/novel/components/FollowStat.vue';
 
   const route = useRoute();
   const title = ref();
   const activeKey = ref('tab1');
+  const { setTitle } = useTabs();
+  const articleId = ref();
+
+  const id = route.params.id;
+  articleId.value = id;
 
   onMounted(() => {
-    const id = route.params?.id;
+    setTitle('数据详情');
     detail(id);
   });
 
@@ -42,7 +51,7 @@
     },
     {
       key: 'tab3',
-      tab: '销售量',
+      tab: '销售额',
     },
   ];
 

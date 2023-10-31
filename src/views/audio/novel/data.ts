@@ -604,18 +604,3 @@ export const chapterSchemas: FormSchema[] = [
     defaultValue: 1,
   },
 ];
-
-export const getLineData = (() => {
-  const category: any[] = [];
-  let dottedBase = +new Date();
-  const lineData: any[] = [];
-
-  for (let i = 0; i < 40; i++) {
-    const date = new Date((dottedBase += 1000 * 3600 * 24));
-    category.push([date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-'));
-    const b = Math.random() * 200;
-    const d = Math.random() * 200;
-    lineData.push(d + b);
-  }
-  return { category, lineData };
-})();

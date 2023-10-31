@@ -3,7 +3,6 @@
     <template v-for="(item, index) in growCardList" :key="item.title">
       <Card
         size="small"
-        :loading="loading"
         class="md:w-1/4 w-full !md:mt-0"
         :class="{ '!md:mr-4': index + 1 < 4, '!mt-4': index > 0 }"
       >
@@ -19,19 +18,32 @@
     </template>
   </div>
   <Card size="small" class="w-full mt-4" title="播放量详情">
-    <StatLine height="50vh" />
+    <StatLine
+      height="50vh"
+      :category="category"
+      :lineData="lineData"
+      lineName="播放量"
+      v-if="category"
+    />
   </Card>
 </template>
 <script lang="ts" setup>
   import { CountTo } from '/@/components/CountTo/index';
   import Icon from '@/components/Icon/Icon.vue';
   import { Tag, Card } from 'ant-design-vue';
-  import { growCardList } from '@/views/dashboard/analysis/data';
   import StatLine from '@/views/audio/novel/components/StatLine.vue';
+  import { onMounted, ref } from 'vue';
+  import { readStat } from '@/api/audio/stat';
 
-  defineProps({
-    loading: {
-      type: Boolean,
-    },
+  const props = defineProps({ id: String });
+  const growCardList = ref();
+  const category = ref();
+  const lineData = ref();
+  onMounted(() => {
+    readStat(<string>props.id).then((res) => {
+      growCardList.value = res.card;
+      category.value = res.chart.date;
+      lineData.value = res.chart.total;
+    });
   });
 </script>
