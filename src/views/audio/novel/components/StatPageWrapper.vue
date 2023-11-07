@@ -12,7 +12,9 @@
       <p v-if="activeKey === 'tab2'">
         <FollowStat :id="articleId" />
       </p>
-      <p v-if="activeKey === 'tab3'"> </p>
+      <p v-if="activeKey === 'tab3'">
+        <SubStat :id="articleId" />
+      </p>
     </Card>
   </PageWrapper>
 </template>
@@ -25,6 +27,7 @@
   import ReadStat from '@/views/audio/novel/components/ReadStat.vue';
   import { useTabs } from '/@/hooks/web/useTabs';
   import FollowStat from '@/views/audio/novel/components/FollowStat.vue';
+  import SubStat from '@/views/audio/novel/components/SubStat.vue';
 
   const route = useRoute();
   const title = ref();
@@ -51,7 +54,7 @@
     },
     {
       key: 'tab3',
-      tab: '销售额',
+      tab: '订阅量',
     },
   ];
 

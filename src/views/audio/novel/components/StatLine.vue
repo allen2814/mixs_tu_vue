@@ -29,7 +29,7 @@
   const { setOptions } = useECharts(chartRef as Ref<HTMLDivElement>);
 
   setOptions({
-    backgroundColor: '#0f375f',
+    // backgroundColor: '#0f375f',
     tooltip: {
       trigger: 'axis',
     },

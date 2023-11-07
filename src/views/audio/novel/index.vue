@@ -36,10 +36,11 @@
             :actions="[
               {
                 label: '查看数据',
-                icon: 'clarity:note-edit-line',
+                icon: 'raphael:linechart',
                 tooltip: '查看数据详情',
                 onClick: handlStat.bind(null, record),
                 auth: ['audio:novel:stat'],
+                color: 'warning',
               },
               {
                 label: '编辑',

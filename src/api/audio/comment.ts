@@ -4,7 +4,7 @@ export function commentList(params = {}) {
   return defHttp.get({ url: '/audio/comment/index', params });
 }
 
-export function changeStatus(id: number, status: string, filed: string) {
+export function changeStatus(id: number, status: any, filed: any) {
   return defHttp.put({ url: '/audio/comment/switch', params: { id, status, filed } });
 }
 

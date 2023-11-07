@@ -42,8 +42,8 @@ export const columns: BasicColumn[] = [
       }
       return h(Switch, {
         checked: record.status,
-        checkedValue: 1,
-        unCheckedValue: 2,
+        checkedValue: 2,
+        unCheckedValue: 1,
         loading: record.pendingStatus,
         onChange(checked: number) {
           record.pendingStatus = true;

@@ -22,7 +22,6 @@
   import BasicDrawer from '@/components/Drawer/src/BasicDrawer.vue';
   import { useDrawerInner } from '@/components/Drawer';
   import { Schemas } from '@/views/audio/comment/data';
-  import ApiSelect from '@/components/Form/src/components/ApiSelect.vue';
   import { chapterList } from '@/api/audio/chapter';
   import { computed, ref, unref } from 'vue';
   import { store, update } from '@/api/audio/comment';
