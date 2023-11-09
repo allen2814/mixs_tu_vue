@@ -131,11 +131,9 @@ export const accountFormSchema: FormSchema[] = [
     componentProps: {
       api: getDepTree,
       multiple: true,
-      fieldNames: {
-        label: 'label',
-        key: 'id',
-        value: 'value',
-      },
+      labelField: 'label',
+      valueField: 'value',
+
       getPopupContainer: () => document.body,
     },
     required: true,
