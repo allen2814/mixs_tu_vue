@@ -2,10 +2,12 @@
   <div v-if="getShow">
     <LoginFormTitle class="enter-x" />
     <div class="enter-x min-w-64 min-h-64">
-      <QrCode
-        :value="qrCodeUrl"
+      <QRCode
+        :value="qrCode"
         class="enter-x flex justify-center xl:justify-start"
-        :width="280"
+        :size="280"
+        :status="qrStatus"
+        @refresh="getCode"
       />
       <Divider class="enter-x">{{ t('sys.login.scanSign') }}</Divider>
       <Button size="large" block class="mt-4 enter-x" @click="handleBackLogin">
@@ -15,17 +17,66 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { computed, unref } from 'vue';
+  import { computed, onUnmounted, ref, unref } from 'vue';
   import LoginFormTitle from './LoginFormTitle.vue';
-  import { Button, Divider } from 'ant-design-vue';
-  import { QrCode } from '/@/components/Qrcode/index';
+  import { Button, Divider, QRCode } from 'ant-design-vue';
+  //import { QrCode } from '@/components/Qrcode';
   import { useI18n } from '/@/hooks/web/useI18n';
   import { useLoginState, LoginStateEnum } from './useLogin';
+  import { qrcodeLogin, qrcodeStatus } from '@/api/sys/user';
+  import { useMessage } from '/@/hooks/web/useMessage';
 
-  const qrCodeUrl = 'https://vben.vvbin.cn/login';
-
+  const qrCode = ref();
   const { t } = useI18n();
   const { handleBackLogin, getLoginState } = useLoginState();
+  const msg = ref();
+  const timer = ref();
+  const qrStatus = ref('active');
 
-  const getShow = computed(() => unref(getLoginState) === LoginStateEnum.QR_CODE);
+  const { createSuccessModal } = useMessage();
+
+  // const getShow = computed(() => unref(getLoginState) === LoginStateEnum.QR_CODE);
+
+  const getShow = computed(() => {
+    if (unref(getLoginState) === LoginStateEnum.QR_CODE) {
+      getCode();
+      return true;
+    }
+    clearInterval(timer.value);
+    return false;
+  });
+
+  function getCode() {
+    //clearInterval(timer.value);
+    qrcodeLogin().then((e) => {
+      qrCode.value = e.code;
+      timer.value = setInterval(getCodeStatus, 2000);
+      qrStatus.value = 'active';
+    });
+  }
+
+  function getCodeStatus() {
+    qrcodeStatus(qrCode.value).then((e) => {
+      let status = e.status;
+      switch (status) {
+        case 1:
+          msg.value = '已扫码';
+          qrStatus.value = 'loading';
+          break;
+        case 2:
+          msg.value = '确认登录';
+          clearInterval(timer.value);
+          createSuccessModal({ title: 'SUCCESS', content: '完成扫码登录流程,后续开发中...' });
+          break;
+        case 10:
+          msg.value = '已过期';
+          qrStatus.value = 'expired';
+          clearInterval(timer.value);
+          break;
+      }
+    });
+  }
+  onUnmounted(() => {
+    clearInterval(timer.value);
+  });
 </script>

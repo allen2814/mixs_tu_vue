@@ -53,19 +53,19 @@
       </Button> -->
     </FormItem>
 
-    <ARow class="enter-x" :gutter="[16, 16]" v-if="false">
-      <ACol :md="8" :xs="24">
+    <ARow class="enter-x" :gutter="[16, 16]">
+      <ACol :md="12" :xs="24">
         <Button block @click="setLoginState(LoginStateEnum.MOBILE)">
           {{ t('sys.login.mobileSignInFormTitle') }}
         </Button>
       </ACol>
-      <ACol :md="8" :xs="24">
+      <ACol :md="12" :xs="24">
         <Button block @click="setLoginState(LoginStateEnum.QR_CODE)">
           {{ t('sys.login.qrSignInFormTitle') }}
         </Button>
       </ACol>
       <ACol :md="8" :xs="24">
-        <Button block @click="setLoginState(LoginStateEnum.REGISTER)">
+        <Button block @click="setLoginState(LoginStateEnum.REGISTER)" v-if="false">
           {{ t('sys.login.registerButton') }}
         </Button>
       </ACol>

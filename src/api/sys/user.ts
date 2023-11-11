@@ -9,6 +9,8 @@ enum Api {
   GetUserInfo = '/system/getUserInfo',
   GetPermCode = '/system/getPermCode',
   TestRetry = '/testRetry',
+  QrcodeLogin = '/system/login/qrcode',
+  QrcodeStatus = '/system/qrcode/status',
 }
 
 /**
@@ -52,4 +54,12 @@ export function testRetry() {
       },
     },
   );
+}
+
+export function qrcodeLogin() {
+  return defHttp.get({ url: Api.QrcodeLogin });
+}
+
+export function qrcodeStatus(code: String) {
+  return defHttp.post({ url: Api.QrcodeStatus, params: { code } });
 }
