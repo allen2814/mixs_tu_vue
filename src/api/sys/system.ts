@@ -1,4 +1,4 @@
-import { defHttp } from '/src/utils/http/axios';
+import { defHttp } from '/@/utils/http/axios';
 
 enum Api {
   AccountList = '/system/user/index',
@@ -35,7 +35,7 @@ export const getRoleListByPage = (params) => defHttp.get({ url: Api.RolePageList
 
 export const getAllRoleList = (params?) => defHttp.get({ url: Api.GetAllRoleList, params });
 
-export const setRoleStatus = (id: number, status: string | number) =>
+export const setRoleStatus = (id: number, status: string | number | boolean) =>
   defHttp.put({ url: Api.setRoleStatus, params: { id, status } });
 
 export const isAccountExist = (account: string) =>

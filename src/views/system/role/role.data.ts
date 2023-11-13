@@ -1,9 +1,10 @@
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { h } from 'vue';
 import { Switch } from 'ant-design-vue';
-import { setRoleStatus } from '/src/api/sys/system';
+import { setRoleStatus } from '/@/api/sys/system';
 import { useMessage } from '/@/hooks/web/useMessage';
 
+type CheckedType = boolean | string | number;
 export const columns: BasicColumn[] = [
   {
     title: '角色名称',
@@ -34,7 +35,7 @@ export const columns: BasicColumn[] = [
         unCheckedValue: 2,
         loading: record.pendingStatus,
         disabled: record.code === 'superAdmin',
-        onChange(checked: number) {
+        onChange(checked: CheckedType) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
           if (record.code === 'superAdmin') {
