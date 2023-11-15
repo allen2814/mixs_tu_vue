@@ -130,9 +130,9 @@ export function postUpdate(id: number, params: {}) {
 }
 
 export function postDel(params) {
-  return defHttp.delete({ url: 'system/post/delete', params });
+  return defHttp.delete({ url: '/system/post/delete', params });
 }
 
 export function depDel(params) {
-  return defHttp.delete({ url: 'system/dept/delete', params });
+  return defHttp.delete({ url: '/system/dept/delete', params });
 }
