@@ -100,6 +100,14 @@ export const useUserStore = defineStore({
         return Promise.reject(error);
       }
     },
+    qrcode(token: string): Promise<GetUserInfoModel | null> {
+      try {
+        this.setToken(token);
+        return this.afterLoginAction(true);
+      } catch (error) {
+        return Promise.reject(error);
+      }
+    },
     async afterLoginAction(goHome?: boolean): Promise<GetUserInfoModel | null> {
       if (!this.getToken) return null;
       // get user info

@@ -25,6 +25,7 @@
   import { useLoginState, LoginStateEnum } from './useLogin';
   import { qrcodeLogin, qrcodeStatus } from '@/api/sys/user';
   import { useMessage } from '/@/hooks/web/useMessage';
+  import { useUserStore } from '@/store/modules/user';
 
   const qrCode = ref();
   const { t } = useI18n();
@@ -33,7 +34,8 @@
   const timer = ref();
   const qrStatus = ref('active');
 
-  const { createSuccessModal } = useMessage();
+  const userStore = useUserStore();
+  const { notification } = useMessage();
 
   // const getShow = computed(() => unref(getLoginState) === LoginStateEnum.QR_CODE);
 
@@ -56,7 +58,7 @@
   }
 
   function getCodeStatus() {
-    qrcodeStatus(qrCode.value).then((e) => {
+    qrcodeStatus(qrCode.value).then(async (e) => {
       let status = e.status;
       switch (status) {
         case 1:
@@ -66,7 +68,15 @@
         case 2:
           msg.value = '确认登录';
           clearInterval(timer.value);
-          createSuccessModal({ title: 'SUCCESS', content: '完成扫码登录流程,后续开发中...' });
+
+          const userInfo = await userStore.qrcode(e.token);
+          if (userInfo) {
+            notification.success({
+              message: t('sys.login.loginSuccessTitle'),
+              description: `${t('sys.login.loginSuccessDesc')}: ${userInfo.nickname}`,
+              duration: 3,
+            });
+          }
           break;
         case 10:
           msg.value = '已过期';
