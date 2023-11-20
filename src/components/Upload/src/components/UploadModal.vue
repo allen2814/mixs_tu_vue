@@ -70,6 +70,7 @@
   import { storageModeEnum } from '@/enums/uploadEnum';
   import OSS from 'ali-oss';
   import { storageConfig } from '@/api/sys/upload';
+  import { AxiosProgressEvent } from 'axios/index';
 
   export default defineComponent({
     components: { BasicModal, Upload, Alert, FileList },
@@ -224,12 +225,12 @@
                 name: props.name,
                 filename: props.filename,
               },
-              function onUploadProgress(progressEvent: ProgressEvent) {
+              function onUploadProgress(progressEvent: AxiosProgressEvent) {
                 const complete = ((progressEvent.loaded / progressEvent.total) * 100) | 0;
                 item.percent = complete;
               },
             );
-            const { data } = ret;
+            const { data } = ret.data;
             item.status = UploadResultStatus.SUCCESS;
             item.response = data;
           }
@@ -287,7 +288,6 @@
 
         for (const item of fileListRef.value) {
           const { status, response } = item;
-          console.log(item);
           if (status === UploadResultStatus.SUCCESS && response) {
             fileList.push(attachUrl(response.url, storageModeEnum[response.storage_mode + 's']));
           }
