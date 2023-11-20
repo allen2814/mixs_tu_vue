@@ -1,4 +1,4 @@
-import { BasicColumn, FormSchema } from '/@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Switch } from 'ant-design-vue';
 import { setRoleStatus } from '/@/api/sys/system';
@@ -29,8 +29,8 @@ export const columns: BasicColumn[] = [
       }
       return h(Switch, {
         checked: record.status,
-        checkedChildren: '停用',
-        unCheckedChildren: '启用',
+        checkedChildren: '启用',
+        unCheckedChildren: '禁用',
         checkedValue: 1,
         unCheckedValue: 2,
         loading: record.pendingStatus,

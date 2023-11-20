@@ -29,7 +29,7 @@ export const getAccountList = (params) => defHttp.get({ url: Api.AccountList, pa
 
 export const getDeptList = (params?) => defHttp.get({ url: Api.DeptList, params });
 
-export const getMenuList = (params) => defHttp.get({ url: Api.MenuList, params });
+export const getMenuList = (params?) => defHttp.get({ url: Api.MenuList, params });
 
 export const getRoleListByPage = (params) => defHttp.get({ url: Api.RolePageList, params });
 
