@@ -63,6 +63,23 @@
       show: false,
     },
     {
+      field: 'cover',
+      label: '封面',
+      component: 'ImageUpload',
+      required: true,
+      colProps: {
+        span: 24,
+      },
+      componentProps: {
+        api: uploadImgApi,
+        name: 'image',
+        maxSize: 5,
+        maxNumber: 1,
+        multiple: false,
+        accept: ['image/*'],
+      },
+    },
+    {
       field: 'articlename',
       label: '书名',
       component: 'Input',
@@ -72,20 +89,6 @@
       field: 'bookname',
       label: '原书名',
       component: 'Input',
-    },
-    {
-      field: 'cover',
-      label: '封面',
-      component: 'ImageUpload',
-      required: true,
-      componentProps: {
-        api: uploadImgApi,
-        name: 'image',
-        maxSize: 5,
-        maxNumber: 1,
-        multiple: false,
-        accept: ['image/*'],
-      },
     },
     {
       field: 'fullflag',
@@ -109,7 +112,11 @@
     {
       field: 'sortid',
       label: '分类',
+      required: true,
       component: 'ApiSelect',
+      colProps: {
+        span: 10,
+      },
       componentProps: {
         api: typeList,
         params: { pid: 19 },
@@ -143,6 +150,9 @@
       component: 'InputNumber',
       defaultValue: 10,
       required: true,
+      colProps: {
+        span: 6,
+      },
       componentProps: {
         addonAfter: '秒',
       },
@@ -158,6 +168,9 @@
       required: true,
       componentProps: {
         addonAfter: '章',
+      },
+      colProps: {
+        span: 6,
       },
       ifShow: ({ values }) => {
         return values.is_single_chapter === 0;
@@ -297,6 +310,9 @@
       required: true,
       componentProps: {
         addonAfter: 'FM点',
+      },
+      colProps: {
+        span: 6,
       },
     },
     {

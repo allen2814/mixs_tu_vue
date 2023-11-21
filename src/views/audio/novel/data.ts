@@ -44,6 +44,7 @@ export const columns: BasicColumn[] = [
     title: 'ID',
     dataIndex: 'articleid',
     width: '80px',
+    defaultHidden: true,
   },
   {
     title: '推广标题',
