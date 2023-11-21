@@ -36,6 +36,8 @@
   import { useUploadType } from '../hooks/useUpload';
   import { uploadContainerProps } from '../props';
   import { isImgTypeByName } from '../helper';
+  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { storageModeEnum } from '@/enums/uploadEnum';
 
   const emit = defineEmits(['change', 'update:value', 'delete']);
   const props = defineProps({
@@ -146,7 +148,10 @@
         name: props.name,
         filename: props.filename,
       });
-      info.onSuccess!(res.data);
+
+      const { data } = res.data;
+      data.url = attachUrl(data.url, storageModeEnum[data.storage_mode + 's']);
+      info.onSuccess!(data);
       emit('change', fileList.value);
     } catch (e: any) {
       console.log(e);

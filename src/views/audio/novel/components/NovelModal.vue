@@ -38,6 +38,7 @@
   import { audioSave, typeList, update } from '@/api/audio/novel';
   import { uploadImgApi } from '@/api/sys/upload';
   import { FormItem, FormItemRest, Input, Select, Button } from 'ant-design-vue';
+  import { UploadFile } from 'ant-design-vue/es/upload/interface';
 
   const isUpdate = ref(true);
   const rowId = ref();
@@ -53,7 +54,7 @@
 
   const onSearch = useDebounceFn(handelSearch, 400);
 
-  const Schemass: FormSchema[] = [
+  const Schemas: FormSchema[] = [
     {
       field: 'booktype',
       label: '类型',
@@ -75,7 +76,7 @@
     {
       field: 'cover',
       label: '封面',
-      component: 'Upload',
+      component: 'ImageUpload',
       required: true,
       componentProps: {
         api: uploadImgApi,
@@ -86,13 +87,6 @@
         accept: ['image/*'],
       },
     },
-    /*{
-      field: 'authorid',
-      label: '作者',
-      component: 'Input',
-      slot: 'author',
-      required: true,
-    },*/
     {
       field: 'fullflag',
       label: '状态',
@@ -379,13 +373,6 @@
       rowId.value = data.record.articleid;
       let audio = data.record.audio;
 
-      /*updateSchema({
-        field: 'sortid',
-        componentProps: {
-          displayRenderArray: data.record.sortname,
-        },
-      });*/
-
       setFieldsValue({
         ...data.record,
         cover: data.record.cover ? [data.record.cover] : '',
@@ -406,17 +393,10 @@
 
   const [
     registerForm,
-    {
-      validate,
-      resetFields,
-      setFieldsValue,
-      updateSchema,
-      removeSchemaByField,
-      appendSchemaByField,
-    },
+    { validate, resetFields, setFieldsValue, removeSchemaByField, appendSchemaByField },
   ] = useForm({
     labelWidth: 100,
-    schemas: Schemass,
+    schemas: Schemas,
     showActionButtonGroup: false,
     baseColProps: { span: 12 },
   });
@@ -424,7 +404,13 @@
   async function submit() {
     try {
       const values = await validate();
-      //values.sortid = last(values.sortid);
+      values.cover = values.cover.map(function (item: UploadFile) {
+        if (item.response) {
+          return item.response.url;
+        }
+        return item;
+      });
+
       setModalProps({ confirmLoading: true });
       if (unref(isUpdate)) {
         await update(rowId.value, values);
