@@ -28,15 +28,15 @@
                   return record.code !== 'superAdmin';
                 },
               },
-              // {
-              //   label: '数据权限',
-              //   icon: 'material-symbols:layers-outline',
-              //   onClick: handleEdit.bind(null, record),
-              //   auth: ['system:role:dataPermission'],
-              //   ifShow: () => {
-              //     return record.code !== 'superAdmin';
-              //   },
-              // },
+              {
+                label: '数据权限',
+                icon: 'material-symbols:layers-outline',
+                onClick: handlePermission.bind(null, record),
+                auth: ['system:role:dataPermission'],
+                ifShow: () => {
+                  return record.code !== 'superAdmin';
+                },
+              },
             ]"
           />
         </template>
@@ -44,20 +44,23 @@
     </BasicTable>
     <RoleDrawer @register="registerDrawer" @success="handleSuccess" />
     <MenuDrawer @register="registerMenuDrawer" @success="handleSuccess" />
+    <PermissionDrawer @register="registerPerDrawer" />
   </div>
 </template>
 <script lang="ts" setup>
   import { BasicTable, useTable, TableAction } from '/@/components/Table';
-  import { getRoleListByPage } from '/src/api/sys/system';
+  import { getRoleListByPage } from '/@/api/sys/system';
 
   import { useDrawer } from '/@/components/Drawer';
   import RoleDrawer from './RoleDrawer.vue';
 
   import { columns, searchFormSchema } from './role.data';
   import MenuDrawer from './MenuDrawer.vue';
+  import PermissionDrawer from '@/views/system/role/PermissionDrawer.vue';
 
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerMenuDrawer, { openDrawer: openMenuDrawer }] = useDrawer();
+  const [registerPerDrawer, { openDrawer: openPerDrawer }] = useDrawer();
   const [registerTable, { reload }] = useTable({
     title: '角色列表',
     api: getRoleListByPage,
@@ -92,6 +95,10 @@
 
   function handleMenu(record) {
     openMenuDrawer(true, { record });
+  }
+
+  function handlePermission(record) {
+    openPerDrawer(true, { record });
   }
 
   function handleSuccess() {

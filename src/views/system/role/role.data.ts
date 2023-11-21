@@ -1,10 +1,9 @@
-import { BasicColumn, FormSchema } from '@/components/Table';
+import { BasicColumn, FormSchema } from '/@/components/Table';
 import { h } from 'vue';
 import { Switch } from 'ant-design-vue';
 import { setRoleStatus } from '/@/api/sys/system';
 import { useMessage } from '/@/hooks/web/useMessage';
 
-type CheckedType = boolean | string | number;
 export const columns: BasicColumn[] = [
   {
     title: '角色名称',
@@ -35,7 +34,7 @@ export const columns: BasicColumn[] = [
         unCheckedValue: 2,
         loading: record.pendingStatus,
         disabled: record.code === 'superAdmin',
-        onChange(checked: CheckedType) {
+        onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
           if (record.code === 'superAdmin') {
@@ -118,6 +117,53 @@ export const formSchema: FormSchema[] = [
     label: '备注',
     field: 'remark',
     component: 'InputTextArea',
+  },
+];
+
+export const permissionSchema: FormSchema[] = [
+  {
+    field: 'name',
+    label: '角色名称',
+    required: true,
+    component: 'Input',
+    componentProps: {
+      disabled: true,
+    },
+  },
+  {
+    field: 'code',
+    label: '角色值',
+    required: true,
+    component: 'Input',
+    componentProps: {
+      disabled: true,
+    },
+  },
+  {
+    field: 'data_scope',
+    label: '数据权限',
+    required: true,
+    component: 'Select',
+    componentProps: {
+      options: [
+        { value: 1, label: '全部数据权限' },
+        { value: 2, label: '自定义数据权限' },
+        { value: 3, label: '本部门数据权限' },
+        { value: 4, label: '本部门及下属部门数据权限' },
+        { value: 5, label: '本人数据权限' },
+        // { value: 6, label: '本部门及以下数据权限（数据表部门ID）' },
+      ],
+    },
+  },
+  {
+    label: '部门列表',
+    field: 'dept_ids',
+    component: 'ApiTree',
+    required: true,
+    slot: 'menu',
+    ifShow: ({ values }) => {
+      return values.data_scope === 2;
+    },
   },
 ];
 

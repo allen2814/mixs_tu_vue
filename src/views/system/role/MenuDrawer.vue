@@ -57,7 +57,6 @@
     treeData.value = (await MenuTree()) as any as TreeItem[];
     const keys = await getUserRole(data.record.id);
     selectKeys.value = keys[0].menus.map((item) => item.id);
-
     setFieldsValue({
       ...data.record,
     });
@@ -66,7 +65,6 @@
   async function handleSubmit() {
     try {
       const values = await validate();
-      console.log(values);
       setDrawerProps({ confirmLoading: true });
       // TODO custom api
       await updateMenuPermission(rowId.value, values);
