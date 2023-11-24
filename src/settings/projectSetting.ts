@@ -76,7 +76,7 @@ const setting: ProjectConfig = {
     showNotice: false,
     // Whether to display the menu search
     showSearch: true,
-    showApi: true,
+    showApi: false,
   },
 
   // Menu configuration
