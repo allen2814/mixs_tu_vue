@@ -303,6 +303,29 @@
       },
     },
     {
+      field: 'senselevel',
+      label: '敏感度',
+      component: 'RadioGroup',
+      defaultValue: 1,
+      required: true,
+      componentProps: {
+        options: [
+          {
+            label: '清水',
+            value: 1,
+          },
+          {
+            label: '擦边',
+            value: 2,
+          },
+          {
+            label: '严重',
+            value: 3,
+          },
+        ],
+      },
+    },
+    {
       field: 'bookegold',
       label: '售价',
       component: 'InputNumber',

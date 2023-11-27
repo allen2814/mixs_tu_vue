@@ -60,10 +60,16 @@ export const columns: BasicColumn[] = [
     title: '封面图',
     dataIndex: 'cover',
   },
-  /*{
-    title: '创作者',
-    dataIndex: ['author', 'nickname'],
-  },*/
+  {
+    title: '敏感度',
+    dataIndex: 'senselevel',
+    width: '80px',
+    customRender: ({ value }) => {
+      const color = value === 1 ? 'green' : value === 2 ? 'pink' : 'red';
+      const texts = value === 1 ? '清水' : value === 2 ? '擦边' : '严重';
+      return h(Tag, { color: color }, () => texts);
+    },
+  },
   {
     title: '状态',
     dataIndex: 'fullflag',
