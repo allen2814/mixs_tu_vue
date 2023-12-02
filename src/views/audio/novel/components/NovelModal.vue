@@ -39,6 +39,7 @@
   import { uploadImgApi } from '@/api/sys/upload';
   import { FormItem, FormItemRest, Input, Select, Button } from 'ant-design-vue';
   import { UploadFile } from 'ant-design-vue/es/upload/interface';
+  import { usePermission } from '@/hooks/web/usePermission';
 
   const isUpdate = ref(true);
   const rowId = ref();
@@ -53,6 +54,7 @@
   });
 
   const onSearch = useDebounceFn(handelSearch, 400);
+  const { hasPermission } = usePermission();
 
   const Schemas: FormSchema[] = [
     {
@@ -198,6 +200,9 @@
           },
         ],
       },
+      ifShow: () => {
+        return hasPermission(['audio:novel:field']);
+      },
     },
     {
       field: 'publish_status',
@@ -220,6 +225,9 @@
             value: 2,
           },
         ],
+      },
+      ifShow: () => {
+        return hasPermission(['audio:novel:field']);
       },
     },
     {
@@ -301,6 +309,9 @@
           },
         ],
       },
+      ifShow: () => {
+        return hasPermission(['audio:novel:field']);
+      },
     },
     {
       field: 'senselevel',
@@ -323,6 +334,9 @@
             value: 3,
           },
         ],
+      },
+      ifShow: () => {
+        return hasPermission(['audio:novel:field']);
       },
     },
     {

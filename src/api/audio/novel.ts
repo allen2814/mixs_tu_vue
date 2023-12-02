@@ -37,3 +37,11 @@ export function typeList(params = {}) {
 export function novelDetail(id: number, params = {}) {
   return defHttp.get({ url: `/audio/novel/detail/${id}`, params });
 }
+
+export function role(params = {}) {
+  return defHttp.get({ url: '/audio/novel/role', params });
+}
+
+export function change(id: number, params = {}) {
+  return defHttp.put({ url: `/audio/novel/change/${id}`, params });
+}

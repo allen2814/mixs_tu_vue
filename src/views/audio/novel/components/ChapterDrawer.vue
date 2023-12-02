@@ -4,7 +4,7 @@
     title="章节管理"
     @register="registerDrawer"
     v-bind="$attrs"
-    :isDetail="true"
+    :isDetail="false"
     :showFooter="false"
     :loading="loading"
     :loadingText="loadingText"

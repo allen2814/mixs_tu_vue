@@ -35,12 +35,20 @@
           <TableAction
             :actions="[
               {
+                label: '创作者',
+                icon: 'ant-design:user-switch-outlined',
+                tooltip: '更改创作者',
+                onClick: handelAuth.bind(null, record),
+                auth: ['audio:novel:author'],
+                color: 'warning',
+              },
+              {
                 label: '查看数据',
                 icon: 'raphael:linechart',
                 tooltip: '查看数据详情',
                 onClick: handlStat.bind(null, record),
                 auth: ['audio:novel:stat'],
-                color: 'warning',
+                color: 'success',
               },
               {
                 label: '编辑',
@@ -68,6 +76,7 @@
     </BasicTable>
     <NovelModal @register="registerModal" @success="handelSuccess" />
     <ChapterDrawer @register="registerDrawer" />
+    <AuthorDrawer @register="registerAuthDrawer" />
   </div>
 </template>
 
@@ -80,9 +89,11 @@
   import { useDrawer } from '/@/components/Drawer';
   import ChapterDrawer from '@/views/audio/novel/components/ChapterDrawer.vue';
   import { useGo } from '/@/hooks/web/usePage';
+  import AuthorDrawer from '@/views/audio/novel/components/AuthorDrawer.vue';
 
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
+  const [registerAuthDrawer, { openDrawer: openAuthDrawer }] = useDrawer();
   const go = useGo();
   const [registerTable, { reload, deleteTableDataRecord }] = useTable({
     title: '有声列表',
@@ -99,6 +110,7 @@
       showAuthor: false,
       showSort: true,
       showSell: true,
+      showCreate: true,
     },
     useSearchForm: true,
     formConfig: {
@@ -107,7 +119,7 @@
       schemas: search,
     },
     actionColumn: {
-      width: 230,
+      width: 300,
       title: '操作',
       dataIndex: 'action',
       fixed: 'right',
@@ -150,5 +162,9 @@
 
   function handlStat(record) {
     go(`/novel/stat/index/${record.articleid}`);
+  }
+
+  function handelAuth(record) {
+    openAuthDrawer(true, { record });
   }
 </script>

@@ -3,7 +3,7 @@ import { h } from 'vue';
 import { Badge, Switch, Tag } from 'ant-design-vue';
 import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 import { useMessage } from '@/hooks/web/useMessage';
-import { changeStatus, typeList } from '@/api/audio/novel';
+import { changeStatus, role, typeList } from '@/api/audio/novel';
 
 export const search: FormSchema[] = [
   {
@@ -69,6 +69,7 @@ export const columns: BasicColumn[] = [
       const texts = value === 1 ? '清水' : value === 2 ? '擦边' : '严重';
       return h(Tag, { color: color }, () => texts);
     },
+    auth: ['audio:novel:field'],
   },
   {
     title: '状态',
@@ -99,6 +100,7 @@ export const columns: BasicColumn[] = [
     title: '上架状态',
     dataIndex: ['audio', 'is_sale'],
     fixed: 'right',
+    auth: ['audio:novel:field'],
     customRender: ({ record }) => {
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;
@@ -168,6 +170,7 @@ export const columns: BasicColumn[] = [
       const texts = value === 1 ? '自制' : '第三方';
       return h(Badge, { color: color, text: texts });
     },
+    auth: ['audio:novel:field'],
   },
   {
     title: '按钮组',
@@ -178,273 +181,22 @@ export const columns: BasicColumn[] = [
 
 export const Schemas: FormSchema[] = [
   {
-    field: 'booktype',
-    label: '类型',
+    field: 'created_name',
+    label: '原创作者',
     component: 'Input',
-    defaultValue: 3,
-    show: false,
-  },
-  {
-    field: 'articlename',
-    label: '书名',
-    component: 'Input',
-    required: true,
-  },
-  {
-    field: 'bookname',
-    label: '原书名',
-    component: 'Input',
-  },
-  {
-    field: 'cover',
-    label: '封面',
-    component: 'Upload',
-    required: true,
     componentProps: {
-      api: uploadImgApi,
-      name: 'image',
-      maxSize: 5,
-      maxNumber: 1,
-      multiple: false,
-      accept: ['image/*'],
-    },
-  },
-  /*{
-    field: 'authorid',
-    label: '作者',
-    component: 'Input',
-    slot: 'author',
-    required: true,
-  },*/
-  {
-    field: 'fullflag',
-    label: '状态',
-    component: 'RadioGroup',
-    required: true,
-    defaultValue: 2,
-    componentProps: {
-      options: [
-        {
-          label: '连载',
-          value: 1,
-        },
-        {
-          label: '完结',
-          value: 2,
-        },
-      ],
+      disabled: true,
     },
   },
   {
-    field: 'sortid',
-    label: '分类',
+    field: 'created_by',
+    label: '创作者',
     component: 'ApiSelect',
-    componentProps: {
-      api: typeList,
-      params: { pid: 19 },
-      dataField: 'data',
-      labelField: 'name',
-      valueField: 'typeid',
-    },
-  },
-  {
-    field: 'is_single_chapter',
-    label: '章节类型',
-    component: 'RadioGroup',
-    defaultValue: 0,
     required: true,
     componentProps: {
-      options: [
-        {
-          label: '单章节',
-          value: 1,
-        },
-        {
-          label: '多章节',
-          value: 0,
-        },
-      ],
-    },
-  },
-  {
-    field: 'free_duration',
-    label: '免费时长',
-    component: 'InputNumber',
-    defaultValue: 10,
-    required: true,
-    componentProps: {
-      addonAfter: '秒',
-    },
-    ifShow: ({ values }) => {
-      return values.is_single_chapter === 1;
-    },
-  },
-  {
-    field: 'free_chapter_num',
-    label: '免费章节',
-    component: 'InputNumber',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      addonAfter: '章',
-    },
-    ifShow: ({ values }) => {
-      return values.is_single_chapter === 0;
-    },
-  },
-  {
-    field: 'is_sale',
-    label: '销售状态',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      options: [
-        {
-          label: '上架',
-          value: 1,
-        },
-        {
-          label: '下架',
-          value: 0,
-        },
-        {
-          label: '暂停销售',
-          value: 2,
-        },
-      ],
-    },
-  },
-  {
-    field: 'publish_status',
-    label: '专辑类型',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      options: [
-        {
-          label: '免费专辑',
-          value: 1,
-        },
-        {
-          label: '会员专辑',
-          value: 3,
-        },
-        {
-          label: '付费专辑',
-          value: 2,
-        },
-      ],
-    },
-  },
-  {
-    field: 'album_type',
-    label: '独家类型',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      options: [
-        {
-          label: '非独家',
-          value: 0,
-        },
-        {
-          label: '独家',
-          value: 1,
-        },
-      ],
-    },
-  },
-  {
-    field: 'album_variety',
-    label: '有声类型',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      options: [
-        {
-          label: '短播剧',
-          value: 1,
-        },
-        {
-          label: '广播剧',
-          value: 2,
-        },
-      ],
-    },
-  },
-  {
-    field: 'theater_type',
-    label: '剧场类型',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      options: [
-        {
-          label: '无剧场',
-          value: 1,
-        },
-        {
-          label: '悬疑剧场',
-          value: 2,
-        },
-        {
-          label: '甜宠剧场',
-          value: 3,
-        },
-      ],
-    },
-  },
-  {
-    field: 'copyright_type',
-    label: '版权来源',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      options: [
-        {
-          label: '自制',
-          value: 1,
-        },
-        {
-          label: '第三方',
-          value: 2,
-        },
-      ],
-    },
-  },
-  {
-    field: 'bookegold',
-    label: '售价',
-    component: 'InputNumber',
-    defaultValue: 0,
-    required: true,
-    componentProps: {
-      addonAfter: 'FM点',
-    },
-  },
-  {
-    field: 'tags',
-    component: 'InputTextArea',
-    label: '标签',
-    colProps: {
-      span: 20,
-    },
-  },
-  {
-    field: 'intro',
-    label: '简介',
-    component: 'InputTextArea',
-    colProps: {
-      span: 20,
-    },
-    componentProps: {
-      rows: 5,
+      api: role,
+      params: { select: 'id as value,nickname as label' },
+      resultField: 'items',
     },
   },
 ];
