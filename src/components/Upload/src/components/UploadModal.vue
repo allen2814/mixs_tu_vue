@@ -70,7 +70,7 @@
   import { storageModeEnum } from '@/enums/uploadEnum';
   import OSS from 'ali-oss';
   import { storageConfig } from '@/api/sys/upload';
-  import { AxiosProgressEvent } from 'axios/index';
+  import { AxiosProgressEvent } from 'axios';
 
   const props = defineProps({
     ...basicProps,

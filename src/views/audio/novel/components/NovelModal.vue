@@ -428,7 +428,6 @@
 
       setFieldsValue({
         ...data.record,
-        cover: data.record.cover ? [data.record.cover] : '',
         is_single_chapter: audio?.is_single_chapter,
         free_duration: audio?.free_duration,
         free_chapter_num: audio?.free_chapter_num,
@@ -457,13 +456,6 @@
   async function submit() {
     try {
       const values = await validate();
-      values.cover = values.cover.map(function (item: UploadFile) {
-        if (item.response) {
-          return item.response.url;
-        }
-        return item;
-      });
-
       setModalProps({ confirmLoading: true });
       if (unref(isUpdate)) {
         await update(rowId.value, values);
