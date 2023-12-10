@@ -45,3 +45,7 @@ export function role(params = {}) {
 export function change(id: number, params = {}) {
   return defHttp.put({ url: `/audio/novel/change/${id}`, params });
 }
+
+export function promotion(params) {
+  return defHttp.put({ url: '/audio/novel/promotion', params });
+}

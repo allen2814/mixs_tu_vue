@@ -30,6 +30,14 @@
         </template>
         <template v-else-if="column.key === 'button'">
           <a-button type="primary" @click="handleChapter(record)" size="small">声音管理 </a-button>
+          <a-button
+            class="m-2"
+            type="success"
+            @click="handlStat(record)"
+            size="small"
+            v-auth="['audio:novel:stat']"
+            >数据查看
+          </a-button>
         </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
@@ -43,11 +51,11 @@
                 color: 'warning',
               },
               {
-                label: '查看数据',
-                icon: 'raphael:linechart',
-                tooltip: '查看数据详情',
-                onClick: handlStat.bind(null, record),
-                auth: ['audio:novel:stat'],
+                label: '分成设置',
+                icon: 'ant-design:box-plot-filled',
+                tooltip: '设置分成数据',
+                onClick: handelPromotion.bind(null, record),
+                auth: ['novel:promotion:setting'],
                 color: 'success',
               },
               {
@@ -77,6 +85,7 @@
     <NovelModal @register="registerModal" @success="handelSuccess" />
     <ChapterDrawer @register="registerDrawer" />
     <AuthorDrawer @register="registerAuthDrawer" />
+    <PromotionDrawer @register="registerPromotionDrawer" @success="handelSuccess" />
   </div>
 </template>
 
@@ -90,10 +99,12 @@
   import ChapterDrawer from '@/views/audio/novel/components/ChapterDrawer.vue';
   import { useGo } from '/@/hooks/web/usePage';
   import AuthorDrawer from '@/views/audio/novel/components/AuthorDrawer.vue';
+  import PromotionDrawer from '@/views/audio/novel/components/PromotionDrawer.vue';
 
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerAuthDrawer, { openDrawer: openAuthDrawer }] = useDrawer();
+  const [registerPromotionDrawer, { openDrawer: openPromotionDrawer }] = useDrawer();
   const go = useGo();
   const [registerTable, { reload, deleteTableDataRecord }] = useTable({
     title: '有声列表',
@@ -107,10 +118,10 @@
     },
     searchInfo: {
       bookType: 3,
-      showAuthor: false,
       showSort: true,
       showSell: true,
       showCreate: true,
+      showPromotion: true,
     },
     useSearchForm: true,
     formConfig: {
@@ -166,5 +177,12 @@
 
   function handelAuth(record) {
     openAuthDrawer(true, { record });
+  }
+
+  function handelPromotion(record: Recordable) {
+    openPromotionDrawer(true, {
+      promotion: record.promotion,
+      articleid: record.articleid,
+    });
   }
 </script>

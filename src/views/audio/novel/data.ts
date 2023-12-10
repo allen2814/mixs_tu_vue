@@ -1,4 +1,5 @@
-import { BasicColumn, FormSchema } from '/@/components/Table';
+import { BasicColumn } from '/@/components/Table';
+import { FormSchema } from '@/components/Form';
 import { h } from 'vue';
 import { Badge, Switch, Tag } from 'ant-design-vue';
 import { uploadApi, uploadImgApi } from '@/api/sys/upload';
@@ -175,6 +176,7 @@ export const columns: BasicColumn[] = [
   {
     title: '按钮组',
     dataIndex: 'button',
+    width: 180,
     fixed: 'right',
   },
 ];
@@ -361,5 +363,94 @@ export const chapterSchemas: FormSchema[] = [
     label: '排序',
     component: 'Input',
     defaultValue: 1,
+  },
+];
+
+export const protionSchemas: FormSchema[] = [
+  {
+    field: 'articleid',
+    label: 'Id',
+    component: 'InputNumber',
+    required: true,
+    show: false,
+  },
+  {
+    field: 'promotion_type',
+    label: '类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '分成',
+          value: 1,
+        },
+        {
+          label: '保底分成',
+          value: 2,
+        },
+        {
+          label: '买断',
+          value: 3,
+        },
+      ],
+    },
+  },
+  {
+    field: 'guarantee_fee',
+    label: '保底费用',
+    component: 'InputNumber',
+    defaultValue: 0,
+    required: true,
+    ifShow: ({ values }) => {
+      return values.promotion_type === 2;
+    },
+    componentProps: {
+      precision: 2,
+      addonAfter: '元',
+    },
+  },
+  {
+    field: 'guarantee_ratio',
+    label: '分成比例',
+    component: 'InputNumber',
+    required: true,
+    defaultValue: 0,
+    ifShow: ({ values }) => {
+      return values.promotion_type === 2;
+    },
+    componentProps: {
+      addonAfter: '%',
+      max: 100,
+    },
+  },
+  {
+    field: 'promotion_ratio',
+    label: '分成比例',
+    component: 'InputNumber',
+    required: true,
+    defaultValue: 0,
+    ifShow: ({ values }) => {
+      return values.promotion_type === 1;
+    },
+    componentProps: {
+      addonAfter: '%',
+      max: 100,
+    },
+  },
+  {
+    field: 'buyout_fee',
+    label: '买断费用',
+    component: 'InputNumber',
+    defaultValue: 0,
+    required: true,
+    ifShow: ({ values }) => {
+      return values.promotion_type === 3;
+    },
+    componentProps: {
+      addonAfter: '元',
+      precision: 2,
+    },
   },
 ];
