@@ -49,3 +49,7 @@ export function change(id: number, params = {}) {
 export function promotion(params) {
   return defHttp.put({ url: '/audio/novel/promotion', params });
 }
+
+export function actor(id) {
+  return defHttp.get({ url: `/audio/novel/actor/${id}` });
+}
