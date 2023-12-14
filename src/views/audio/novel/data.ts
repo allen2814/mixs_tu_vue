@@ -1,4 +1,4 @@
-import { BasicColumn } from '/@/components/Table';
+import { BasicColumn } from '@/components/Table';
 import { FormSchema } from '@/components/Form';
 import { h } from 'vue';
 import { Badge, Switch, Tag } from 'ant-design-vue';

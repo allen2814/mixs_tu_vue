@@ -143,14 +143,14 @@
     });
   }
 
-  function handleEdit(record) {
+  function handleEdit(record: Recordable) {
     openModal(true, {
       isUpdate: true,
       record,
     });
   }
 
-  function handleDelete(record) {
+  function handleDelete(record: Recordable) {
     deleteNovel(record.articleid).then(() => {
       deleteTableDataRecord(record.articleid);
     });
@@ -165,17 +165,17 @@
     // }
   }
 
-  function handleChapter(record) {
+  function handleChapter(record: Recordable) {
     openDrawer(true, {
       record,
     });
   }
 
-  function handlStat(record) {
+  function handlStat(record: Recordable) {
     go(`/novel/stat/index/${record.articleid}`);
   }
 
-  function handelAuth(record) {
+  function handelAuth(record: Recordable) {
     openAuthDrawer(true, { record });
   }
 

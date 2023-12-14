@@ -564,7 +564,7 @@
   const once = async () => {
     // 仅执行一次
     await sortableFix();
-    init();
+    //init();
   };
   once();
 
