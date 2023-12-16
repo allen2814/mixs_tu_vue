@@ -580,8 +580,7 @@
     watch([getColumns, getValues], () => {
       if (!isInnerChange) {
         isRestored = false;
-        console.log('onMounted isRestored');
-        init();
+        //init();
       } else {
         isInnerChange = false;
       }

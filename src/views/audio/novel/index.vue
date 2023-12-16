@@ -172,7 +172,7 @@
   }
 
   function handlStat(record: Recordable) {
-    go(`/novel/stat/index/${record.articleid}`);
+    go(`/audio/novel/stat/index/${record.articleid}`);
   }
 
   function handelAuth(record: Recordable) {

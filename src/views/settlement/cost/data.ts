@@ -69,7 +69,9 @@ export const columns: BasicColumn[] = [
     title: '结算时间',
     fixed: 'right',
     customRender: ({ value }) => {
-      return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
+      if (value) {
+        return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
+      }
     },
   },
 ];

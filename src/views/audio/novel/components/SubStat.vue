@@ -19,6 +19,9 @@
     </template>
   </div>
   <Card size="small" class="w-full mt-4" title="订阅量详情">
+    <template #extra>
+      <a href="#" @click="handleClick">查看详情</a>
+    </template>
     <StatEchart
       height="50vh"
       :category="category"
@@ -36,12 +39,15 @@
   import { onMounted, ref } from 'vue';
   import { subStat } from '@/api/audio/stat';
   import StatEchart from '@/views/audio/novel/components/StatEchart.vue';
+  import { useGo } from '@/hooks/web/usePage';
 
   const props = defineProps({ id: String });
   const growCardList = ref();
   const category = ref();
   const lineData = ref();
   const linevData = ref();
+  
+  const go = useGo();
 
   onMounted(() => {
     subStat(<string>props.id).then((res: any) => {
@@ -51,4 +57,8 @@
       linevData.value = res.chart.total.v;
     });
   });
+  
+  function handleClick(){
+    go(`/settlement/sub/${props.id}`);
+  }
 </script>
