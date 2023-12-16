@@ -20,7 +20,7 @@
   </div>
   <Card size="small" class="w-full mt-4" title="订阅量详情">
     <template #extra>
-      <a href="#" @click="handleClick">查看详情</a>
+      <a-button @click="handleClick" color="warning">查看详情</a-button>
     </template>
     <StatEchart
       height="50vh"
@@ -46,7 +46,7 @@
   const category = ref();
   const lineData = ref();
   const linevData = ref();
-  
+
   const go = useGo();
 
   onMounted(() => {
@@ -57,8 +57,8 @@
       linevData.value = res.chart.total.v;
     });
   });
-  
-  function handleClick(){
+
+  function handleClick() {
     go(`/settlement/sub/${props.id}`);
   }
 </script>

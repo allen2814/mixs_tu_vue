@@ -11,21 +11,22 @@
   import { onMounted, ref } from 'vue';
   import { useRoute } from 'vue-router';
   import { useTabs } from '@/hooks/web/useTabs';
+  import { isNumber } from '@/utils/is';
 
   const searchInfo = ref<Object>({});
-  const articleId = ref<String>();
+  const articleId = ref();
   const route = useRoute();
   const id = route.params?.id;
   const { setTitle } = useTabs();
-
-  articleId.value = id;
 
   onMounted(() => {
     setTitle('订阅管理');
     searchInfo.value['showUser'] = true;
     searchInfo.value['showNovel'] = true;
     searchInfo.value['showChapter'] = true;
-    if (id) {
+
+    if (Number(id) > 0) {
+      articleId.value = id;
       searchInfo.value['articleid'] = id;
     }
   });
