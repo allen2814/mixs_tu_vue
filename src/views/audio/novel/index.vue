@@ -90,14 +90,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { BasicTable, useTable, TableAction, TableImg } from '/@/components/Table';
+  import { BasicTable, useTable, TableAction, TableImg } from '@/components/Table';
   import { columns, search } from '@/views/audio/novel/data';
   import { audioList, deleteNovel } from '@/api/audio/novel';
   import NovelModal from '@/views/audio/novel/components/NovelModal.vue';
-  import { useModal } from '/@/components/Modal';
-  import { useDrawer } from '/@/components/Drawer';
+  import { useModal } from '@/components/Modal';
+  import { useDrawer } from '@/components/Drawer';
   import ChapterDrawer from '@/views/audio/novel/components/ChapterDrawer.vue';
-  import { useGo } from '/@/hooks/web/usePage';
+  import { useGo } from '@/hooks/web/usePage';
   import AuthorDrawer from '@/views/audio/novel/components/AuthorDrawer.vue';
   import PromotionDrawer from '@/views/audio/novel/components/PromotionDrawer.vue';
 

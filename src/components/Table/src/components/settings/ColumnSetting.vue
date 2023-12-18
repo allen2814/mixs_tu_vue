@@ -580,7 +580,7 @@
     watch([getColumns, getValues], () => {
       if (!isInnerChange) {
         isRestored = false;
-        //init();
+        init();
       } else {
         isInnerChange = false;
       }
