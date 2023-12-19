@@ -50,7 +50,6 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'remark',
     title: '备注',
-    defaultHidden: true,
   },
   {
     dataIndex: 'logtime',

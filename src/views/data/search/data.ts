@@ -25,5 +25,6 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'result',
     title: '搜索结果',
+    ellipsis: false,
   },
 ];
