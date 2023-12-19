@@ -24,6 +24,7 @@
     searchInfo.value['showUser'] = true;
     searchInfo.value['showNovel'] = true;
     searchInfo.value['showChapter'] = true;
+    searchInfo.value['selltype'] = '1,2';
 
     if (Number(id) > 0) {
       articleId.value = id;

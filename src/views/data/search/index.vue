@@ -2,15 +2,16 @@
   <div class="p-2">
     <BasicTable @register="registerTable">
       <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'result'">
-          <template v-if="record.result">
+        <template v-if="column.dataIndex === 'result'">
+          <template v-if="record.result.length > 0">
             <Tag
-              v-for="(name, index) in record.result.split(',')"
+              v-for="(name, index) in record.result"
               :key="index"
               color="#2db7f5"
               class="!mr-2 mt-1"
-              >{{ name }}</Tag
             >
+              {{ name }}
+            </Tag>
           </template>
         </template>
       </template>
