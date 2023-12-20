@@ -118,7 +118,6 @@
           field: `creator_${n.value}`,
           component: 'ApiSelect',
           label: '创作者',
-          required: true,
           colProps: {
             span: 8,
           },
@@ -141,7 +140,6 @@
           field: `role_${n.value}`,
           component: 'Input',
           label: '角色',
-          required: true,
           colProps: {
             span: 8,
           },
