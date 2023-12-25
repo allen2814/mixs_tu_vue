@@ -6,7 +6,7 @@
           <BasicTable @register="registerTable" />
         </TabPane>
         <TabPane key="2" tab="失效">
-          <BasicTable @register="registerTable" />
+          <BasicTable @register="registerTable2" />
         </TabPane>
       </Tabs>
     </div>
@@ -33,11 +33,18 @@
       orderBy: 'monthid',
       orderType: 'desc',
     },
-    searchInfo,
+    searchInfo: { type: 30, flag: 1 },
   });
 
-  function tabChange(flag) {
-    searchInfo['flag'] = flag;
-    reload();
-  }
+  const [registerTable2] = useTable({
+    title: '用户列表',
+    showTableSetting: true,
+    columns,
+    api: list,
+    defSort: {
+      orderBy: 'monthid',
+      orderType: 'desc',
+    },
+    searchInfo: { type: 30, flag: 2 },
+  });
 </script>
