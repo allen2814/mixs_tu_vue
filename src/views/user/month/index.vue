@@ -19,12 +19,10 @@
   import { list } from '@/api/user/month';
   import PageWrapper from '@/components/Page/src/PageWrapper.vue';
   import { Tabs } from 'ant-design-vue';
-  import { reactive, ref } from 'vue';
 
   const TabPane = Tabs.TabPane;
-  const activeKey = ref('1');
-  const searchInfo = reactive({ type: 30, flag: 1 });
-  const [registerTable, { reload }] = useTable({
+
+  const [registerTable] = useTable({
     title: '用户列表',
     showTableSetting: true,
     columns,

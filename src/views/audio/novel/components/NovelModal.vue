@@ -70,7 +70,7 @@
       } else {
         for (var m = 0; m < e.length; m++) {
           add();
-          row[`creator_${m}`] = e[m].author_id;
+          row[`creator_${m}`] = e[m].user_id;
           row[`role_${m}`] = e[m].role;
         }
         setFieldsValue(row);

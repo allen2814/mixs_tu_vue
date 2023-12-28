@@ -7,7 +7,6 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'userid',
     title: '用户ID',
-    defaultHidden: true,
   },
   {
     dataIndex: ['user', 'nickname'],
