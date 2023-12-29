@@ -31,7 +31,7 @@
       orderBy: 'monthid',
       orderType: 'desc',
     },
-    searchInfo: { type: 30, flag: 1 },
+    searchInfo: { type: '30,31', flag: 1 },
   });
 
   const [registerTable2] = useTable({
@@ -43,6 +43,6 @@
       orderBy: 'monthid',
       orderType: 'desc',
     },
-    searchInfo: { type: 30, flag: 2 },
+    searchInfo: { type: '30,31', flag: 2 },
   });
 </script>

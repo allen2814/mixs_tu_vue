@@ -1,5 +1,7 @@
 import { BasicColumn } from '@/components/Table';
 import dayjs from 'dayjs';
+import { h } from 'vue';
+import { Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
@@ -36,5 +38,25 @@ export const columns: BasicColumn[] = [
         return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
       }
     },
+  },
+  {
+    dataIndex: 'type',
+    title: '包月类型',
+    customRender: ({ value }) => {
+      const color = value === 31 ? '#b8d200' : '#d3a243';
+      const text = value === 31 ? '连续包月' : '普通包月';
+      return h(Tag, { color }, () => text);
+    },
+    filters: [
+      {
+        text: '连续包月',
+        value: '31',
+      },
+      {
+        text: '普通包月',
+        value: '30',
+      },
+    ],
+    filterMultiple: false,
   },
 ];
