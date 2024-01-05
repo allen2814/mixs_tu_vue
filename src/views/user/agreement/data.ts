@@ -46,7 +46,7 @@ export const columns: BasicColumn[] = [
           ? '正常'
           : value === 'STOP'
           ? '暂停'
-          : '未成功';
+          : '已签约';
       return h(Tag, { color }, () => text);
     },
     filters: [
@@ -55,15 +55,11 @@ export const columns: BasicColumn[] = [
         value: 'TEMP',
       },
       {
-        text: '正常',
-        value: 'NORMAL',
-      },
-      {
         text: '暂停',
         value: 'STOP',
       },
       {
-        text: '未成功',
+        text: '已签约',
         value: 'NULL',
       },
     ],
