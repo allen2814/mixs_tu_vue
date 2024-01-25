@@ -121,6 +121,7 @@
   import { dataURLtoBlob } from '@/utils/file/base64Conver';
   import { isFunction } from '@/utils/is';
   import { useI18n } from '@/hooks/web/useI18n';
+  import { ResultEnum } from '@/enums/httpEnum';
 
   type apiFunParams = { file: Blob; name: string; filename: string };
 
@@ -133,6 +134,10 @@
     },
     src: { type: String },
     size: { type: Number },
+    name: {
+      type: String as PropType<string>,
+      default: 'file',
+    },
   });
 
   const emit = defineEmits(['uploadSuccess', 'uploadError', 'register']);
@@ -189,9 +194,19 @@
       const blob = dataURLtoBlob(previewSource.value);
       try {
         setModalProps({ confirmLoading: true });
-        const result = await uploadApi({ name: 'image', file: blob, filename });
-        emit('uploadSuccess', { source: previewSource.value, data: result.data.data });
-        closeModal();
+        const result = await uploadApi({ name: props.name, file: blob, filename });
+        const { data } = result;
+        if (!data) {
+          throw new Error(t('sys.api.apiRequestFailed'));
+        }
+        const { code, data: res, message } = data;
+        const hasSuccess = data && Reflect.has(data, 'code') && code === ResultEnum.SUCCESS;
+        if (hasSuccess) {
+          emit('uploadSuccess', { source: previewSource.value, data: res.url });
+          closeModal();
+        } else {
+          emit('uploadError', { msg: message });
+        }
       } finally {
         setModalProps({ confirmLoading: false });
       }
@@ -220,7 +235,8 @@
 
     &-cropper {
       height: 300px;
-      background: #eee
+      background:
+        #eee
           linear-gradient(
             45deg,
             rgb(0 0 0 / 25%) 25%,

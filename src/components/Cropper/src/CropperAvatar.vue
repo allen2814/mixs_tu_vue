@@ -23,9 +23,11 @@
     <CropperModal
       @register="register"
       @upload-success="handleUploadSuccess"
+      @upload-error="handleUploadError"
       :uploadApi="uploadApi"
       :src="sourceValue"
       :size="size"
+      :name="name"
     />
   </div>
 </template>
@@ -52,7 +54,10 @@
     uploadApi: {
       type: Function as PropType<({ file, name }: { file: Blob; name: string }) => Promise<void>>,
     },
-
+    name: {
+      type: String as PropType<string>,
+      default: 'file',
+    },
     size: { type: Number, default: 5 },
   });
 
@@ -91,6 +96,9 @@
     sourceValue.value = attachUrl(data.url, storageModeEnum[data.storage_mode + 's']);
     emit('change', { source, data });
     createMessage.success(t('component.cropper.uploadSuccess'));
+  }
+  function handleUploadError({ msg }) {
+    createMessage.error(msg);
   }
 
   defineExpose({ openModal: openModal.bind(null, true), closeModal });
