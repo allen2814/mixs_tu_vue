@@ -17,18 +17,24 @@ export default defineApplicationConfig({
     server: {
       proxy: {
         '/basic-api': {
-          target: 'http://localhost:3000',
+          target: 'http://127.0.0.1:9505',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/basic-api`), ''),
           // only https
           // secure: false
         },
-        '/upload': {
-          target: 'http://localhost:3300/upload',
+        '/uploadFile': {
+          target: 'http://127.0.0.1:9505/system/uploadFile',
           changeOrigin: true,
           ws: true,
-          rewrite: (path) => path.replace(new RegExp(`^/upload`), ''),
+          rewrite: (path) => path.replace(new RegExp(`^/uploadFile`), ''),
+        },
+        '/uploadImage': {
+          target: 'http://127.0.0.1:9505/system/uploadImage',
+          changeOrigin: true,
+          ws: true,
+          rewrite: (path) => path.replace(new RegExp(`^/uploadImage`), ''),
         },
       },
       open: true, // 项目启动后，自动打开
