@@ -133,6 +133,7 @@
     },
     src: { type: String },
     size: { type: Number },
+    name: { type: String, default: 'image' },
   });
 
   const emit = defineEmits(['uploadSuccess', 'uploadError', 'register']);
@@ -189,7 +190,7 @@
       const blob = dataURLtoBlob(previewSource.value);
       try {
         setModalProps({ confirmLoading: true });
-        const result = await uploadApi({ name: 'file', file: blob, filename });
+        const result = await uploadApi({ name: props.name, file: blob, filename });
         emit('uploadSuccess', { source: previewSource.value, data: result.url });
         closeModal();
       } finally {
