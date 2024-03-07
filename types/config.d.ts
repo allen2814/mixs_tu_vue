@@ -143,12 +143,14 @@ export interface GlobConfig {
   title: string;
   // Service interface url
   apiUrl: string;
-  // Upload url
+  // Upload File url
   uploadUrl?: string;
   //  Service interface url prefix
   urlPrefix?: string;
   // Project abbreviation
   shortName: string;
+  //Upload Image Url
+  uploadImage?: string;
 }
 export interface GlobEnvConfig {
   // Site title
@@ -157,6 +159,8 @@ export interface GlobEnvConfig {
   VITE_GLOB_API_URL: string;
   // Service interface url prefix
   VITE_GLOB_API_URL_PREFIX?: string;
-  // Upload url
+  // Upload File url
   VITE_GLOB_UPLOAD_URL?: string;
+  //Upload Image Url
+  VITE_GLOB_IMAGE_UPLOAD_URL?: string;
 }
