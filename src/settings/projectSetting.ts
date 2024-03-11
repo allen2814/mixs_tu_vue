@@ -14,6 +14,7 @@ import {
   HEADER_PRESET_BG_COLOR_LIST,
   APP_PRESET_COLOR_LIST,
 } from './designSetting';
+import { isDevMode } from '@/utils/env';
 
 // ! You need to clear the browser cache after the change
 const setting: ProjectConfig = {
@@ -71,12 +72,12 @@ const setting: ProjectConfig = {
     // Whether to show the full screen button
     showFullScreen: true,
     // Whether to show the document button
-    showDoc: true,
+    showDoc: isDevMode(),
     // Whether to show the notification button
-    showNotice: true,
+    showNotice: isDevMode(),
     // Whether to display the menu search
-    showSearch: true,
-    showApi: true,
+    showSearch: isDevMode(),
+    showApi: isDevMode(),
   },
 
   // Menu configuration
@@ -169,7 +170,7 @@ const setting: ProjectConfig = {
   showBreadCrumbIcon: false,
 
   // Use error-handler-plugin
-  useErrorHandle: false,
+  useErrorHandle: isDevMode(),
 
   // Whether to open back to top
   useOpenBackTop: true,
