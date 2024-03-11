@@ -1,10 +1,9 @@
 <template>
   <div :class="[prefixCls, { fullscreen }]">
     <Upload
-      name="file"
-      multiple
+      name="image"
       @change="handleChange"
-      :action="uploadUrl"
+      :customRequest="customRequest"
       :showUploadList="false"
       accept=".jpg,.jpeg,.gif,.png,.webp"
     >
@@ -19,8 +18,12 @@
 
   import { Upload } from 'ant-design-vue';
   import { useDesign } from '@/hooks/web/useDesign';
-  import { useGlobSetting } from '@/hooks/setting';
   import { useI18n } from '@/hooks/web/useI18n';
+  import { UploadRequestOption } from 'ant-design-vue/lib/vc-upload/interface';
+  import { ResultEnum } from '@/enums/httpEnum';
+  import { uploadImgApi } from '@/api/sys/upload';
+  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { storageModeEnum } from '@/enums/uploadEnum';
 
   defineOptions({ name: 'TinymceImageUpload' });
 
@@ -38,7 +41,6 @@
 
   let uploading = false;
 
-  const { uploadUrl } = useGlobSetting();
   const { t } = useI18n();
   const { prefixCls } = useDesign('tinymce-img-upload');
 
@@ -52,7 +54,6 @@
   function handleChange(info: Record<string, any>) {
     const file = info.file;
     const status = file?.status;
-    const url = file?.response?.url;
     const name = file?.name;
 
     if (status === 'uploading') {
@@ -61,11 +62,32 @@
         uploading = true;
       }
     } else if (status === 'done') {
+      const response = file.response;
+      const url = attachUrl(response.url, storageModeEnum[response.storage_mode + 's']);
       emit('done', name, url);
       uploading = false;
     } else if (status === 'error') {
       emit('error');
       uploading = false;
+    }
+  }
+  async function customRequest(info: UploadRequestOption<any>) {
+    try {
+      const { data } = await uploadImgApi({
+        file: info.file,
+        name: 'image',
+        filename: info.file?.name,
+      });
+      const { data: result, code, message } = data;
+      const hasSuccess = data && Reflect.has(data, 'code') && code === ResultEnum.SUCCESS;
+      if (hasSuccess) {
+        info.onSuccess!(result);
+      } else {
+        info.onError!(message);
+      }
+    } catch (e: any) {
+      console.log(e);
+      info.onError!(e);
     }
   }
 </script>

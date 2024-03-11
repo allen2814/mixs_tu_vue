@@ -35,6 +35,10 @@ export function getAppEnvConfig() {
     VITE_GLOB_API_URL_PREFIX,
     VITE_GLOB_UPLOAD_URL,
     VITE_GLOB_IMAGE_UPLOAD_URL,
+    VITE_GLOB_LOCAL_URL,
+    VITE_GLOB_OSS_URL,
+    VITE_GLOB_COS_URL,
+    VITE_GLOB_QIN_URL,
   } = ENV;
   let { VITE_GLOB_API_URL } = ENV;
   if (localStorage.getItem(API_ADDRESS)) {
@@ -47,6 +51,10 @@ export function getAppEnvConfig() {
     VITE_GLOB_API_URL_PREFIX,
     VITE_GLOB_UPLOAD_URL,
     VITE_GLOB_IMAGE_UPLOAD_URL,
+    VITE_GLOB_LOCAL_URL,
+    VITE_GLOB_OSS_URL,
+    VITE_GLOB_COS_URL,
+    VITE_GLOB_QIN_URL,
   };
 }
 

@@ -151,6 +151,14 @@ export interface GlobConfig {
   shortName: string;
   //Upload Image Url
   uploadImage?: string;
+  // Storage location of permission related information
+  storageLocal?: string;
+  // Storage location of permission related information
+  storageOss?: string;
+  // Storage location of permission related information
+  storageCos?: string;
+  // Storage location of permission related information
+  storageQin?: string;
 }
 export interface GlobEnvConfig {
   // Site title
@@ -163,4 +171,12 @@ export interface GlobEnvConfig {
   VITE_GLOB_UPLOAD_URL?: string;
   //Upload Image Url
   VITE_GLOB_IMAGE_UPLOAD_URL?: string;
+  // Storage location of permission related information
+  VITE_GLOB_LOCAL_URL?: string;
+  // Storage location of permission related information
+  VITE_GLOB_OSS_URL?: string;
+  // Storage location of permission related information
+  VITE_GLOB_COS_URL?: string;
+  // Storage location of permission related information
+  VITE_GLOB_QIN_URL?: string;
 }
