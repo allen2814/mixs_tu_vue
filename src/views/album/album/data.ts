@@ -1,0 +1,99 @@
+import { BasicColumn } from '@/components/Table';
+import { h } from 'vue';
+import { Switch, Tag } from 'ant-design-vue';
+import { useMessage } from '@/hooks/web/useMessage';
+
+export const columns: BasicColumn[] = [
+  {
+    dataIndex: ['info', 'name'],
+    title: '剧集名',
+  },
+  {
+    dataIndex: ['info', 'alias'],
+    title: '别名',
+  },
+  {
+    dataIndex: ['info', 'cover'],
+    title: '封面',
+    width: 80,
+  },
+  {
+    dataIndex: ['info', 'tags'],
+    title: '标签',
+  },
+  {
+    dataIndex: ['info', 'status'],
+    title: '剧集状态',
+    width: 120,
+    customRender: ({ value }) => {
+      const origin = value === 1;
+      const title = origin ? '已完结' : '连载中';
+      const color = origin ? '#c3d825' : '#00a497';
+      return h(Tag, { color }, () => title);
+    },
+  },
+  {
+    dataIndex: ['info', 'origin'],
+    title: '创作类型',
+    width: 120,
+    customRender: ({ value }) => {
+      const origin = value === 1;
+      const title = origin ? '原创' : '转载';
+      const color = origin ? '#3eb370' : '#c7dc68';
+      return h(Tag, { color }, () => title);
+    },
+  },
+  {
+    dataIndex: ['info', 'series_type'],
+    title: '系列类型',
+    width: 120,
+    customRender: ({ value }) => {
+      const title = value === 1 ? '全一季' : value === 2 ? '全一期' : '多季';
+      const color = value === 1 ? '#98d98e' : value === 2 ? '#c3d825' : '#c7dc68';
+      return h(Tag, { color }, () => title);
+    },
+  },
+  {
+    dataIndex: 'is_delete',
+    title: '上架状态',
+    customRender: ({ value, record }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.status,
+        checkedChildren: '启用',
+        unCheckedChildren: '禁用',
+        checkedValue: '1',
+        unCheckedValue: '0',
+        loading: record.pendingStatus,
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          const { createMessage } = useMessage();
+          appStatus(record.id, checked)
+            .then(() => {
+              record.status = checked;
+              createMessage.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改状态失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
+        },
+      });
+    },
+  },
+  {
+    dataIndex: ['info', 'created_at'],
+    title: '创建时间',
+    width: 150,
+  },
+  {
+    dataIndex: ['info', 'updated_at'],
+    title: '更新时间',
+    defaultHidden: true,
+    width: 150,
+  },
+];
