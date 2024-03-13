@@ -2,6 +2,7 @@ import { BasicColumn } from '@/components/Table';
 import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
+import { changeStatus } from '@/api/album/album';
 
 export const columns: BasicColumn[] = [
   {
@@ -56,23 +57,25 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'is_delete',
     title: '上架状态',
-    customRender: ({ value, record }) => {
+    width: 120,
+    auth: ['album:album:change_status'],
+    customRender: ({ record }) => {
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;
       }
       return h(Switch, {
-        checked: record.status,
-        checkedChildren: '启用',
-        unCheckedChildren: '禁用',
-        checkedValue: '1',
-        unCheckedValue: '0',
+        checked: record.is_delete,
+        checkedChildren: '上架',
+        unCheckedChildren: '下架',
+        checkedValue: 0,
+        unCheckedValue: 1,
         loading: record.pendingStatus,
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
-          appStatus(record.id, checked)
+          changeStatus(record.album_id, checked)
             .then(() => {
-              record.status = checked;
+              record.is_delete = checked;
               createMessage.success(`已成功修改状态`);
             })
             .catch(() => {
