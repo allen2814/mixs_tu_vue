@@ -15,15 +15,42 @@
             {{ name }}
           </Tag>
         </template>
+        <template v-else-if="column.key === 'action'">
+          <TableAction
+            :actions="[
+              {
+                label: '编辑',
+                icon: 'ant-design:edit-outlined',
+                onClick: handleEdit.bind(null, record),
+                auth: ['system:attachment:update'],
+              },
+              {
+                label: '删除',
+                icon: 'ant-design:delete-outlined',
+                color: 'error',
+                auth: ['system:attachment:delete'],
+                popConfirm: {
+                  title: '是否确认删除',
+                  placement: 'left',
+                  confirm: handleDelete.bind(null, record),
+                },
+              },
+            ]"
+          />
+        </template>
       </template>
     </BasicTable>
+
+    <AlbumModal @register="registerModal" @ok="handleSubmit" />
   </div>
 </template>
 <script setup lang="ts">
-  import { BasicTable, TableImg, useTable } from '@/components/Table';
+  import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
   import { columns } from '@/views/album/album/data';
   import { listAlbums } from '@/api/album/album';
   import { Tag } from 'ant-design-vue';
+  import { useModal } from '@/components/Modal';
+  import AlbumModal from '@/views/album/album/component/AlbumModal.vue';
 
   const [registerTable] = useTable({
     title: '剧集列表',
@@ -35,5 +62,26 @@
       orderBy: ['album_id'],
       orderType: ['desc'],
     },
+    actionColumn: {
+      dataIndex: 'action',
+      title: '操作',
+      width: 200,
+      fixed: 'right',
+    },
   });
+
+  const [registerModal, { openModal }] = useModal();
+
+  function handleEdit(record) {
+    console.log('handleEdit', record);
+    openModal(true, { isUpdate: true, record });
+  }
+
+  function handleDelete(record) {
+    console.log('handleDelete', record);
+  }
+
+  function handleSubmit() {
+    console.log('handleSubmit');
+  }
 </script>
