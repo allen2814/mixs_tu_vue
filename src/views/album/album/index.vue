@@ -73,7 +73,6 @@
   const [registerModal, { openModal }] = useModal();
 
   function handleEdit(record) {
-    console.log('handleEdit', record);
     openModal(true, { isUpdate: true, record });
   }
 

@@ -1,8 +1,9 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/album/album';
+import { uploadImgApi } from '@/api/sys/upload';
 
 export const columns: BasicColumn[] = [
   {
@@ -98,5 +99,79 @@ export const columns: BasicColumn[] = [
     title: '更新时间',
     defaultHidden: true,
     width: 150,
+  },
+];
+
+export const schemas: FormSchema[] = [
+  {
+    field: 'album.is_delete',
+    label: '上架状态',
+    component: 'Switch',
+    defaultValue: 0,
+    show: false,
+    componentProps: {
+      checkedChildren: '上架',
+      unCheckedChildren: '下架',
+      checkedValue: 0,
+      unCheckedValue: 1,
+    },
+  },
+  {
+    field: 'info.name',
+    label: '剧集名',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'info.alias',
+    label: '别名',
+    component: 'Input',
+  },
+  {
+    field: 'info.cover',
+    label: '封面',
+    component: 'ImageUpload',
+    required: true,
+    componentProps: {
+      api: uploadImgApi,
+      name: 'image',
+    },
+  },
+  {
+    field: 'info.tags',
+    label: '标签',
+    slot: 'tags',
+  },
+  {
+    field: 'info.intro',
+    label: '简介',
+    component: 'InputTextArea',
+    componentProps: {
+      autoSize: true,
+    },
+  },
+  {
+    field: 'info.status',
+    label: '剧集状态',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        { label: '连载中', value: 2 },
+        { label: '已完结', value: 1 },
+      ],
+    },
+  },
+  {
+    field: 'info.origin',
+    label: '创作类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        { label: '原创', value: 1 },
+        { label: '转载', value: 2 },
+      ],
+    },
   },
 ];
