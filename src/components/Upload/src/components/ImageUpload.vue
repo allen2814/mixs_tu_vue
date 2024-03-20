@@ -37,6 +37,8 @@
   import { uploadContainerProps } from '../props';
   import { isImgTypeByName } from '../helper';
   import { UploadResultStatus } from '@/components/Upload/src/types/typing';
+  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { storageModeEnum } from '@/enums/uploadEnum';
 
   defineOptions({ name: 'ImageUpload' });
 
@@ -165,8 +167,11 @@
         name: props.name,
         filename: props.filename,
       });
-      info.onSuccess!(res.data);
+      const { data } = res.data;
+      data.url = attachUrl(data.url, storageModeEnum[data.storage_mode + 's']);
+      info.onSuccess!(data);
       const value = getValue();
+      console.log('value', value);
       isInnerOperate.value = true;
       emit('change', value);
     } catch (e: any) {

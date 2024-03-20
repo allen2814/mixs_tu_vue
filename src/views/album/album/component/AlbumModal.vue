@@ -1,5 +1,11 @@
 <template>
-  <BasicModal @register="registerModal" :title="title" @ok="handleSubmit">
+  <BasicModal
+    @register="registerModal"
+    :title="title"
+    @ok="handleSubmit"
+    :maskClosable="false"
+    v-bind="$attrs"
+  >
     <BasicForm @register="registerForm">
       <template #tags>
         <template v-for="(tag, index) in state.tags" :key="index">
