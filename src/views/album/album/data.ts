@@ -56,7 +56,7 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'status',
+    dataIndex: ['status'],
     title: '上架状态',
     width: 120,
     auth: ['album:album:change_status'],
@@ -142,6 +142,17 @@ export const schemas: FormSchema[] = [
       maxNumber: 1,
       multiple: false,
       accept: ['image/*'],
+    },
+  },
+  {
+    field: 'info.album_sort_id',
+    label: '上级分类',
+    component: 'TreeSelect',
+    componentProps: {
+      fieldNames: {
+        label: 'name',
+        value: 'id',
+      },
     },
   },
   {

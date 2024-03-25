@@ -8,7 +8,7 @@
         <template v-if="column.key === 'info-cover'">
           <TableImg :imgList="[record.info.cover]" />
         </template>
-        <template v-if="column.key === 'info-tags'">
+        <template v-else-if="column.key === 'info-tags'">
           <Tag
             v-for="(name, index) in record.info.tags.split(',')"
             :key="index"
@@ -21,6 +21,13 @@
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
+              {
+                label: '音频管理',
+                icon: 'ant-design:audio-outlined',
+                auth: ['album:audio:index'],
+                onClick: handleAudio.bind(null, record),
+                color: 'success',
+              },
               {
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
@@ -45,6 +52,7 @@
     </BasicTable>
 
     <AlbumModal @register="registerModal" @ok="handleSubmit" />
+    <AudioDrawer @register="registerDrawer" />
   </div>
 </template>
 <script setup lang="ts">
@@ -54,6 +62,8 @@
   import { Tag } from 'ant-design-vue';
   import { useModal } from '@/components/Modal';
   import AlbumModal from '@/views/album/album/component/AlbumModal.vue';
+  import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
+  import { useDrawer } from '@/components/Drawer';
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
@@ -68,12 +78,12 @@
     actionColumn: {
       dataIndex: 'action',
       title: '操作',
-      width: 200,
       fixed: 'right',
     },
   });
 
   const [registerModal, { openModal }] = useModal();
+  const [registerDrawer, { openDrawer }] = useDrawer();
 
   function handleEdit(record) {
     openModal(true, { isUpdate: true, record });
@@ -91,5 +101,9 @@
 
   function handleCreate() {
     openModal(true, { isUpdate: false });
+  }
+
+  function handleAudio(record) {
+    openDrawer(true, { album_id: record.album_id });
   }
 </script>

@@ -45,6 +45,7 @@
   import { Tooltip, Tag, Input } from 'ant-design-vue';
   import { PlusOutlined } from '@ant-design/icons-vue';
   import { createAlbum, updateAlbum } from '@/api/album/album';
+  import { listSort } from '@/api/album/sort';
 
   const inputRef = ref();
   const state = reactive({
@@ -56,7 +57,7 @@
   const rowId = ref(0);
   const emit = defineEmits(['ok']);
   const title = computed(() => (isUpdate.value ? '编辑' : '新增'));
-  const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
+  const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     resetFields();
     isUpdate.value = e.isUpdate;
     if (unref(isUpdate)) {
@@ -64,8 +65,13 @@
       setFieldsValue({ ...e.record });
       state.tags = e.record.info.tags.split(',');
     }
+    const treeData = await listSort();
+    await updateSchema({
+      field: 'info.album_sort_id',
+      componentProps: { treeData },
+    });
   });
-  const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
+  const [registerForm, { resetFields, setFieldsValue, validate, updateSchema }] = useForm({
     labelWidth: 100,
     baseColProps: { span: 24 },
     showActionButtonGroup: false,
