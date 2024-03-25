@@ -44,6 +44,7 @@
   import { schemas } from '@/views/album/album/data';
   import { Tooltip, Tag, Input } from 'ant-design-vue';
   import { PlusOutlined } from '@ant-design/icons-vue';
+  import { createAlbum, updateAlbum } from '@/api/album/album';
 
   const inputRef = ref();
   const state = reactive({
@@ -74,10 +75,14 @@
   async function handleSubmit() {
     try {
       const values = await validate();
-      console.log(values);
       changeOkLoading(true);
+      if (unref(isUpdate)) {
+        await updateAlbum(rowId.value, { ...values });
+      } else {
+        await createAlbum(values);
+      }
       emit('ok');
-      //closeModal();
+      closeModal();
     } finally {
       changeOkLoading(false);
     }

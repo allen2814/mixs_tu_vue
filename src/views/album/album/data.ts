@@ -56,7 +56,7 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'is_delete',
+    dataIndex: 'status',
     title: '上架状态',
     width: 120,
     auth: ['album:album:change_status'],
@@ -65,18 +65,18 @@ export const columns: BasicColumn[] = [
         record.pendingStatus = false;
       }
       return h(Switch, {
-        checked: record.is_delete,
+        checked: record.status,
         checkedChildren: '上架',
         unCheckedChildren: '下架',
-        checkedValue: 0,
-        unCheckedValue: 1,
+        checkedValue: 1,
+        unCheckedValue: 0,
         loading: record.pendingStatus,
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
           changeStatus(record.album_id, checked)
             .then(() => {
-              record.is_delete = checked;
+              record.status = checked;
               createMessage.success(`已成功修改状态`);
             })
             .catch(() => {
@@ -104,16 +104,16 @@ export const columns: BasicColumn[] = [
 
 export const schemas: FormSchema[] = [
   {
-    field: 'album.is_delete',
+    field: 'album.status',
     label: '上架状态',
     component: 'Switch',
-    defaultValue: 0,
+    defaultValue: 1,
     show: false,
     componentProps: {
       checkedChildren: '上架',
       unCheckedChildren: '下架',
-      checkedValue: 0,
-      unCheckedValue: 1,
+      checkedValue: 1,
+      unCheckedValue: 0,
     },
   },
   {
@@ -134,6 +134,9 @@ export const schemas: FormSchema[] = [
 
     componentProps: {
       api: uploadImgApi,
+      uploadParams: {
+        storage_mode: 2,
+      },
       name: 'image',
       maxSize: 5,
       maxNumber: 1,

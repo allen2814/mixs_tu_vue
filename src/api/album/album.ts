@@ -7,6 +7,16 @@ export function listAlbums(params: any) {
 export function changeStatus(id: number, status: number) {
   return defHttp.put<any>({
     url: '/album/album/change/status',
-    params: { id: id, is_delete: status },
+    params: { id: id, status: status },
   });
+}
+
+export function updateAlbum(ids: number, params: any) {
+  return defHttp.put<any>({ url: `/album/album/update/${ids}`, params });
+}
+export function createAlbum(params: any) {
+  return defHttp.post<any>({ url: '/album/album/save', params });
+}
+export function deleteAlbum(ids: number) {
+  return defHttp.delete<any>({ url: `/album/album/delete`, params: { ids } });
 }

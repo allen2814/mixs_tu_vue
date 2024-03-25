@@ -1,6 +1,9 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate" v-auth="['album:album:save']">新增</a-button>
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'info-cover'">
           <TableImg :imgList="[record.info.cover]" />
@@ -47,12 +50,12 @@
 <script setup lang="ts">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
   import { columns } from '@/views/album/album/data';
-  import { listAlbums } from '@/api/album/album';
+  import { deleteAlbum, listAlbums } from '@/api/album/album';
   import { Tag } from 'ant-design-vue';
   import { useModal } from '@/components/Modal';
   import AlbumModal from '@/views/album/album/component/AlbumModal.vue';
 
-  const [registerTable] = useTable({
+  const [registerTable, { reload }] = useTable({
     title: '剧集列表',
     columns,
     api: listAlbums,
@@ -77,10 +80,16 @@
   }
 
   function handleDelete(record) {
-    console.log('handleDelete', record);
+    deleteAlbum(record.album_id).then(() => {
+      reload();
+    });
   }
 
   function handleSubmit() {
-    console.log('handleSubmit');
+    reload();
+  }
+
+  function handleCreate() {
+    openModal(true, { isUpdate: false });
   }
 </script>

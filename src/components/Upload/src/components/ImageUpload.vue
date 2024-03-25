@@ -171,7 +171,6 @@
       data.url = attachUrl(data.url, storageModeEnum[data.storage_mode + 's']);
       info.onSuccess!(data);
       const value = getValue();
-      console.log('value', value);
       isInnerOperate.value = true;
       emit('change', value);
     } catch (e: any) {
