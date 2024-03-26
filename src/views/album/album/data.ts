@@ -131,7 +131,6 @@ export const schemas: FormSchema[] = [
     field: 'info.cover',
     label: '封面',
     component: 'ImageUpload',
-
     componentProps: {
       api: uploadImgApi,
       uploadParams: {

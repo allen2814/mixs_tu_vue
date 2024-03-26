@@ -1,0 +1,252 @@
+import { BasicColumn, FormSchema } from '@/components/Table';
+import dayjs from 'dayjs';
+import duration from 'dayjs/plugin/duration';
+import { h } from 'vue';
+import { Switch, Tag } from 'ant-design-vue';
+import { useMessage } from '@/hooks/web/useMessage';
+import { changeFee, changeStatus } from '@/api/album/audio';
+import { uploadImgApi } from '@/api/sys/upload';
+
+dayjs.extend(duration);
+export const columns: BasicColumn[] = [
+  {
+    dataIndex: ['info', 'name'],
+    title: '名称',
+  },
+  {
+    dataIndex: ['info', 'cover'],
+    title: '封面',
+    width: 80,
+  },
+  {
+    dataIndex: ['info', 'url'],
+    title: '音频',
+    width: 220,
+  },
+  {
+    dataIndex: ['info', 'duration'],
+    title: '时长',
+    width: 120,
+    customRender: ({ value }) => {
+      const dur = dayjs.duration(value, 'seconds');
+      return `${dur.minutes()}分${dur.seconds()}秒`;
+    },
+  },
+  {
+    dataIndex: 'sound_type',
+    title: '类型',
+    width: 80,
+    customRender: ({ value }) => {
+      const type = value === 1;
+      const text = type ? '音频' : '视频';
+      const color = type ? '#88cb7f' : '#00a3af';
+      return h(Tag, { color }, () => text);
+    },
+  },
+  {
+    dataIndex: 'sort_order',
+    title: '排序',
+    width: 120,
+    edit: true,
+  },
+  {
+    dataIndex: 'status',
+    title: '状态',
+    width: 80,
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.status,
+        checkedChildren: '上架',
+        unCheckedChildren: '下架',
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingStatus,
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          const { createMessage } = useMessage();
+          changeStatus(record.album_sound_id, checked)
+            .then(() => {
+              record.status = checked;
+              createMessage.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改状态失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
+        },
+      });
+    },
+  },
+  {
+    dataIndex: 'is_fee',
+    title: '是否收费',
+    width: 80,
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingFree')) {
+        record.pendingFree = false;
+      }
+      return h(Switch, {
+        checked: record.is_fee,
+        checkedChildren: '收费',
+        unCheckedChildren: '免费',
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingFree,
+        onChange(checked: number) {
+          record.pendingFree = true;
+          const { createMessage } = useMessage();
+          changeFee(record.album_sound_id, checked)
+            .then(() => {
+              record.is_fee = checked;
+              createMessage.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改状态失败');
+            })
+            .finally(() => {
+              record.pendingFree = false;
+            });
+        },
+      });
+    },
+  },
+  {
+    dataIndex: 'created_at',
+    title: '创建时间',
+    width: 150,
+  },
+  {
+    dataIndex: 'updated_at',
+    title: '更新时间',
+    defaultHidden: true,
+    width: 150,
+  },
+];
+
+export const schemas: FormSchema[] = [
+  {
+    field: 'info.full_name',
+    label: '完整名称',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'info.name',
+    label: '简洁名称',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'info.cover',
+    label: '封面',
+    component: 'ImageUpload',
+    componentProps: {
+      api: uploadImgApi,
+      uploadParams: {
+        storage_mode: 2,
+      },
+      name: 'image',
+      maxSize: 5,
+      maxNumber: 1,
+      multiple: false,
+      accept: ['image/*'],
+    },
+  },
+  {
+    field: 'info.url',
+    label: '音频文件',
+    component: 'Upload',
+    required: true,
+  },
+  {
+    field: 'info.lrc_url',
+    label: '字幕文件',
+    component: 'Upload',
+  },
+  {
+    field: 'info.duration',
+    label: '时长',
+    component: 'InputNumber',
+    required: true,
+  },
+  {
+    field: 'info.intro',
+    label: '简介',
+    component: 'InputTextArea',
+  },
+  {
+    field: 'album_id',
+    label: '剧集ID',
+    component: 'Input',
+    show: false,
+  },
+  {
+    field: 'sound_type',
+    label: '类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '音频',
+          value: 1,
+        },
+        {
+          label: '视频',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
+    field: 'sort_order',
+    label: '排序',
+    component: 'InputNumber',
+    defaultValue: 1,
+    required: true,
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '上架',
+          value: 1,
+        },
+        {
+          label: '下架',
+          value: 0,
+        },
+      ],
+    },
+  },
+  {
+    field: 'is_fee',
+    label: '是否收费',
+    required: true,
+    component: 'RadioGroup',
+    defaultValue: 0,
+    componentProps: {
+      options: [
+        {
+          label: '收费',
+          value: 1,
+        },
+        {
+          label: '免费',
+          value: 0,
+        },
+      ],
+    },
+  },
+];
