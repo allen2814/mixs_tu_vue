@@ -27,6 +27,7 @@
       @register="registerUploadModal"
       @change="handleChange"
       @delete="handleDelete"
+      @upload="handleUpload"
     />
 
     <UploadPreviewModal
@@ -105,5 +106,8 @@
 
   function handlePreviewDelete(url: string) {
     emit('preview-delete', url);
+  }
+  function handleUpload(file: File) {
+    emit('upload', file);
   }
 </script>

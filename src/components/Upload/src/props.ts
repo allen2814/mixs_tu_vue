@@ -69,6 +69,16 @@ export const basicProps = {
     type: Object as PropType<SortableOptions>,
     default: () => ({}),
   },
+  //是否直传oss
+  direct: {
+    type: Boolean as PropType<boolean>,
+    default: false,
+  },
+  // 上传路径
+  path: {
+    type: String as PropType<string>,
+    default: 'upload',
+  },
 };
 
 export const uploadContainerProps = {

@@ -66,6 +66,10 @@
   import { warn } from '@/utils/log';
   import FileList from './FileList.vue';
   import { useI18n } from '@/hooks/web/useI18n';
+  import { storageConfig } from '@/api/sys/upload';
+  import OSS from 'ali-oss';
+  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { storageModeEnum } from '@/enums/uploadEnum';
 
   const props = defineProps({
     ...basicProps,
@@ -75,7 +79,7 @@
     },
   });
 
-  const emit = defineEmits(['change', 'register', 'delete']);
+  const emit = defineEmits(['change', 'register', 'delete', 'upload']);
 
   const columns = createTableColumns();
   const actionColumn = createActionColumn(handleRemove);
@@ -173,23 +177,56 @@
     }
     try {
       item.status = UploadResultStatus.UPLOADING;
-      const ret = await props.api?.(
-        {
-          data: {
-            ...(props.uploadParams || {}),
+      if (props.direct) {
+        const config = await storageConfig();
+        const options = {
+          accessKeyId: config.AccessKeyId,
+          accessKeySecret: config.AccessKeySecret,
+          bucket: config.bucket,
+          stsToken: config.SecurityToken,
+          endpoint: config.endpoint,
+          secure: true,
+          cname: false,
+        };
+        const progress = (p, _checkpoint) => {
+          // p Object的上传进度。
+          // _checkpoint 分片上传的断点信息。
+          item.percent = p * 100;
+        };
+        const client = new OSS(options);
+        try {
+          const filename = item.uuid + '.' + item.file.name.split('.')[1];
+          const result = await client.multipartUpload(props.path + filename, item.file, {
+            progress,
+          });
+          item.status = UploadResultStatus.SUCCESS;
+          item.response = { url: result.name, storage_mode: '2' };
+        } catch (e) {
+          item.status = UploadResultStatus.ERROR;
+          return {
+            success: false,
+            error: e,
+          };
+        }
+      } else {
+        const ret = await props.api?.(
+          {
+            data: {
+              ...(props.uploadParams || {}),
+            },
+            file: item.file,
+            name: props.name,
+            filename: props.filename,
           },
-          file: item.file,
-          name: props.name,
-          filename: props.filename,
-        },
-        function onUploadProgress(progressEvent: ProgressEvent) {
-          const complete = ((progressEvent.loaded / progressEvent.total) * 100) | 0;
-          item.percent = complete;
-        },
-      );
-      const { data } = ret;
-      item.status = UploadResultStatus.SUCCESS;
-      item.response = data;
+          function onUploadProgress(progressEvent: ProgressEvent) {
+            const complete = ((progressEvent.loaded / progressEvent.total) * 100) | 0;
+            item.percent = complete;
+          },
+        );
+        const { data } = ret;
+        item.status = UploadResultStatus.SUCCESS;
+        item.response = data;
+      }
       return {
         success: true,
         error: null,
@@ -245,13 +282,14 @@
     for (const item of fileListRef.value) {
       const { status, response } = item;
       if (status === UploadResultStatus.SUCCESS && response) {
-        fileList.push(response.url);
+        fileList.push(attachUrl(response.url, storageModeEnum[response.storage_mode + 's']));
       }
     }
     // 存在一个上传成功的即可保存
     if (fileList.length <= 0) {
       return createMessage.warning(t('component.upload.saveError'));
     }
+    emit('upload', fileListRef.value);
     fileListRef.value = [];
     closeModal();
     emit('change', fileList);

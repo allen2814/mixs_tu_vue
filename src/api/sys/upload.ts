@@ -35,8 +35,8 @@ export function uploadImgApi(
   );
 }
 
-export function storageConfig(storage: string) {
-  return defHttp.get({ url: '/system/storage/config', params: { storage } });
+export function storageConfig() {
+  return defHttp.get({ url: '/system/stsToken' });
 }
 export function download(url) {
   return defHttp.get({ url, responseType: 'blob' }, { isTransformResponse: false });
