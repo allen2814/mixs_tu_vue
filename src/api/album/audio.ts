@@ -1,4 +1,6 @@
 import { defHttp } from '@/utils/http/axios';
+import { UploadFileParams } from '#/axios';
+import { useGlobSetting } from '@/hooks/setting';
 
 export function getAudioList(params: any) {
   return defHttp.get({
@@ -28,5 +30,25 @@ export function deleteAudio(album_sound_id: number) {
   return defHttp.delete({
     url: '/album/audio/delete',
     params: { album_sound_id },
+  });
+}
+
+export function audioDuration(params: UploadFileParams) {
+  const globSetting = useGlobSetting();
+  const apiUrl = globSetting.apiUrl;
+  return defHttp.uploadFile(
+    {
+      url: `${apiUrl}/album/audio/duration`,
+    },
+    params,
+  );
+}
+/**
+ * 获取音频数量
+ */
+export function counts(album_id: number) {
+  return defHttp.get({
+    url: '/album/audio/count',
+    params: { album_id },
   });
 }

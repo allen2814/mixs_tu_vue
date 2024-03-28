@@ -86,7 +86,7 @@
       reload({ searchInfo: { album_id: albumId.value } }),
     );
   }
-  function handleCol({ record, key, value }) {
+  function handleCol({ record, value }) {
     changeSort(record.album_sound_id, value).then(() =>
       reload({ searchInfo: { album_id: albumId.value } }),
     );

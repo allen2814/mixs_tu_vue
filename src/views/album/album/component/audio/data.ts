@@ -5,7 +5,7 @@ import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeFee, changeStatus } from '@/api/album/audio';
-import { uploadImgApi } from '@/api/sys/upload';
+import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 
 dayjs.extend(duration);
 export const columns: BasicColumn[] = [
@@ -160,19 +160,31 @@ export const schemas: FormSchema[] = [
   {
     field: 'info.url',
     label: '音频文件',
-    component: 'Upload',
     required: true,
+    slot: 'info_url',
   },
   {
     field: 'info.lrc_url',
     label: '字幕文件',
     component: 'Upload',
+    componentProps: {
+      api: uploadApi,
+      maxSize: 500,
+      maxNumber: 1,
+      multiple: false,
+      accept: ['lrc'],
+      direct: true,
+    },
   },
   {
     field: 'info.duration',
     label: '时长',
     component: 'InputNumber',
     required: true,
+    defaultValue: 0,
+    componentProps: {
+      addonAfter: '秒',
+    },
   },
   {
     field: 'info.intro',
