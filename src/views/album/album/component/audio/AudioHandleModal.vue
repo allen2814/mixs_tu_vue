@@ -25,21 +25,22 @@
   import { ref, unref } from 'vue';
   import BasicUpload from '@/components/Upload/src/BasicUpload.vue';
   import { uploadApi } from '@/api/sys/upload';
-  import { audioDuration, counts } from '@/api/album/audio';
+  import { addAudio, audioDuration, counts, updateAudio } from '@/api/album/audio';
 
   const rowId = ref(0);
   const isUpdate = ref(false);
   const path = ref('');
   const albumId = ref(0);
-  const [registerModal] = useModalInner(async (e) => {
+  const emit = defineEmits(['success']);
+  const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     await resetFields();
     isUpdate.value = e.isUpdate;
     const album_id = e.record.album_id;
     albumId.value = album_id;
     path.value = 'audio/' + Math.floor(album_id / 1000) + '/' + album_id;
-    setFieldsValue({ album_id: album_id });
+    await setFieldsValue({ album_id: album_id });
 
-    updateSchema([
+    await updateSchema([
       {
         field: 'info.lrc_url',
         componentProps: {
@@ -53,10 +54,10 @@
       const { info } = e.record;
       info.url = info.url ? [info.url] : '';
       info.lrc_url = info.lrc_url ? [info.lrc_url] : '';
-      setFieldsValue({ ...e.record });
+      await setFieldsValue({ ...e.record });
     } else {
       const order = await counts(album_id);
-      setFieldsValue({ sort_order: order });
+      await setFieldsValue({ sort_order: order.count + 1 });
     }
   });
   const [registerForm, { resetFields, setFieldsValue, validate, updateSchema }] = useForm({
@@ -67,16 +68,25 @@
   });
 
   async function handleSubmit() {
-    const values = await validate();
-    console.log(values);
-    console.log('submit');
+    try {
+      const values = await validate();
+      changeOkLoading(true);
+      if (unref(isUpdate)) {
+        await updateAudio(values);
+      } else {
+        await addAudio(values);
+      }
+      emit('success');
+      closeModal();
+    } finally {
+      changeOkLoading(false);
+    }
   }
 
-  function handleUpload(e) {
+  async function handleUpload(e) {
     const data = e[0];
-    audioDuration({ file: data.file }).then((d) => {
-      const duration = d.data.data.seconds;
-      setFieldsValue({ 'info.duration': duration });
-    });
+    const response = await audioDuration({ file: data.file });
+    const duration = response.data.data.seconds;
+    await setFieldsValue({ 'info.duration': duration });
   }
 </script>

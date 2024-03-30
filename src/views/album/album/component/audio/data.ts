@@ -33,7 +33,7 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'sound_type',
+    dataIndex: ['sound_type'],
     title: '类型',
     width: 80,
     customRender: ({ value }) => {
@@ -44,13 +44,13 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'sort_order',
+    dataIndex: ['sort_order'],
     title: '排序',
     width: 120,
     edit: true,
   },
   {
-    dataIndex: 'status',
+    dataIndex: ['status'],
     title: '状态',
     width: 80,
     customRender: ({ record }) => {
@@ -83,7 +83,7 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'is_fee',
+    dataIndex: ['is_fee'],
     title: '是否收费',
     width: 80,
     customRender: ({ record }) => {
@@ -116,12 +116,12 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'created_at',
+    dataIndex: ['created_at'],
     title: '创建时间',
     width: 150,
   },
   {
-    dataIndex: 'updated_at',
+    dataIndex: ['updated_at'],
     title: '更新时间',
     defaultHidden: true,
     width: 150,
@@ -181,7 +181,6 @@ export const schemas: FormSchema[] = [
     label: '时长',
     component: 'InputNumber',
     required: true,
-    defaultValue: 0,
     componentProps: {
       addonAfter: '秒',
     },
@@ -194,6 +193,12 @@ export const schemas: FormSchema[] = [
   {
     field: 'album_id',
     label: '剧集ID',
+    component: 'Input',
+    show: false,
+  },
+  {
+    field: 'album_sound_id',
+    label: '音频ID',
     component: 'Input',
     show: false,
   },

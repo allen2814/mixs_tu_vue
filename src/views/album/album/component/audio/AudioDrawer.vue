@@ -7,6 +7,9 @@
     :loading="loading"
   >
     <BasicTable @register="registerTable" @edit-end="handleCol">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate" v-auth="['album:album:save']">新增</a-button>
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'info-cover'">
           <TableImg :imgList="[record.info.cover]" />
@@ -46,7 +49,7 @@
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
   import BasicDrawer from '@/components/Drawer/src/BasicDrawer.vue';
   import { useDrawerInner } from '@/components/Drawer';
-  import { nextTick, ref } from 'vue';
+  import { nextTick, reactive, ref } from 'vue';
   import { changeSort, deleteAudio, getAudioList } from '@/api/album/audio';
   import { columns } from '@/views/album/album/component/audio/data';
   import AudioHandleModal from '@/views/album/album/component/audio/AudioHandleModal.vue';
@@ -54,10 +57,14 @@
 
   const loading = ref(true);
   const albumId = ref(0);
+  const searchInfo = reactive({
+    album_id: 0,
+  });
   const [registerDrawer] = useDrawerInner((e) => {
     albumId.value = e.album_id;
+    searchInfo.album_id = e.album_id;
     nextTick(() => {
-      reload({ searchInfo: { album_id: e.album_id } }).then(() => {
+      reload().then(() => {
         loading.value = false;
       });
     });
@@ -69,26 +76,31 @@
     defSort: {
       orderBy: ['sort_order', 'album_sound_id'],
     },
+    searchInfo,
     actionColumn: {
       fixed: 'right',
       title: '操作',
       dataIndex: 'action',
     },
+    showTableSetting: true,
   });
   const [registerModal, { openModal }] = useModal();
 
+  function handleCreate() {
+    openModal(true, { isUpdate: false, record: { album_id: albumId.value } });
+  }
   function handleEdit(record) {
     openModal(true, { record, isUpdate: true });
   }
 
   function handleDelete(record) {
-    deleteAudio(record.album_sound_id).then(() =>
-      reload({ searchInfo: { album_id: albumId.value } }),
-    );
+    deleteAudio(record.album_sound_id).then(() => reload());
   }
   function handleCol({ record, value }) {
-    changeSort(record.album_sound_id, value).then(() =>
-      reload({ searchInfo: { album_id: albumId.value } }),
-    );
+    changeSort(record.album_sound_id, value).then(() => reload());
+  }
+
+  function handleSuccess() {
+    reload();
   }
 </script>

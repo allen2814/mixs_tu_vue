@@ -107,7 +107,4 @@
   function handlePreviewDelete(url: string) {
     emit('preview-delete', url);
   }
-  function handleUpload(file: File) {
-    emit('upload', file);
-  }
 </script>

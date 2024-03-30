@@ -52,3 +52,15 @@ export function counts(album_id: number) {
     params: { album_id },
   });
 }
+export function updateAudio(params: any) {
+  return defHttp.put({
+    url: '/album/audio/update',
+    params,
+  });
+}
+export function addAudio(params: any) {
+  return defHttp.post({
+    url: '/album/audio/save',
+    params,
+  });
+}

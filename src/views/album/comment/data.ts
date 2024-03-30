@@ -1,0 +1,231 @@
+import { BasicColumn, FormSchema } from '@/components/Table';
+import { h } from 'vue';
+import { Badge, Switch, Tag } from 'ant-design-vue';
+import { useMessage } from '@/hooks/web/useMessage';
+import { changeFilter, changeRecommend, changeTop } from '@/api/album/comment';
+import dayjs, { Dayjs } from 'dayjs';
+
+export const columns: BasicColumn[] = [
+  {
+    dataIndex: 'user',
+    title: '用户',
+    width: 180,
+  },
+  {
+    dataIndex: 'created_at',
+    title: '时间',
+    width: 150,
+  },
+  {
+    dataIndex: 'content',
+    title: '内容',
+    ellipsis: false,
+  },
+  {
+    dataIndex: ['sound', 'info', 'name'],
+    title: '章节',
+    width: 180,
+  },
+  {
+    dataIndex: 'is_fake',
+    title: '来源',
+    width: 100,
+    customRender: ({ value }) => {
+      const color = value === 1 ? 'red' : 'green';
+      const texts = value === 1 ? '虚拟评价' : '真实评价';
+      return h(Badge, { color: color, text: texts });
+    },
+  },
+  {
+    dataIndex: 'status',
+    title: '状态',
+    width: 100,
+    customRender: ({ value }) => {
+      const color = value === 1 ? 'green' : value === 0 ? '#2db7f5' : 'red';
+      const texts = value === 1 ? '审核通过' : value === 0 ? '待审核' : '未通过';
+      return h(Tag, { color: color }, texts);
+    },
+  },
+  {
+    dataIndex: 'is_filter_content',
+    title: '过滤',
+    width: 80,
+    auth: 'album:comment:filter',
+    helpMessage: '开启后将过滤敏感词后展示',
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingFilter')) {
+        record.pendingFilter = false;
+      }
+      return h(Switch, {
+        checked: record.is_filter_content,
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingFilter,
+        onChange(checked: number) {
+          record.pendingFilter = true;
+          const { createMessage } = useMessage();
+          changeFilter(record.comment_id, checked)
+            .then(() => {
+              record.is_filter_content = checked;
+              createMessage.success(`已成功修改过滤状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改过滤状态失败');
+            })
+            .finally(() => {
+              record.pendingFilter = false;
+            });
+        },
+      });
+    },
+  },
+  {
+    dataIndex: 'is_recom',
+    title: '推荐',
+    width: 80,
+    helpMessage: '开启后评论推荐',
+    auth: 'album:comment:recommend',
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingRecom')) {
+        record.pendingRecom = false;
+      }
+      return h(Switch, {
+        checked: record.is_recom,
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingRecom,
+        onChange(checked: number) {
+          record.pendingRecom = true;
+          const { createMessage } = useMessage();
+          changeRecommend(record.comment_id, checked)
+            .then(() => {
+              record.is_recom = checked;
+              createMessage.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改失败');
+            })
+            .finally(() => {
+              record.pendingRecom = false;
+            });
+        },
+      });
+    },
+  },
+  {
+    dataIndex: 'is_top',
+    title: '置顶',
+    width: 80,
+    auth: 'album:comment:top',
+    helpMessage: '开启后评论置顶',
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingTop')) {
+        record.pendingTop = false;
+      }
+      return h(Switch, {
+        checked: record.is_top,
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingTop,
+        onChange(checked: number) {
+          record.pendingTop = true;
+          const { createMessage } = useMessage();
+          changeTop(record.comment_id, checked)
+            .then(() => {
+              record.is_top = checked;
+              createMessage.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改失败');
+            })
+            .finally(() => {
+              record.pendingTop = false;
+            });
+        },
+      });
+    },
+  },
+];
+
+export const Schemas: FormSchema[] = [
+  {
+    field: 'comment_id',
+    label: 'ID',
+    component: 'InputNumber',
+    show: false,
+  },
+  {
+    field: 'album_sound_id',
+    label: '评论章节',
+    component: 'Select',
+    required: true,
+  },
+  {
+    field: 'is_fake',
+    label: '虚拟评价',
+    component: 'Input',
+    defaultValue: 1,
+    required: true,
+    show: false,
+  },
+  {
+    label: '评论时间',
+    field: 'date_type',
+    component: 'RadioGroup',
+    defaultValue: '1',
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '随机',
+          value: '1',
+        },
+        {
+          label: '当前时间',
+          value: '2',
+        },
+        {
+          label: '指定时间',
+          value: '3',
+        },
+      ],
+    },
+  },
+  {
+    label: '选择时间',
+    field: 'date',
+    component: 'DatePicker',
+    required: true,
+    componentProps: {
+      showTime: true,
+      disabledDate: (current: Dayjs) => {
+        return current && current > dayjs();
+      },
+    },
+    ifShow: ({ values }) => {
+      return values.date_type === '3';
+    },
+  },
+  {
+    label: '评论标题',
+    field: 'title',
+    component: 'InputTextArea',
+    required: true,
+    componentProps: {
+      showCount: true,
+      maxlength: 20,
+      autoSize: true,
+    },
+  },
+  {
+    label: '评论内容',
+    field: 'content',
+    component: 'InputTextArea',
+    required: true,
+    componentProps: {
+      showCount: true,
+      maxlength: 200,
+      autoSize: true,
+    },
+  },
+];
