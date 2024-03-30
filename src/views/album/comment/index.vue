@@ -34,7 +34,7 @@
           <a-button
             type="primary"
             @click="handleCreate"
-            v-auth="['audio:comment:save']"
+            v-auth="['album:comment:save']"
             v-if="albumId"
             >新增评论</a-button
           >
@@ -55,14 +55,14 @@
                   icon: 'clarity:note-edit-line',
                   tooltip: '编辑评论信息',
                   onClick: handleEdit.bind(null, record),
-                  auth: ['audio:comment:update'],
+                  auth: ['album:comment:update'],
                 },
                 {
                   label: '删除',
                   icon: 'ant-design:delete-outlined',
                   color: 'error',
                   tooltip: '删除此评论',
-                  auth: ['audio:comment:delete'],
+                  auth: ['album:comment:delete'],
                   popConfirm: {
                     title: '是否确认删除',
                     placement: 'left',

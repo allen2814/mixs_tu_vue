@@ -55,7 +55,6 @@
         componentProps: {
           options: loadData,
           fieldNames: { label: 'name', value: 'album_sound_id' },
-          // displayRender: handleRenderDisplay,
         },
       },
       {
@@ -71,10 +70,6 @@
       setFieldsValue({ ...data.record });
     }
   });
-
-  function handleRenderDisplay() {
-    return chapterName.value;
-  }
 
   async function handleSubmit() {
     try {
