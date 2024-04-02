@@ -50,8 +50,8 @@
         </template>
       </template>
     </BasicTable>
+    <ModuleDrawer @register="registerDrawer" @success="handelSuccess" />
   </div>
-  <ModuleDrawer @register="registerDrawer" @success="handelSuccess" />
 </template>
 
 <script setup lang="ts">
