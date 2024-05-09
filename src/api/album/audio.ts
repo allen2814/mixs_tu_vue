@@ -14,10 +14,10 @@ export function changeStatus(album_sound_id: number, status: number) {
     params: { album_sound_id, status },
   });
 }
-export function changeFee(album_sound_id: number, is_fee: number) {
+export function changeFee(album_sound_id: number, is_free: number) {
   return defHttp.put({
     url: '/album/audio/change/free',
-    params: { album_sound_id, is_fee },
+    params: { album_sound_id, is_free },
   });
 }
 export function changeSort(album_sound_id: number, sort_order: number) {

@@ -83,7 +83,7 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: ['is_fee'],
+    dataIndex: ['is_free'],
     title: '是否收费',
     width: 80,
     customRender: ({ record }) => {
@@ -91,7 +91,7 @@ export const columns: BasicColumn[] = [
         record.pendingFree = false;
       }
       return h(Switch, {
-        checked: record.is_fee,
+        checked: record.is_free,
         checkedChildren: '收费',
         unCheckedChildren: '免费',
         checkedValue: 1,
@@ -102,7 +102,7 @@ export const columns: BasicColumn[] = [
           const { createMessage } = useMessage();
           changeFee(record.album_sound_id, checked)
             .then(() => {
-              record.is_fee = checked;
+              record.is_free = checked;
               createMessage.success(`已成功修改状态`);
             })
             .catch(() => {
