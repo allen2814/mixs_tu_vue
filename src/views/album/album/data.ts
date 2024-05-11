@@ -131,6 +131,7 @@ export const schemas: FormSchema[] = [
     field: 'info.cover',
     label: '封面',
     component: 'ImageUpload',
+    required: true,
     componentProps: {
       api: uploadImgApi,
       uploadParams: {
@@ -153,6 +154,13 @@ export const schemas: FormSchema[] = [
         value: 'id',
       },
     },
+    colProps: { span: 12 },
+  },
+  {
+    field: 'info.author',
+    label: '原著作者',
+    component: 'Input',
+    colProps: { span: 12 },
   },
   {
     field: 'info.tags',
@@ -164,7 +172,7 @@ export const schemas: FormSchema[] = [
     label: '简介',
     component: 'InputTextArea',
     componentProps: {
-      autoSize: true,
+      autoSize: { minRows: 4, maxRows: 7 },
     },
   },
   {
@@ -172,6 +180,8 @@ export const schemas: FormSchema[] = [
     label: '剧集状态',
     component: 'RadioGroup',
     defaultValue: 1,
+    required: true,
+    colProps: { span: 12 },
     componentProps: {
       options: [
         { label: '连载中', value: 2 },
@@ -184,10 +194,110 @@ export const schemas: FormSchema[] = [
     label: '创作类型',
     component: 'RadioGroup',
     defaultValue: 1,
+    required: true,
+    colProps: { span: 12 },
     componentProps: {
       options: [
         { label: '原创', value: 1 },
         { label: '转载', value: 2 },
+      ],
+    },
+  },
+  {
+    field: 'info.series_type',
+    label: '系列类型',
+    required: true,
+    component: 'RadioGroup',
+    colProps: { span: 12 },
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '全一季',
+          value: 1,
+        },
+        {
+          label: '全一期',
+          value: 2,
+        },
+        {
+          label: '多季',
+          value: 3,
+        },
+      ],
+    },
+  },
+  {
+    field: 'info.free_duration',
+    label: '免费时长',
+    component: 'InputNumber',
+    colProps: { span: 12 },
+    defaultValue: 0,
+    required: true,
+    componentProps: {
+      defaultValue: 0,
+    },
+    ifShow: ({ values }) => {
+      return values['info.series_type'] === 2;
+    },
+  },
+  {
+    field: 'info.is_vip',
+    label: 'VIP专享',
+    required: true,
+    colProps: { span: 12 },
+    component: 'RadioGroup',
+    defaultValue: 0,
+    componentProps: {
+      options: [
+        {
+          label: '否',
+          value: 0,
+        },
+        {
+          label: '是',
+          value: 1,
+        },
+      ],
+    },
+  },
+  {
+    field: 'info.is_new',
+    label: '是否新品',
+    required: true,
+    colProps: { span: 12 },
+    component: 'RadioGroup',
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '否',
+          value: 0,
+        },
+        {
+          label: '是',
+          value: 1,
+        },
+      ],
+    },
+  },
+  {
+    field: 'info.is_exclusive',
+    label: '是否独播',
+    required: true,
+    colProps: { span: 12 },
+    component: 'RadioGroup',
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '否',
+          value: 0,
+        },
+        {
+          label: '是',
+          value: 1,
+        },
       ],
     },
   },

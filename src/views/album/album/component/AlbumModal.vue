@@ -5,6 +5,7 @@
     @ok="handleSubmit"
     :maskClosable="false"
     v-bind="$attrs"
+    width="40%"
   >
     <BasicForm @register="registerForm">
       <template #tags>

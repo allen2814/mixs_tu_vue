@@ -4,7 +4,7 @@
       <template #info_url="{ model, field }">
         <BasicUpload
           :api="uploadApi"
-          :maxSize="300"
+          :maxSize="5000"
           :maxNumber="1"
           :multiple="false"
           :accept="['audio/*']"
