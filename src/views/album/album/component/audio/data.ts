@@ -258,8 +258,8 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'is_fee',
-    label: '是否收费',
+    field: 'is_free',
+    label: '是否VIP',
     required: true,
     component: 'RadioGroup',
     defaultValue: 0,
@@ -267,11 +267,11 @@ export const schemas: FormSchema[] = [
     componentProps: {
       options: [
         {
-          label: '收费',
+          label: '是',
           value: 1,
         },
         {
-          label: '免费',
+          label: '否',
           value: 0,
         },
       ],
