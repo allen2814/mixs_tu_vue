@@ -162,11 +162,13 @@ export const schemas: FormSchema[] = [
     label: '音频文件',
     required: true,
     slot: 'info_url',
+    colProps: { span: 12 },
   },
   {
     field: 'info.lrc_url',
     label: '字幕文件',
     component: 'Upload',
+    colProps: { span: 12 },
     componentProps: {
       api: uploadApi,
       maxSize: 500,
@@ -181,14 +183,27 @@ export const schemas: FormSchema[] = [
     label: '时长',
     component: 'InputNumber',
     required: true,
+    colProps: { span: 12 },
     componentProps: {
       addonAfter: '秒',
+      defaultValue: 0,
     },
+  },
+  {
+    field: 'sort_order',
+    label: '排序',
+    component: 'InputNumber',
+    defaultValue: 1,
+    required: true,
+    colProps: { span: 12 },
   },
   {
     field: 'info.intro',
     label: '简介',
     component: 'InputTextArea',
+    componentProps: {
+      autoSize: { minRows: 4, maxRows: 7 },
+    },
   },
   {
     field: 'album_id',
@@ -208,6 +223,7 @@ export const schemas: FormSchema[] = [
     component: 'RadioGroup',
     defaultValue: 1,
     required: true,
+    colProps: { span: 12 },
     componentProps: {
       options: [
         {
@@ -222,18 +238,12 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'sort_order',
-    label: '排序',
-    component: 'InputNumber',
-    defaultValue: 1,
-    required: true,
-  },
-  {
     field: 'status',
     label: '状态',
     component: 'RadioGroup',
     required: true,
     defaultValue: 1,
+    colProps: { span: 12 },
     componentProps: {
       options: [
         {
@@ -253,6 +263,7 @@ export const schemas: FormSchema[] = [
     required: true,
     component: 'RadioGroup',
     defaultValue: 0,
+    colProps: { span: 12 },
     componentProps: {
       options: [
         {
