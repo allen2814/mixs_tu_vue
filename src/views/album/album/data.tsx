@@ -1,9 +1,23 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Switch, Tag } from 'ant-design-vue';
+import { Input, Select, Switch, Tag, FormItem, FormItemRest } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
-import { changeStatus } from '@/api/album/album';
+import { changeStatus, seriesList } from '@/api/album/album';
 import { uploadImgApi } from '@/api/sys/upload';
+
+const custom_typeKey2typeValueRules = (model) => {
+  return [
+    {
+      required: true,
+      validator: async () => {
+        if (!model.typeValue) return Promise.reject('请输入季数');
+        Promise.resolve();
+      },
+    },
+  ];
+};
+
+const series = await seriesList();
 
 export const columns: BasicColumn[] = [
   {
@@ -239,6 +253,52 @@ export const schemas: FormSchema[] = [
     },
     ifShow: ({ values }) => {
       return values['info.series_type'] === 2;
+    },
+  },
+  {
+    ifShow: ({ values }) => {
+      return values['info.series_type'] === 3;
+    },
+    field: 'typeKey',
+    fields: ['typeValue'],
+    defaultValueObj: { typeValue: '第一季' },
+    component: 'Input',
+    renderColContent({ model, field }, { disabled }) {
+      return (
+        <FormItem name="typeKey" label="关联剧集" rules={custom_typeKey2typeValueRules(model)}>
+          <Input.Group compact>
+            <Select
+              allowClear
+              disabled={disabled}
+              style="width: calc(100% - 100px)"
+              v-model:value={model[field]}
+              placeholder="关联剧集"
+            >
+              {series.map((item) => {
+                return (
+                  <Select.Option key={item.value} value={item.value}>
+                    {item.label}
+                  </Select.Option>
+                );
+              })}
+            </Select>
+            <FormItemRest>
+              <Input
+                style="width: 100px; margin-left: -1px;"
+                placeholder="请输入"
+                v-model:value={model['typeValue']}
+                disabled={disabled}
+              />
+            </FormItemRest>
+          </Input.Group>
+        </FormItem>
+      );
+    },
+    colProps: {
+      span: 12,
+    },
+    dynamicDisabled: ({ values }) => {
+      return !!values.field_disabled;
     },
   },
   {

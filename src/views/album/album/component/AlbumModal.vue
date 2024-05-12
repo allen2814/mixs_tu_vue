@@ -37,7 +37,7 @@
     </BasicForm>
   </BasicModal>
 </template>
-<script setup lang="ts">
+<script setup lang="tsx">
   import BasicModal from '@/components/Modal/src/BasicModal.vue';
   import { useModalInner } from '@/components/Modal';
   import { computed, nextTick, reactive, ref, unref } from 'vue';

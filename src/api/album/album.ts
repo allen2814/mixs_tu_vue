@@ -20,3 +20,7 @@ export function createAlbum(params: any) {
 export function deleteAlbum(ids: number) {
   return defHttp.delete<any>({ url: `/album/album/delete`, params: { ids } });
 }
+
+export function seriesList() {
+  return defHttp.get<any>({ url: '/album/album/series' });
+}

@@ -55,7 +55,7 @@
     <AudioDrawer @register="registerDrawer" />
   </div>
 </template>
-<script setup lang="ts">
+<script setup lang="tsx">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
   import { columns } from '@/views/album/album/data';
   import { deleteAlbum, listAlbums } from '@/api/album/album';
