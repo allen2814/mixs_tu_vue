@@ -70,6 +70,7 @@
   import OSS from 'ali-oss';
   import { attachUrl } from '@/utils/helper/uploadHelper';
   import { storageModeEnum } from '@/enums/uploadEnum';
+  import { get } from 'lodash-es';
 
   const props = defineProps({
     ...basicProps,
@@ -167,6 +168,9 @@
   function handleRemove(record: FileItem) {
     const index = fileListRef.value.findIndex((item) => item.uuid === record.uuid);
     index !== -1 && fileListRef.value.splice(index, 1);
+    isUploadingRef.value = fileListRef.value.some(
+      (item) => item.status === UploadResultStatus.UPLOADING,
+    );
     emit('delete', record);
   }
 
@@ -226,13 +230,20 @@
         const { data } = ret;
         item.status = UploadResultStatus.SUCCESS;
         item.response = data;
+        if (props.resultField) {
+          // 适配预览组件而进行封装
+          item.response = {
+            code: 0,
+            message: 'upload Success!',
+            url: get(ret, props.resultField),
+          };
+        }
       }
       return {
         success: true,
         error: null,
       };
     } catch (e) {
-      console.log(e);
       item.status = UploadResultStatus.ERROR;
       return {
         success: false,
@@ -244,7 +255,7 @@
   // 点击开始上传
   async function handleStartUpload() {
     const { maxNumber } = props;
-    if ((fileListRef.value.length + props.previewFileList?.length ?? 0) > maxNumber) {
+    if (fileListRef.value.length + props.previewFileList.length > maxNumber) {
       return createMessage.warning(t('component.upload.maxNumber', [maxNumber]));
     }
     try {

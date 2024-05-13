@@ -9,6 +9,7 @@
       :maxCount="maxNumber"
       :before-upload="beforeUpload"
       :custom-request="customRequest"
+      :disabled="disabled"
       @preview="handlePreview"
       @remove="handleRemove"
     >
@@ -35,16 +36,17 @@
   import { useI18n } from '@/hooks/web/useI18n';
   import { useUploadType } from '../hooks/useUpload';
   import { uploadContainerProps } from '../props';
-  import { isImgTypeByName } from '../helper';
+  import { checkFileType } from '../helper';
   import { UploadResultStatus } from '@/components/Upload/src/types/typing';
   import { attachUrl } from '@/utils/helper/uploadHelper';
   import { storageModeEnum } from '@/enums/uploadEnum';
+  import { get, omit } from 'lodash-es';
 
   defineOptions({ name: 'ImageUpload' });
 
   const emit = defineEmits(['change', 'update:value', 'delete']);
   const props = defineProps({
-    ...uploadContainerProps,
+    ...omit(uploadContainerProps, ['previewColumns', 'beforePreviewData']),
   });
   const { t } = useI18n();
   const { createMessage } = useMessage();
@@ -71,8 +73,8 @@
         isInnerOperate.value = false;
         return;
       }
+      let value: string[] = [];
       if (v) {
-        let value: string[] = [];
         if (isArray(v)) {
           value = v;
         } else {
@@ -93,6 +95,12 @@
           }
         }) as UploadProps['fileList'];
       }
+      emit('update:value', value);
+      emit('change', value);
+    },
+    {
+      immediate: true,
+      deep: true,
     },
   );
 
@@ -123,6 +131,7 @@
       index !== -1 && fileList.value.splice(index, 1);
       const value = getValue();
       isInnerOperate.value = true;
+      emit('update:value', value);
       emit('change', value);
       emit('delete', file);
     }
@@ -135,8 +144,7 @@
 
   const beforeUpload = (file: File) => {
     const { maxSize, accept } = props;
-    const { name } = file;
-    const isAct = isImgTypeByName(name);
+    const isAct = checkFileType(file, accept);
     if (!isAct) {
       createMessage.error(t('component.upload.acceptUpload', [accept]));
       isActMsg.value = false;
@@ -154,24 +162,32 @@
   };
 
   async function customRequest(info: UploadRequestOption<any>) {
-    const { api } = props;
+    const { api, uploadParams = {}, name, filename, resultField } = props;
     if (!api || !isFunction(api)) {
       return warn('upload api must exist and be a function');
     }
     try {
-      const res = await props.api?.({
+      const res = await api?.({
         data: {
-          ...(props.uploadParams || {}),
+          ...uploadParams,
         },
         file: info.file,
-        name: props.name,
-        filename: props.filename,
+        name: name,
+        filename: filename,
       });
       const { data } = res.data;
       data.url = attachUrl(data.url, storageModeEnum[data.storage_mode + 's']);
-      info.onSuccess!(data);
+
+      if (props.resultField) {
+        let result = get(res, resultField);
+        info.onSuccess!(result);
+      } else {
+        // 不传入 resultField 的情况
+        info.onSuccess!(data);
+      }
       const value = getValue();
       isInnerOperate.value = true;
+      emit('update:value', value);
       emit('change', value);
     } catch (e: any) {
       console.log(e);
@@ -183,9 +199,12 @@
     const list = (fileList.value || [])
       .filter((item) => item?.status === UploadResultStatus.DONE)
       .map((item: any) => {
+        if (item?.response && props?.resultField) {
+          return item?.response;
+        }
         return item?.url || item?.response?.url;
       });
-    return props.multiple ? list : list.length > 0 ? list[0] : '';
+    return list;
   }
 </script>
 
