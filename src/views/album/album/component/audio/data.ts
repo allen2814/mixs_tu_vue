@@ -277,4 +277,15 @@ export const schemas: FormSchema[] = [
       ],
     },
   },
+  {
+    field: 'free_duration',
+    label: '免费时长',
+    component: 'InputNumber',
+    defaultValue: 0,
+    required: true,
+    colProps: { span: 12 },
+    ifShow: ({ values }) => {
+      return values.is_free == 1;
+    },
+  },
 ];

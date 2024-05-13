@@ -199,20 +199,6 @@
       },
     },
     {
-      field: 'info.free_duration',
-      label: '免费时长',
-      component: 'InputNumber',
-      colProps: { span: 12 },
-      defaultValue: 0,
-      required: true,
-      componentProps: {
-        defaultValue: 0,
-      },
-      ifShow: ({ values }) => {
-        return values['info.series_type'] === 2;
-      },
-    },
-    {
       ifShow: ({ values }) => {
         return values['info.series_type'] === 3;
       },
