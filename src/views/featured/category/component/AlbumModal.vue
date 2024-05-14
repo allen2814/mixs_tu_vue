@@ -1,19 +1,30 @@
 <template>
-  <BasicModal v-bind="$attrs" @register="registerModal" :title="title">
+  <BasicModal v-bind="$attrs" @register="registerModal" :title="title" @ok="handleSubmit">
     <BasicForm @register="registerForm" />
   </BasicModal>
 </template>
 <script setup lang="ts">
   import BasicModal from '@/components/Modal/src/BasicModal.vue';
   import { useModalInner } from '@/components/Modal';
-  import { computed, ref } from 'vue';
+  import { computed, ref, unref } from 'vue';
   import { BasicForm, useForm } from '@/components/Form';
   import { listAlbums } from '@/api/album/album';
   import { getAudioList } from '@/api/album/audio';
+  import { uploadImgApi } from '@/api/sys/upload';
+  import { saveRecommend, updateRecommend } from '@/api/featured/rec';
 
+  const rowId = ref(0);
   const isUpdate = ref(false);
+  const emit = defineEmits(['success']);
   const title = computed(() => (isUpdate.value ? '编辑' : '新增'));
   const [registerModal, { closeModal, changeOkLoading }] = useModalInner((e) => {
+    isUpdate.value = e.isUpdate;
+    if (unref(isUpdate)) {
+      rowId.value = e.record.id;
+      setFieldsValue(e.record);
+    } else {
+      setFieldsValue({ category_id: e.category_id });
+    }
     updateSchema([
       {
         field: 'thumb_url',
@@ -23,10 +34,17 @@
       },
     ]);
   });
-  const [registerForm, { updateSchema }] = useForm({
+  const [registerForm, { updateSchema, validate, setFieldsValue }] = useForm({
     labelWidth: 100,
     baseColProps: { span: 24 },
     schemas: [
+      {
+        field: 'category_id',
+        label: '分类',
+        component: 'InputNumber',
+        required: true,
+        show: false,
+      },
       {
         field: 'album_id',
         label: '关联剧集',
@@ -51,7 +69,7 @@
         componentProps: ({ formModel }) => {
           return {
             api: getAudioList,
-            params: { album_id: formModel.album_id },
+            params: { album_id: formModel.album_id, is_free: 0 },
             immediate: false,
             resultField: 'items',
             labelField: 'info.full_name',
@@ -66,6 +84,13 @@
         required: true,
         componentProps: {
           maxSize: 10,
+          api: uploadImgApi,
+          // uploadParams: {
+          //   storage_mode: 2,
+          // },
+          name: 'image',
+          maxNumber: 1,
+          multiple: false,
         },
       },
       {
@@ -92,9 +117,24 @@
         field: 'description',
         label: '描述',
         component: 'InputTextArea',
-        required: true,
       },
     ],
     showActionButtonGroup: false,
   });
+
+  async function handleSubmit() {
+    try {
+      const value = await validate();
+      changeOkLoading(true);
+      if (unref(isUpdate)) {
+        await updateRecommend(rowId.value, value);
+      } else {
+        await saveRecommend(value);
+      }
+      emit('success');
+      closeModal();
+    } finally {
+      changeOkLoading(false);
+    }
+  }
 </script>

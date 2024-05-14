@@ -15,6 +15,7 @@ export const columns: BasicColumn[] = [
   {
     title: '关联音频',
     dataIndex: 'sound_name',
+    ellipsis: false,
   },
   {
     title: '图片',
@@ -36,7 +37,7 @@ export const columns: BasicColumn[] = [
   {
     title: '状态',
     dataIndex: 'status',
-    width: 120,
+    width: 100,
     customRender: ({ record }) => {
       const text = record.status === 1 ? '正常' : '关闭';
       const color = record.status === 1 ? 'green' : 'red';
@@ -46,6 +47,8 @@ export const columns: BasicColumn[] = [
   {
     title: '备注',
     dataIndex: 'description',
+    defaultHidden: true,
+    ellipsis: true,
   },
   {
     title: '创建时间',

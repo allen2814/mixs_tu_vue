@@ -32,6 +32,10 @@
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
                 auth: ['featured:category:delete'],
+                ifShow: () => {
+                  //判断record是否有children参数
+                  return record.id > 5;
+                },
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',
@@ -44,16 +48,19 @@
       </template>
     </BasicTable>
     <AlbumDrawer @register="registerDrawer" />
+    <CategoryModal @register="registerModal" @success="handleSuccess" />
   </div>
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns } from '@/views/featured/category/data';
-  import { listCategory } from '@/api/featured/category';
+  import { deleteCategory, listCategory } from '@/api/featured/category';
   import AlbumDrawer from '@/views/featured/category/component/AlbumDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
+  import CategoryModal from '@/views/featured/category/component/CategoryModal.vue';
+  import { useModal } from '@/components/Modal';
 
-  const [registerTable] = useTable({
+  const [registerTable, { reload }] = useTable({
     title: '推荐位分类',
     columns,
     api: listCategory,
@@ -67,20 +74,30 @@
     },
   });
   const [registerDrawer, { openDrawer }] = useDrawer();
+  const [registerModal, { openModal }] = useModal();
 
   function handleCreate() {
-    console.log('handleCreate');
+    openModal(true, {
+      isUpdate: false,
+    });
   }
   function handleEdit(record: Recordable) {
-    console.log(record);
+    openModal(true, {
+      isUpdate: true,
+      record,
+    });
   }
-  function handleDelete(record: Recordable) {
-    console.log(record);
+  async function handleDelete(record: Recordable) {
+    await deleteCategory(record.id);
+    reload();
   }
   function handleRec(record: Recordable) {
     openDrawer(true, {
       ...record,
     });
+  }
+  function handleSuccess() {
+    reload();
   }
 </script>
 

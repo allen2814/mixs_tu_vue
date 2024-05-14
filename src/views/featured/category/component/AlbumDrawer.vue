@@ -39,14 +39,14 @@
       </template>
     </BasicTable>
   </BasicDrawer>
-  <AlbumModal @register="registerModal" />
+  <AlbumModal @register="registerModal" @success="handleSuccess" />
 </template>
 <script setup lang="ts">
   import BasicDrawer from '@/components/Drawer/src/BasicDrawer.vue';
   import { useDrawerInner } from '@/components/Drawer';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns } from '@/views/featured/category/component/data';
-  import { getRecommendList } from '@/api/featured/rec';
+  import { deleteRecommend, getRecommendList } from '@/api/featured/rec';
   import { nextTick, reactive, ref } from 'vue';
   import AlbumModal from '@/views/featured/category/component/AlbumModal.vue';
   import { useModal } from '@/components/Modal';
@@ -82,10 +82,15 @@
   const [registerModal, { openModal }] = useModal();
 
   function handleEdit(record: Recordable) {
-    console.log(record);
+    openModal(true, {
+      isUpdate: true,
+      record,
+      size: size.value,
+    });
   }
-  function handleDelete(record: Recordable) {
-    console.log(record);
+  async function handleDelete(record: Recordable) {
+    await deleteRecommend(record.id);
+    reload();
   }
   function handleCreate() {
     openModal(true, {
@@ -93,5 +98,8 @@
       category_id: searchInfo.category_id,
       size: size.value,
     });
+  }
+  function handleSuccess() {
+    reload();
   }
 </script>
