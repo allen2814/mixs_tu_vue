@@ -1,0 +1,97 @@
+<template>
+  <BasicDrawer
+    v-bind="$attrs"
+    @register="registerDrawer"
+    width="70%"
+    :maskClosable="false"
+    :loading="loading"
+  >
+    <BasicTable @register="registerTable">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate" v-auth="['featured:rec:save']"
+          >新增</a-button
+        >
+      </template>
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'action'">
+          <TableAction
+            :actions="[
+              {
+                label: '编辑',
+                icon: 'ant-design:edit-outlined',
+                onClick: handleEdit.bind(null, record),
+                auth: ['featured:rec:update'],
+              },
+              {
+                label: '删除',
+                icon: 'ant-design:delete-outlined',
+                color: 'error',
+                auth: ['featured:rec:delete'],
+                popConfirm: {
+                  title: '是否确认删除',
+                  placement: 'left',
+                  confirm: handleDelete.bind(null, record),
+                },
+              },
+            ]"
+          />
+        </template>
+      </template>
+    </BasicTable>
+  </BasicDrawer>
+  <AlbumModal @register="registerModal" />
+</template>
+<script setup lang="ts">
+  import BasicDrawer from '@/components/Drawer/src/BasicDrawer.vue';
+  import { useDrawerInner } from '@/components/Drawer';
+  import { BasicTable, TableAction, useTable } from '@/components/Table';
+  import { columns } from '@/views/featured/category/component/data';
+  import { getRecommendList } from '@/api/featured/rec';
+  import { nextTick, reactive, ref } from 'vue';
+  import AlbumModal from '@/views/featured/category/component/AlbumModal.vue';
+  import { useModal } from '@/components/Modal';
+
+  const searchInfo = reactive({
+    category_id: 0,
+  });
+  const size = ref({});
+  const loading = ref<Boolean>(true);
+  const [registerDrawer] = useDrawerInner((e) => {
+    searchInfo.category_id = e.id;
+    size.value = e.size;
+    nextTick(() => {
+      reload().then(() => {
+        loading.value = false;
+      });
+    });
+  });
+  const [registerTable, { reload }] = useTable({
+    title: '推荐位内容',
+    columns,
+    api: getRecommendList,
+    searchInfo,
+    immediate: false,
+    showTableSetting: true,
+    actionColumn: {
+      width: 150,
+      title: '操作',
+      dataIndex: 'action',
+      fixed: 'right',
+    },
+  });
+  const [registerModal, { openModal }] = useModal();
+
+  function handleEdit(record: Recordable) {
+    console.log(record);
+  }
+  function handleDelete(record: Recordable) {
+    console.log(record);
+  }
+  function handleCreate() {
+    openModal(true, {
+      isUpdate: false,
+      category_id: searchInfo.category_id,
+      size: size.value,
+    });
+  }
+</script>

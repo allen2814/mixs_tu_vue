@@ -16,6 +16,10 @@
                 auth: ['featured:rec:index'],
                 onClick: handleRec.bind(null, record),
                 color: 'success',
+                ifShow: () => {
+                  //判断record是否有children参数
+                  return !record.children;
+                },
               },
               {
                 label: '编辑',
@@ -39,12 +43,15 @@
         </template>
       </template>
     </BasicTable>
+    <AlbumDrawer @register="registerDrawer" />
   </div>
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns } from '@/views/featured/category/data';
   import { listCategory } from '@/api/featured/category';
+  import AlbumDrawer from '@/views/featured/category/component/AlbumDrawer.vue';
+  import { useDrawer } from '@/components/Drawer';
 
   const [registerTable] = useTable({
     title: '推荐位分类',
@@ -59,6 +66,7 @@
       fixed: 'right',
     },
   });
+  const [registerDrawer, { openDrawer }] = useDrawer();
 
   function handleCreate() {
     console.log('handleCreate');
@@ -70,7 +78,9 @@
     console.log(record);
   }
   function handleRec(record: Recordable) {
-    console.log(record);
+    openDrawer(true, {
+      ...record,
+    });
   }
 </script>
 
