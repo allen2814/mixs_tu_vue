@@ -112,7 +112,6 @@
         maxSize: 5,
         maxNumber: 1,
         multiple: false,
-        accept: ['image/*'],
       },
     },
     {
