@@ -69,7 +69,7 @@
         componentProps: ({ formModel }) => {
           return {
             api: getAudioList,
-            params: { album_id: formModel.album_id, is_free: 0 },
+            params: { album_id: formModel.album_id },
             immediate: false,
             resultField: 'items',
             labelField: 'info.full_name',
