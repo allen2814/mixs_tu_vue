@@ -84,7 +84,7 @@ export const schemas: FormSchema[] = [
     field: 'user_id',
     label: '用户',
     component: 'ApiSelect',
-    required: true,
+    defaultValue: 0,
     componentProps: {
       api: listUser,
       resultField: 'items',
@@ -114,7 +114,6 @@ export const schemas: FormSchema[] = [
     field: 'info.avatar',
     label: '头像',
     component: 'CropperAvatar',
-    required: true,
     componentProps: {
       uploadApi: uploadImgApi,
       width: 100,
