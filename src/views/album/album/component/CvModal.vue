@@ -76,7 +76,7 @@
         {
           field: `cv_${n.value}`,
           component: 'ApiSelect',
-          label: '创作者',
+          label: 'CV',
           required: true,
           colProps: {
             span: 7,
