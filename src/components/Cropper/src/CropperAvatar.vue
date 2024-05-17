@@ -9,7 +9,8 @@
           color="#d6d6d6"
         />
       </div>
-      <img :src="sourceValue" v-if="sourceValue" alt="avatar" />
+      <img :src="sourceValue.data" v-if="sourceValue.data" alt="avatar" />
+      <img :src="sourceValue" v-else alt="avatar" />
     </div>
     <a-button
       :class="`${prefixCls}-upload-btn`"
@@ -86,7 +87,7 @@
   );
 
   function handleUploadSuccess({ source, data }) {
-    sourceValue.value = source;
+    sourceValue.value = data;
     emit('change', { source, data });
     createMessage.success(t('component.cropper.uploadSuccess'));
   }

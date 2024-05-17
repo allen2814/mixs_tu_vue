@@ -1,6 +1,9 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Image } from 'ant-design-vue';
+import { Avatar } from 'ant-design-vue';
+import { getGroupList } from '@/api/album/group';
+import { listUser } from '@/api/user/user';
+import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 
 //'user_id', 'org_id', 'is_delete',  'nickname', 'avatar', 'sex', 'sound_ray', 'blood_type',
 // 'duty', 'birthday', 'alias', 'intro','created_at', 'updated_at'
@@ -14,10 +17,6 @@ export const columns: BasicColumn[] = [
     dataIndex: 'org_id',
   },
   {
-    title: '是否删除',
-    dataIndex: 'is_delete',
-  },
-  {
     title: '昵称',
     dataIndex: ['info', 'nickname'],
   },
@@ -25,11 +24,9 @@ export const columns: BasicColumn[] = [
     title: '头像',
     dataIndex: ['info', 'avatar'],
     customRender: ({ value }) => {
-      return h(Image, {
+      return h(Avatar, {
         src: value,
-        height: 90,
-        previewMask: value,
-        fallback: 'https://rabbit-u.oss-cn-hangzhou.aliyuncs.com/common/empty.png',
+        size: 'large',
       });
     },
   },
@@ -79,5 +76,130 @@ export const columns: BasicColumn[] = [
     title: '更新时间',
     dataIndex: 'updated_at',
     defaultHidden: true,
+  },
+];
+
+export const schemas: FormSchema[] = [
+  {
+    field: 'user_id',
+    label: '用户',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: {
+      api: listUser,
+      resultField: 'items',
+      labelField: 'name',
+      valueField: 'user_id',
+    },
+  },
+  {
+    field: 'org_id',
+    label: '组织',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: {
+      api: getGroupList,
+      resultField: 'items',
+      labelField: 'name',
+      valueField: 'org_id',
+    },
+  },
+  {
+    field: 'info.nickname',
+    label: '昵称',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'info.avatar',
+    label: '头像',
+    component: 'CropperAvatar',
+    required: true,
+    componentProps: {
+      uploadApi: uploadImgApi,
+      width: 100,
+      showBtn: false,
+    },
+  },
+  {
+    field: 'info.sex',
+    label: '性别',
+    component: 'Select',
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '男',
+          value: 1,
+        },
+        {
+          label: '女',
+          value: 2,
+        },
+        {
+          label: '未知',
+          value: -1,
+        },
+      ],
+    },
+  },
+  {
+    field: 'info.sound_ray',
+    label: '声线地址',
+    component: 'Input',
+  },
+  {
+    field: 'info.blood_type',
+    label: '血型',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: 'A',
+          value: 'A',
+        },
+        {
+          label: 'B',
+          value: 'B',
+        },
+        {
+          label: 'O',
+          value: 'O',
+        },
+        {
+          label: 'AB',
+          value: 'AB',
+        },
+      ],
+    },
+  },
+  {
+    field: 'info.duty',
+    label: '职业',
+    component: 'Input',
+  },
+  {
+    field: 'info.birthday',
+    label: '生日',
+    component: 'DatePicker',
+  },
+  {
+    field: 'info.alias',
+    label: '别名',
+    component: 'Input',
+  },
+  {
+    field: 'info.intro',
+    label: '资料履历',
+    component: 'InputTextArea',
+    componentProps: {
+      autoSize: {
+        minRows: 3,
+        maxRows: 6,
+      },
+    },
+    colProps: {
+      span: 24,
+    },
   },
 ];

@@ -28,15 +28,15 @@
         </template>
       </template>
     </BasicTable>
+    <HandleModal @register="registerModal" @success="reload" />
   </div>
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
-
   import { useModal } from '@/components/Modal';
-
-  import { getcvList } from '@/api/album/cv';
+  import { deletecv, getcvList } from '@/api/album/cv';
   import { columns } from '@/views/album/cv/data';
+  import HandleModal from '@/views/album/cv/component/HandleModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: 'CV列表',
@@ -63,7 +63,8 @@
       record,
     });
   }
-  function handleDelete(record: Recordable) {
-    console.log('handleDelete', record);
+  async function handleDelete(record: Recordable) {
+    await deletecv(record.cv_id);
+    reload();
   }
 </script>

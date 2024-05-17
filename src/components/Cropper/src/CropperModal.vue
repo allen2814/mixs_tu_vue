@@ -121,6 +121,8 @@
   import { dataURLtoBlob } from '@/utils/file/base64Conver';
   import { isFunction } from '@/utils/is';
   import { useI18n } from '@/hooks/web/useI18n';
+  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { storageModeEnum } from '@/enums/uploadEnum';
 
   type apiFunParams = { file: Blob; name: string; filename: string };
 
@@ -191,7 +193,9 @@
       try {
         setModalProps({ confirmLoading: true });
         const result = await uploadApi({ name: props.name, file: blob, filename });
-        emit('uploadSuccess', { source: previewSource.value, data: result.url });
+        let storeMode = storageModeEnum[result.data.data.storage_mode + 's'];
+        const url = attachUrl(result.data.data.url, storeMode);
+        emit('uploadSuccess', { source: previewSource.value, data: url });
         closeModal();
       } finally {
         setModalProps({ confirmLoading: false });
