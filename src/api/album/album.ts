@@ -24,3 +24,13 @@ export function deleteAlbum(ids: number) {
 export function seriesList() {
   return defHttp.get<any>({ url: '/album/album/series' });
 }
+
+export function cvList(album_id: number) {
+  return defHttp.get<any>({ url: '/album/album/cv/index', params: { album_id: album_id } });
+}
+export function createCv(albumId: number, data: any) {
+  return defHttp.post<any>({
+    url: '/album/album/cv/save',
+    params: { albun_id: albumId, data: data },
+  });
+}

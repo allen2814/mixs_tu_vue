@@ -1,0 +1,158 @@
+<template>
+  <BasicModal
+    v-bind="$attrs"
+    @register="registerModal"
+    @ok="handleSubmit"
+    title="CV信息"
+    width="40%"
+  >
+    <BasicForm @register="registerForm">
+      <template #add="{ field }">
+        <a-button v-if="Number(field) === 0" @click="add" color="success">+</a-button>
+        <a-button v-if="field > 0" @click="del(field)" color="error">-</a-button>
+      </template>
+    </BasicForm>
+  </BasicModal>
+</template>
+<script setup lang="ts">
+  import BasicModal from '@/components/Modal/src/BasicModal.vue';
+  import { BasicForm, useForm } from '@/components/Form';
+  import { useModalInner } from '@/components/Modal';
+  import { reactive, ref } from 'vue';
+  import { createCv, cvList } from '@/api/album/album';
+  import { getcvList } from '@/api/album/cv';
+  import { debounce } from 'lodash-es';
+
+  const n = ref(0);
+  const f = ref(1);
+  const row: Recordable = {};
+  const searchAdver = reactive({
+    select: 'userid',
+    search_key: '',
+  });
+  const albumId = ref(0);
+
+  const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
+    albumId.value = e.album_id;
+    for (let h = 0; h < n.value; h++) {
+      del(h);
+    }
+    cvList(e.album_id).then((e) => {
+      if (e.length === 0) {
+        add();
+      } else {
+        for (var m = 0; m < e.length; m++) {
+          add();
+          row[`cv_${m}`] = e[m].cv_id;
+          row[`actor_${m}`] = e[m].actor;
+          row[`type_${m}`] = e[m].type_id;
+        }
+        setFieldsValue(row);
+      }
+    });
+  });
+  const [registerForm, { removeSchemaByField, setFieldsValue, appendSchemaByField, validate }] =
+    useForm({
+      showActionButtonGroup: false,
+      labelWidth: 60,
+    });
+
+  async function handleSubmit() {
+    try {
+      const value = await validate();
+      changeOkLoading(true);
+      await createCv(albumId.value, value);
+      closeModal();
+    } finally {
+      changeOkLoading(false);
+    }
+  }
+  function add() {
+    if (f.value > 4) {
+      return;
+    }
+    appendSchemaByField(
+      [
+        {
+          field: `cv_${n.value}`,
+          component: 'ApiSelect',
+          label: '创作者',
+          required: true,
+          colProps: {
+            span: 7,
+          },
+          componentProps: () => {
+            return {
+              placeholder: '请选择创作者',
+              api: getcvList,
+              showSearch: true,
+              params: searchAdver,
+              resultField: 'items',
+              labelField: 'info.nickname',
+              valueField: 'cv_id',
+              filterOption: false,
+              onSearch: debounce((e) => {
+                searchAdver.search_key = e;
+              }, 500),
+            };
+          },
+        },
+        {
+          field: `actor_${n.value}`,
+          component: 'Input',
+          label: '角色',
+          required: true,
+          colProps: {
+            span: 7,
+          },
+          componentProps: {
+            placeholder: '请输入角色',
+          },
+        },
+        {
+          field: `type_${n.value}`,
+          component: 'Select',
+          label: '类型',
+          required: true,
+          colProps: {
+            span: 7,
+          },
+          defaultValue: 1,
+          componentProps: {
+            options: [
+              {
+                label: '主役',
+                value: 1,
+              },
+              {
+                label: '从役',
+                value: 2,
+              },
+            ],
+          },
+        },
+        {
+          field: `${n.value}`,
+          component: 'Input',
+          label: ' ',
+          slot: 'add',
+          colProps: {
+            span: 1,
+          },
+        },
+      ],
+      `${n.value - 1}`,
+    );
+
+    n.value++;
+    f.value++;
+  }
+
+  function del(field) {
+    removeSchemaByField([`cv_${field}`, `actor_${field}`, `type_${field}`, `${field}`]);
+    f.value--;
+    if (f.value === 1) {
+      n.value = 0;
+    }
+  }
+</script>

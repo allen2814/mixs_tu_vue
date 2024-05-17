@@ -29,6 +29,13 @@
                 color: 'success',
               },
               {
+                label: 'CV管理',
+                icon: 'academicons:cv-square',
+                auth: ['album:cv:index'],
+                onClick: handleCv.bind(null, record),
+                color: 'warning',
+              },
+              {
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
@@ -53,6 +60,7 @@
 
     <AlbumModal @register="registerModal" @ok="handleSubmit" />
     <AudioDrawer @register="registerDrawer" />
+    <CvModal @register="registerCvModal" />
   </div>
 </template>
 <script setup lang="tsx">
@@ -64,6 +72,7 @@
   import AlbumModal from '@/views/album/album/component/AlbumModal.vue';
   import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
+  import CvModal from '@/views/album/album/component/CvModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
@@ -79,11 +88,13 @@
       dataIndex: 'action',
       title: '操作',
       fixed: 'right',
+      width: 320,
     },
   });
 
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
+  const [registerCvModal, { openModal: openCvModal }] = useModal();
 
   function handleEdit(record) {
     openModal(true, { isUpdate: true, record });
@@ -105,5 +116,9 @@
 
   function handleAudio(record) {
     openDrawer(true, { album_id: record.album_id });
+  }
+
+  function handleCv(record) {
+    openCvModal(true, { album_id: record.album_id });
   }
 </script>
