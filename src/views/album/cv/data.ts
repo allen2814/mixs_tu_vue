@@ -1,16 +1,18 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Avatar } from 'ant-design-vue';
+import { Avatar, Switch } from 'ant-design-vue';
 import { getGroupList } from '@/api/album/group';
 import { listUser } from '@/api/user/user';
-import { uploadApi, uploadImgApi } from '@/api/sys/upload';
+import { uploadImgApi } from '@/api/sys/upload';
+import { useMessage } from '@/hooks/web/useMessage';
+import { changeStatus } from '@/api/album/cv';
 
 //'user_id', 'org_id', 'is_delete',  'nickname', 'avatar', 'sex', 'sound_ray', 'blood_type',
 // 'duty', 'birthday', 'alias', 'intro','created_at', 'updated_at'
 export const columns: BasicColumn[] = [
   {
     title: '用户',
-    dataIndex: 'user_id',
+    dataIndex: ['user', 'name'],
   },
   {
     title: '组织',
@@ -67,6 +69,39 @@ export const columns: BasicColumn[] = [
   {
     title: '资料履历',
     dataIndex: ['info', 'intro'],
+  },
+  {
+    title: '是否推荐',
+    dataIndex: 'is_rec',
+    fixed: 'right',
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.is_rec,
+        checkedChildren: '是',
+        unCheckedChildren: '否',
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingStatus,
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          const { createMessage } = useMessage();
+          changeStatus(record.cv_id, checked)
+            .then(() => {
+              record.is_rec = checked;
+              createMessage.success(`修改状态成功`);
+            })
+            .catch(() => {
+              createMessage.error('修改状态失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
+        },
+      });
+    },
   },
   {
     title: '创建时间',

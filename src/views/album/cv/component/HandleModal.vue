@@ -44,8 +44,8 @@
   async function handleSubmit() {
     try {
       const value = await validate();
-
-      if (value.info.avatar.data) {
+      //判断avatar是否存在data
+      if (value.info.avatar) {
         value.info.avatar = value.info.avatar.data;
       }
       if (unref(isUpdate)) {

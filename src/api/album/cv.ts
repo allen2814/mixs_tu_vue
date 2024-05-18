@@ -12,3 +12,6 @@ export function updatecv(id: number, params: any) {
 export function deletecv(id: number) {
   return defHttp.delete({ url: '/album/cv/delete', params: { ids: id } });
 }
+export function changeStatus(id: number, status: number) {
+  return defHttp.put({ url: '/featured/cv/updateCv/' + id, params: { status } });
+}
