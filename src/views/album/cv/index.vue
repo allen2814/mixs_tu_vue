@@ -42,6 +42,10 @@
     title: 'CV列表',
     columns,
     api: getcvList,
+    defSort: {
+      orderBy: 'cv_id',
+      orderType: 'desc',
+    },
     actionColumn: {
       title: '操作',
       dataIndex: 'action',

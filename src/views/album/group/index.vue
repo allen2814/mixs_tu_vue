@@ -42,6 +42,10 @@
     title: '团体列表',
     columns,
     api: getGroupList,
+    defSort: {
+      orderBy: 'org_id',
+      orderType: 'desc',
+    },
     actionColumn: {
       title: '操作',
       dataIndex: 'action',

@@ -26,7 +26,6 @@ export const columns: BasicColumn[] = [
     title: '头像',
     dataIndex: ['info', 'avatar'],
     customRender: ({ value }) => {
-      console.log(value);
       return h(Avatar, {
         src: value ?? 'http://backend.xiread.cn/uploadfile/20240519/650691531979632640.png',
         size: 'large',
