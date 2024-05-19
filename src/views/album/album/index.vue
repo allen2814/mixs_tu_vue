@@ -18,6 +18,16 @@
             {{ name }}
           </Tag>
         </template>
+        <template v-else-if="column.key === 'cv_info'">
+          <Tag
+            v-for="(name, index) in record.cv_info"
+            :key="index"
+            color="#3eb370"
+            class="!mr-2 mt-1"
+          >
+            {{ name }}
+          </Tag>
+        </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[

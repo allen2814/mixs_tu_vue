@@ -104,7 +104,7 @@
   watch(
     () => props.params,
     (value, oldValue) => {
-      if (isEqual(value, oldValue)) return;
+      //if (isEqual(value, oldValue)) return;
       fetch();
     },
     { deep: true, immediate: props.immediate },

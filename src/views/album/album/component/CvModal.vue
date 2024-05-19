@@ -4,7 +4,7 @@
     @register="registerModal"
     @ok="handleSubmit"
     title="CV信息"
-    width="40%"
+    width="45%"
   >
     <BasicForm @register="registerForm">
       <template #add="{ field }">
@@ -20,14 +20,14 @@
   import { useModalInner } from '@/components/Modal';
   import { reactive, ref } from 'vue';
   import { createCv, cvList } from '@/api/album/album';
-  import { getcvList } from '@/api/album/cv';
+  import { getcvList, getInfoList } from '@/api/album/cv';
   import { debounce } from 'lodash-es';
 
   const n = ref(0);
   const f = ref(1);
   const row: Recordable = {};
   const searchAdver = reactive({
-    select: 'userid',
+    pageSize: '200',
     search_key: '',
   });
   const albumId = ref(0);
@@ -68,7 +68,7 @@
     }
   }
   function add() {
-    if (f.value > 4) {
+    if (f.value > 100) {
       return;
     }
     appendSchemaByField(
@@ -82,13 +82,17 @@
             span: 7,
           },
           componentProps: () => {
+            const searchAdver = reactive({
+              pageSize: '200',
+              search_key: '',
+            });
             return {
               placeholder: '请选择创作者',
-              api: getcvList,
+              api: getInfoList,
               showSearch: true,
               params: searchAdver,
               resultField: 'items',
-              labelField: 'info.nickname',
+              labelField: 'nickname',
               valueField: 'cv_id',
               filterOption: false,
               onSearch: debounce((e) => {
@@ -125,7 +129,7 @@
                 value: 1,
               },
               {
-                label: '从役',
+                label: '协役',
                 value: 2,
               },
             ],

@@ -10,8 +10,14 @@ export const columns: BasicColumn[] = [
     title: '剧集名',
   },
   {
+    title: '主役',
+    dataIndex: ['cv_info'],
+    ellipsis: true,
+  },
+  {
     dataIndex: ['info', 'alias'],
     title: '别名',
+    defaultHidden: true,
   },
   {
     dataIndex: ['info', 'cover'],
