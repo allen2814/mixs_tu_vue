@@ -9,14 +9,16 @@
           <TableImg :imgList="[record.info.cover]" />
         </template>
         <template v-else-if="column.key === 'info-tags'">
-          <Tag
-            v-for="(name, index) in record.info.tags.split(',')"
-            :key="index"
-            color="#2db7f5"
-            class="!mr-2 mt-1"
-          >
-            {{ name }}
-          </Tag>
+          <div v-if="record.info.tags" class="whitespace-pre-wrap">
+            <Tag
+              v-for="(name, index) in record.info.tags.split(',')"
+              :key="index"
+              color="#2db7f5"
+              class="!mr-2 mt-1"
+            >
+              {{ name }}
+            </Tag>
+          </div>
         </template>
         <template v-else-if="column.key === 'cv_info'">
           <Tag
@@ -38,13 +40,7 @@
                 onClick: handleAudio.bind(null, record),
                 color: 'success',
               },
-              {
-                label: 'CV管理',
-                icon: 'academicons:cv-square',
-                auth: ['album:cv:index'],
-                onClick: handleCv.bind(null, record),
-                color: 'warning',
-              },
+
               {
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
@@ -63,6 +59,22 @@
                 },
               },
             ]"
+            :dropDownActions="[
+              {
+                label: '定时发布',
+                icon: 'material-symbols:alarm-outline',
+                auth: ['album:album:crontab'],
+                onClick: handleCrontab.bind(null, record),
+                color: 'warning',
+              },
+              {
+                label: 'CV管理',
+                icon: 'academicons:cv-square',
+                auth: ['album:cv:index'],
+                onClick: handleCv.bind(null, record),
+                color: 'warning',
+              },
+            ]"
           />
         </template>
       </template>
@@ -71,6 +83,7 @@
     <AlbumModal @register="registerModal" @ok="handleSubmit" />
     <AudioDrawer @register="registerDrawer" />
     <CvModal @register="registerCvModal" />
+    <CrontabModal @register="registerCrontabModal" />
   </div>
 </template>
 <script setup lang="tsx">
@@ -83,6 +96,7 @@
   import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
   import CvModal from '@/views/album/album/component/CvModal.vue';
+  import CrontabModal from '@/views/album/album/component/CrontabModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
@@ -98,13 +112,14 @@
       dataIndex: 'action',
       title: '操作',
       fixed: 'right',
-      width: 320,
+      width: 280,
     },
   });
 
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
+  const [registerCrontabModal, { openModal: openCrontabModal }] = useModal();
 
   function handleEdit(record) {
     openModal(true, { isUpdate: true, record });
@@ -130,5 +145,11 @@
 
   function handleCv(record) {
     openCvModal(true, { album_id: record.album_id });
+  }
+
+  function handleCrontab(record) {
+    openCrontabModal(true, {
+      album_id: record.id,
+    });
   }
 </script>
