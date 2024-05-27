@@ -1,0 +1,66 @@
+import { BasicColumn } from '@/components/Table';
+import { h } from 'vue';
+import { Badge, Tag } from 'ant-design-vue';
+
+export const columns: BasicColumn[] = [
+  {
+    title: '客户端',
+    dataIndex: 'category_id',
+    customRender: ({ value }) => {
+      const text = value === 1 ? 'Android' : 'IOS';
+      const color = value === 1 ? 'green' : 'blue';
+      return h(Tag, { color: color }, () => text);
+    },
+  },
+  {
+    title: '类型',
+    dataIndex: 'type_info',
+  },
+  {
+    dataIndex: 'name',
+    title: '名称',
+    width: 200,
+  },
+  {
+    dataIndex: 'status',
+    title: '状态',
+    customRender: ({ value }) => {
+      const text = value === 1 ? '正常' : '禁用';
+      const color = value === 1 ? 'green' : 'red';
+      return h(Badge, { color, text });
+    },
+  },
+  {
+    dataIndex: 'description',
+    title: '描述',
+    width: 200,
+  },
+  {
+    dataIndex: 'sort_order',
+    title: '排序',
+    width: 100,
+  },
+  {
+    dataIndex: 'money',
+    title: '价格',
+    width: 100,
+    customRender: ({ value }) => {
+      return value / 100 + '元';
+    },
+  },
+  {
+    dataIndex: 'desc_1',
+    title: '描述1',
+    width: 200,
+  },
+  {
+    dataIndex: 'desc_2',
+    title: '描述2',
+    width: 200,
+  },
+  {
+    dataIndex: 'desc_3',
+    title: '描述3',
+    width: 200,
+  },
+];

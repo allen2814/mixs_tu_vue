@@ -61,12 +61,12 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    title: '用户信息',
-    dataIndex: 'user_id',
-  },
-  {
     title: '充值信息',
     dataIndex: 'charge_info',
+  },
+  {
+    title: '用户信息',
+    dataIndex: 'user_info',
   },
   {
     title: '支付时间',

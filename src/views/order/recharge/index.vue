@@ -1,5 +1,38 @@
 <template>
-  <BasicTable @register="registerTable" />
+  <BasicTable @register="registerTable">
+    <template #bodyCell="{ column, record }">
+      <template v-if="column.key === 'user_info'">
+        <div class="text-center">
+          <div>
+            <span class="text-gray-400">ID: </span>
+            <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+          </div>
+          <div>
+            <span class="text-gray-400">昵称: </span>
+            <span class="whitespace-pre-wrap">{{ record.name }} </span>
+          </div>
+        </div>
+      </template>
+      <template v-else-if="column.key === 'charge_info'">
+        <div class="text-center">
+          <div v-if="record.charge_type == 1">
+            <div>
+              <span class="text-gray-400">币: </span>
+              <span class="whitespace-pre-wrap">{{ record.egold }}</span>
+            </div>
+            <div>
+              <span class="text-gray-400">券: </span>
+              <span class="whitespace-pre-wrap">{{ record.coupon }} </span>
+            </div>
+          </div>
+          <div v-else>
+            <span class="text-gray-400">时长: </span>
+            <span class="whitespace-pre-wrap">{{ record.month_time / 86400 }}天</span>
+          </div>
+        </div>
+      </template>
+    </template>
+  </BasicTable>
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
@@ -11,6 +44,10 @@
     columns,
     showTableSetting: true,
     api: rechargeList,
+    defSort: {
+      orderBy: 'id',
+      orderType: 'desc',
+    },
   });
 </script>
 
