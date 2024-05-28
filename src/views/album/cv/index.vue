@@ -35,7 +35,7 @@
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { useModal } from '@/components/Modal';
   import { deletecv, getcvList } from '@/api/album/cv';
-  import { columns } from '@/views/album/cv/data';
+  import { columns, searchSchemas } from '@/views/album/cv/data';
   import HandleModal from '@/views/album/cv/component/HandleModal.vue';
 
   const [registerTable, { reload }] = useTable({
@@ -51,6 +51,19 @@
       dataIndex: 'action',
       width: 180,
       fixed: 'right',
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 100,
+      schemas: searchSchemas,
+      baseColProps: {
+        xs: 24,
+        sm: 24,
+        md: 12,
+        lg: 12,
+        xl: 8,
+        xxl: 6,
+      },
     },
   });
 

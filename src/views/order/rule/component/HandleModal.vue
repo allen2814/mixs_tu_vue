@@ -1,0 +1,57 @@
+<template>
+  <BasicModal
+    v-bind="$attrs"
+    @register="registerModal"
+    @ok="handleSubmit"
+    width="40%"
+    :title="title"
+  >
+    <BasicForm @register="registerForm" />
+  </BasicModal>
+</template>
+<script setup lang="ts">
+  import BasicModal from '@/components/Modal/src/BasicModal.vue';
+  import { useModalInner } from '@/components/Modal';
+  import { BasicForm, useForm } from '@/components/Form';
+  import { schemas } from '@/views/order/rule/component/data';
+  import { computed, ref, unref } from 'vue';
+  import { ruleCreate, ruleUpdate } from '@/api/order/rule';
+
+  const isUpdate = ref(false);
+  const rowId = ref(0);
+  const emit = defineEmits(['success']);
+  const title = computed(() => (isUpdate.value ? '编辑' : '新增'));
+  const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
+    resetFields();
+    isUpdate.value = e.isUpdate;
+    if (unref(isUpdate)) {
+      rowId.value = e.record.id;
+      const data = { ...e.record };
+      data.month_time = data.month_time / 86400;
+      data.money = data.money / 100;
+      setFieldsValue(data);
+    }
+  });
+  const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
+    labelWidth: 80,
+    schemas,
+    showActionButtonGroup: false,
+    baseColProps: { span: 12 },
+  });
+  async function handleSubmit() {
+    try {
+      const value = await validate();
+      value.money = value.money * 100;
+      changeOkLoading(true);
+      if (unref(isUpdate)) {
+        await ruleUpdate(rowId.value, value);
+      } else {
+        await ruleCreate(value);
+      }
+      emit('success');
+      closeModal();
+    } finally {
+      changeOkLoading(false);
+    }
+  }
+</script>

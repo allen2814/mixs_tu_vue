@@ -7,8 +7,6 @@ import { uploadImgApi } from '@/api/sys/upload';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/album/cv';
 
-//'user_id', 'org_id', 'is_delete',  'nickname', 'avatar', 'sex', 'sound_ray', 'blood_type',
-// 'duty', 'birthday', 'alias', 'intro','created_at', 'updated_at'
 export const columns: BasicColumn[] = [
   {
     title: '用户',
@@ -16,7 +14,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '组织',
-    dataIndex: 'org_id',
+    dataIndex: ['org', 'name'],
   },
   {
     title: '昵称',
@@ -235,5 +233,23 @@ export const schemas: FormSchema[] = [
     colProps: {
       span: 24,
     },
+  },
+];
+export const searchSchemas: FormSchema[] = [
+  {
+    field: 'org_id',
+    label: '组织',
+    component: 'ApiSelect',
+    componentProps: {
+      api: getGroupList,
+      resultField: 'items',
+      labelField: 'name',
+      valueField: 'org_id',
+    },
+  },
+  {
+    field: 'nickname',
+    label: '昵称',
+    component: 'Input',
   },
 ];
