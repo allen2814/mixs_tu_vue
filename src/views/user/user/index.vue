@@ -1,19 +1,36 @@
 <template>
-  <BasicTable @register="registerTable">
-    <template #bodyCell="{ column, record }">
-      <template v-if="column.key === 'info-avatar'">
-        <Avatar :src="record.info.avatar" :size="30" />
+  <div>
+    <BasicTable @register="registerTable">
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'info-avatar'">
+          <Avatar :src="record.info.avatar" :size="30" />
+        </template>
+        <template v-else-if="column.key === 'action'">
+          <TableAction
+            :actions="[
+              {
+                label: '编辑',
+                icon: 'ant-design:edit-outlined',
+                onClick: handleEdit.bind(null, record),
+                auth: ['recharge:rule:update'],
+              },
+            ]"
+          />
+        </template>
       </template>
-    </template>
-  </BasicTable>
+    </BasicTable>
+    <HandleModal @register="registerModal" @update="reload" />
+  </div>
 </template>
 <script setup lang="ts">
-  import { BasicTable, useTable } from '@/components/Table';
+  import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns } from '@/views/user/user/data';
   import { listUser } from '@/api/user/user';
   import { Avatar } from 'ant-design-vue';
+  import HandleModal from '@/views/user/user/component/HandleModal.vue';
+  import { useModal } from '@/components/Modal';
 
-  const [registerTable] = useTable({
+  const [registerTable, { reload }] = useTable({
     title: '用户列表',
     showTableSettings: true,
     columns,
@@ -22,5 +39,21 @@
       // 是否显示用户月票
       showYp: true,
     },
+    defSort: {
+      orderBy: 'user_id',
+      orderType: 'desc',
+    },
+    actionColumn: {
+      title: '操作',
+      dataIndex: 'action',
+      fixed: 'right',
+    },
   });
+
+  const [registerModal, { openModal }] = useModal();
+  function handleEdit(record: Recordable) {
+    openModal(true, {
+      ...record,
+    });
+  }
 </script>

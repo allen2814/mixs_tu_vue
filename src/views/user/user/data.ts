@@ -19,6 +19,11 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: ['info', 'egold'],
     title: '币',
+    customRender: ({ value }) => {
+      //value取整数
+      value = value.toString().split('.')[0];
+      return value ? value : 0;
+    },
   },
   {
     dataIndex: ['yp', 'num'],
@@ -31,6 +36,8 @@ export const columns: BasicColumn[] = [
     dataIndex: 'coupon',
     title: '券',
     customRender: ({ value }) => {
+      //value取整数
+      value = value.toString().split('.')[0];
       return value ? value : 0;
     },
   },

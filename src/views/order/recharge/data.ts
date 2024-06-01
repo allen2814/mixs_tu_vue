@@ -80,6 +80,14 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    title: '支付金额',
+    dataIndex: 'money',
+    width: 100,
+    customRender: ({ value }) => {
+      return (value / 100).toFixed(2) + '元';
+    },
+  },
+  {
     title: '备注信息',
     dataIndex: 'remark',
   },

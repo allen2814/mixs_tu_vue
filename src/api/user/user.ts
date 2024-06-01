@@ -6,3 +6,9 @@ export function listUser(params?: any) {
     params,
   });
 }
+export function updateUser(id: number, params: any) {
+  return defHttp.put({
+    url: '/user/user/update/' + id,
+    params,
+  });
+}
