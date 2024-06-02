@@ -85,11 +85,10 @@
   import { PageWrapper } from '@/components/Page';
   import { onMounted, ref, unref, watch, reactive } from 'vue';
   import { Image, Spin, Avatar, Input } from 'ant-design-vue';
-  import { deleteComment } from '@/api/album/comment';
   import { listAlbums } from '@/api/album/album';
   import { useModal } from '@/components/Modal';
   import { columns } from '@/views/album/barrage/data';
-  import { getBarrageList } from '@/api/album/barrage';
+  import { deleteBarrage, getBarrageList } from '@/api/album/barrage';
   import BarrageModal from '@/views/album/barrage/components/BarrageModal.vue';
 
   const albumId = ref();
@@ -167,8 +166,8 @@
   }
 
   function handleDelete(record) {
-    deleteComment(record.comment_id).then(() => {
-      deleteTableDataRecord(record.comment_id);
+    deleteBarrage(record.id).then(() => {
+      deleteTableDataRecord(record.id);
     });
   }
 
