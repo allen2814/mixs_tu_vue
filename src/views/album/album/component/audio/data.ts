@@ -241,10 +241,6 @@ export const schemas: FormSchema[] = [
           label: '音频',
           value: 1,
         },
-        {
-          label: '视频',
-          value: 2,
-        },
       ],
     },
   },
@@ -297,6 +293,26 @@ export const schemas: FormSchema[] = [
     colProps: { span: 12 },
     ifShow: ({ values }) => {
       return values.is_free == 1;
+    },
+  },
+  {
+    field: 'info.type_id',
+    label: '音频类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    colProps: { span: 12 },
+    componentProps: {
+      options: [
+        {
+          label: '正剧',
+          value: 1,
+        },
+        {
+          label: '花絮',
+          value: 0,
+        },
+      ],
     },
   },
 ];
