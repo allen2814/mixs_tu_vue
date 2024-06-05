@@ -22,9 +22,10 @@ export const columns: BasicColumn[] = [
     ellipsis: false,
   },
   {
-    dataIndex: ['sound', 'info', 'name'],
+    dataIndex: 'sound_name',
     title: '章节',
     width: 180,
+    ellipsis: false,
   },
   {
     dataIndex: 'is_fake',
@@ -36,7 +37,7 @@ export const columns: BasicColumn[] = [
       return h(Badge, { color: color, text: texts });
     },
   },
-  {
+  /*{
     dataIndex: 'status',
     title: '状态',
     width: 100,
@@ -45,7 +46,8 @@ export const columns: BasicColumn[] = [
       const texts = value === 1 ? '审核通过' : value === 0 ? '待审核' : '未通过';
       return h(Tag, { color: color }, texts);
     },
-  },
+    defaultHidden: true,
+  },*/
   {
     dataIndex: 'is_filter_content',
     title: '过滤',
@@ -150,6 +152,12 @@ export const columns: BasicColumn[] = [
 export const Schemas: FormSchema[] = [
   {
     field: 'comment_id',
+    label: 'ID',
+    component: 'InputNumber',
+    show: false,
+  },
+  {
+    field: 'album_id',
     label: 'ID',
     component: 'InputNumber',
     show: false,

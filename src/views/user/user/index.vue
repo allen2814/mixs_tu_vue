@@ -24,7 +24,7 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
-  import { columns } from '@/views/user/user/data';
+  import { columns, searchFormSchema } from '@/views/user/user/data';
   import { listUser } from '@/api/user/user';
   import { Avatar } from 'ant-design-vue';
   import HandleModal from '@/views/user/user/component/HandleModal.vue';
@@ -47,6 +47,17 @@
       title: '操作',
       dataIndex: 'action',
       fixed: 'right',
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 100,
+      schemas: searchFormSchema,
+      baseColProps: {
+        xs: 24,
+        sm: 12,
+        md: 8,
+        lg: 6,
+      },
     },
   });
 

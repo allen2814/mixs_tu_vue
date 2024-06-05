@@ -1,4 +1,4 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Tag } from 'ant-design-vue';
 
@@ -11,6 +11,10 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: ['info', 'nickname'],
     title: '昵称',
+  },
+  {
+    dataIndex: 'name',
+    title: '手机号',
   },
   {
     dataIndex: ['info', 'avatar'],
@@ -61,5 +65,23 @@ export const columns: BasicColumn[] = [
     dataIndex: 'created_at',
     title: '创建时间',
     width: 150,
+  },
+];
+
+export const searchFormSchema: FormSchema[] = [
+  {
+    field: 'user_id',
+    label: '用户ID',
+    component: 'InputNumber',
+  },
+  {
+    field: 'nickname',
+    label: '昵称',
+    component: 'Input',
+  },
+  {
+    field: 'name',
+    label: '手机号',
+    component: 'InputNumber',
   },
 ];
