@@ -2,9 +2,7 @@ import { BasicColumn, FormSchema } from '@/components/Table';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 import { h } from 'vue';
-import { Badge, Switch, Tag } from 'ant-design-vue';
-import { useMessage } from '@/hooks/web/useMessage';
-import { changeFee, changeStatus } from '@/api/album/audio';
+import { Badge, Tag } from 'ant-design-vue';
 import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 
 dayjs.extend(duration);
