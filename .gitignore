@@ -12,7 +12,6 @@ tests/server/static/upload
 .env.local
 .env.*.local
 .eslintcache
-.env
 
 # Log files
 npm-debug.log*
