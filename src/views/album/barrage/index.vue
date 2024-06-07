@@ -11,7 +11,7 @@
           @scroll="handleScroll"
         >
           <div
-            class="flex items-center p-2 border-b-1 border-gray-100 cursor-pointer relative"
+            class="flex items-center p-2 border-b-1 border-gray-100 cursor-pointer relative h-1/8"
             :class="[item.album_id === albumId ? 'bg-blue-700 bg-opacity-5 active' : '']"
             v-for="(item, key) in audio"
             :key="key"
