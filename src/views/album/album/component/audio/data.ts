@@ -53,7 +53,7 @@ export const columns: BasicColumn[] = [
     width: 80,
     customRender: ({ value }) => {
       const type = value === 1;
-      const text = type ? '上架' : '下架';
+      const text = type ? '已发布' : '待发布';
       const color = type ? '#38b48b' : '#ee827c';
       return h(Tag, { color }, () => text);
     },
@@ -233,31 +233,12 @@ export const schemas: FormSchema[] = [
     defaultValue: 1,
     required: true,
     colProps: { span: 12 },
+    show: false,
     componentProps: {
       options: [
         {
           label: '音频',
           value: 1,
-        },
-      ],
-    },
-  },
-  {
-    field: 'status',
-    label: '状态',
-    component: 'RadioGroup',
-    required: true,
-    defaultValue: 1,
-    colProps: { span: 12 },
-    componentProps: {
-      options: [
-        {
-          label: '上架',
-          value: 1,
-        },
-        {
-          label: '下架',
-          value: 0,
         },
       ],
     },
@@ -309,6 +290,30 @@ export const schemas: FormSchema[] = [
         {
           label: '花絮',
           value: 0,
+        },
+      ],
+    },
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 1,
+    colProps: { span: 18 },
+    componentProps: {
+      options: [
+        {
+          label: '发布',
+          value: 1,
+        },
+        {
+          label: '待发布',
+          value: 0,
+        },
+        {
+          label: '定时发布',
+          value: 2,
         },
       ],
     },

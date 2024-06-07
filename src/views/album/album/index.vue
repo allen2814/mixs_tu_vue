@@ -63,13 +63,6 @@
             ]"
             :dropDownActions="[
               {
-                label: '定时发布',
-                icon: 'material-symbols:alarm-outline',
-                auth: ['album:album:crontab'],
-                onClick: handleCrontab.bind(null, record),
-                color: 'warning',
-              },
-              {
                 label: 'CV管理',
                 icon: 'academicons:cv-square',
                 auth: ['album:cv:index'],
@@ -85,7 +78,6 @@
     <AlbumModal @register="registerModal" @ok="handleSubmit" />
     <AudioDrawer @register="registerDrawer" />
     <CvModal @register="registerCvModal" />
-    <CrontabModal @register="registerCrontabModal" />
   </div>
 </template>
 <script setup lang="tsx">
@@ -121,7 +113,6 @@
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
-  const [registerCrontabModal, { openModal: openCrontabModal }] = useModal();
 
   function handleEdit(record) {
     openModal(true, { isUpdate: true, record });
@@ -147,11 +138,5 @@
 
   function handleCv(record) {
     openCvModal(true, { album_id: record.album_id });
-  }
-
-  function handleCrontab(record) {
-    openCrontabModal(true, {
-      album_id: record.id,
-    });
   }
 </script>
