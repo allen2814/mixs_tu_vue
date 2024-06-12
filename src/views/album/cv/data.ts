@@ -1,11 +1,12 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
-import { h } from 'vue';
+import { h, reactive } from 'vue';
 import { Avatar, Switch } from 'ant-design-vue';
 import { getGroupList } from '@/api/album/group';
 import { listUser } from '@/api/user/user';
 import { uploadImgApi } from '@/api/sys/upload';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/album/cv';
+import { debounce } from 'lodash-es';
 
 export const columns: BasicColumn[] = [
   {
@@ -130,11 +131,22 @@ export const schemas: FormSchema[] = [
     label: '组织',
     component: 'ApiSelect',
     required: true,
-    componentProps: {
-      api: getGroupList,
-      resultField: 'items',
-      labelField: 'name',
-      valueField: 'org_id',
+    componentProps: () => {
+      const searchAdver = reactive({
+        search_key: '',
+      });
+      return {
+        api: getGroupList,
+        resultField: 'items',
+        labelField: 'name',
+        valueField: 'org_id',
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.search_key = e;
+        }, 500),
+      };
     },
   },
   {
@@ -240,11 +252,22 @@ export const searchSchemas: FormSchema[] = [
     field: 'org_id',
     label: '组织',
     component: 'ApiSelect',
-    componentProps: {
-      api: getGroupList,
-      resultField: 'items',
-      labelField: 'name',
-      valueField: 'org_id',
+    componentProps: () => {
+      const searchAdver = reactive({
+        search_key: '',
+      });
+      return {
+        api: getGroupList,
+        resultField: 'items',
+        labelField: 'name',
+        valueField: 'org_id',
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.search_key = e;
+        }, 500),
+      };
     },
   },
   {

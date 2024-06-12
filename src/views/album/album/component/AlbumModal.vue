@@ -303,6 +303,30 @@
         ],
       },
     },
+    {
+      field: 'info.sensitivity',
+      label: '敏感度',
+      required: true,
+      colProps: { span: 12 },
+      component: 'RadioGroup',
+      defaultValue: 1,
+      componentProps: {
+        options: [
+          {
+            label: '清水',
+            value: 1,
+          },
+          {
+            label: '擦边',
+            value: 2,
+          },
+          {
+            label: '严重',
+            value: 3,
+          },
+        ],
+      },
+    },
   ];
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     resetFields();
