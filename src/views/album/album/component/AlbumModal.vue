@@ -331,6 +331,7 @@
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     resetFields();
     isUpdate.value = e.isUpdate;
+    state.tags = [];
     if (unref(isUpdate)) {
       rowId.value = e.record.album_id;
       setFieldsValue({ ...e.record });
