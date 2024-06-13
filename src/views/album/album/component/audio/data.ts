@@ -52,10 +52,17 @@ export const columns: BasicColumn[] = [
     title: '状态',
     width: 80,
     customRender: ({ value }) => {
-      const type = value === 1;
-      const text = type ? '已发布' : '待发布';
-      const color = type ? '#38b48b' : '#ee827c';
-      return h(Tag, { color }, () => text);
+      const text = {
+        1: '已发布',
+        0: '待发布',
+        2: '定时发布',
+      };
+      const color = {
+        1: '#88cb7f',
+        0: '#ff4d4f',
+        2: '#ffc53d',
+      };
+      return h(Tag, { color: color[value] }, () => text[value]);
     },
     // customRender: ({ record }) => {
     //   if (!Reflect.has(record, 'pendingStatus')) {
@@ -316,6 +323,41 @@ export const schemas: FormSchema[] = [
           value: 2,
         },
       ],
+    },
+  },
+  {
+    field: 'cron.rule',
+    label: '发布时间',
+    component: 'DatePicker',
+    required: true,
+    colProps: { span: 18 },
+    componentProps: () => {
+      const currentValue = dayjs().add(1, 'hour').format('HH:mm');
+      return {
+        valueFormat: 'YYYY-MM-DD HH:mm',
+        showNow: false,
+        showTime: {
+          format: 'HH:mm',
+          defaultValue: dayjs(currentValue, 'HH:mm'),
+        },
+        disabledDate: (current) => {
+          return current && current < dayjs().startOf('day');
+        },
+      };
+    },
+    //添加规则,选择的时间必须大于当前时间
+    rules: [
+      {
+        validator: (_, value) => {
+          if (value && dayjs(value).isBefore(dayjs())) {
+            return Promise.reject('发布时间必须大于当前时间');
+          }
+          return Promise.resolve();
+        },
+      },
+    ],
+    ifShow: ({ values }) => {
+      return values.status == 2;
     },
   },
 ];

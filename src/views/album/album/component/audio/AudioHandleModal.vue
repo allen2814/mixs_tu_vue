@@ -52,8 +52,14 @@
     if (unref(isUpdate)) {
       rowId.value = e.record.album_sound_id;
       const { info } = e.record;
-      info.url = info.url ? [info.url] : '';
-      info.lrc_url = info.lrc_url ? [info.lrc_url] : '';
+      //判断info.url是否数组,不是数组则改为数组类型
+      if (!Array.isArray(info.url)) {
+        info.url = [info.url];
+      }
+      if (!Array.isArray(info.lrc_url)) {
+        info.lrc_url = [info.lrc_url];
+      }
+
       await setFieldsValue({ ...e.record });
     } else {
       const order = await counts(album_id);
