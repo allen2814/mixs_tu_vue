@@ -31,7 +31,7 @@
       orderBy: 'id',
       orderType: 'desc',
     },
-    searchInfo: { flag: 1 },
+    searchInfo: { flag: 0 },
   });
 
   const [registerTable2] = useTable({
@@ -43,6 +43,6 @@
       orderBy: 'id',
       orderType: 'desc',
     },
-    searchInfo: { flag: 0 },
+    searchInfo: { flag: 1 },
   });
 </script>
