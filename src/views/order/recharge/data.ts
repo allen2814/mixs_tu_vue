@@ -1,4 +1,4 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Badge, Tag } from 'ant-design-vue';
 import dayjs from 'dayjs';
@@ -63,10 +63,12 @@ export const columns: BasicColumn[] = [
   {
     title: '充值信息',
     dataIndex: 'charge_info',
+    width: 150,
   },
   {
     title: '用户信息',
     dataIndex: 'user_info',
+    fixed: 'left',
   },
   {
     title: '支付时间',
@@ -90,9 +92,10 @@ export const columns: BasicColumn[] = [
   {
     title: '备注信息',
     dataIndex: 'remark',
+    defaultHidden: true,
   },
   {
-    title: '创建时间',
+    title: '下单时间',
     dataIndex: 'created_at',
     width: 180,
   },
@@ -101,5 +104,68 @@ export const columns: BasicColumn[] = [
     dataIndex: 'updated_at',
     width: 180,
     defaultHidden: true,
+  },
+];
+export const searchFormSchema: FormSchema[] = [
+  {
+    label: '用户ID',
+    field: 'user_id',
+    component: 'InputNumber',
+  },
+  {
+    label: '订单号',
+    field: 'sn',
+    component: 'Input',
+  },
+  {
+    label: '支付渠道',
+    field: 'pay_type',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '微信', value: 1 },
+        { label: '微信扫码', value: 2 },
+        { label: '支付宝', value: 3 },
+        { label: '苹果内购', value: 4 },
+      ],
+    },
+  },
+  {
+    label: '充值类型',
+    field: 'charge_type',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '币', value: 1 },
+        { label: '包月', value: 2 },
+      ],
+    },
+  },
+  {
+    label: '订单状态',
+    field: 'status',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '已支付', value: 1 },
+        { label: '未支付', value: 2 },
+      ],
+    },
+  },
+  {
+    label: '支付时间',
+    field: 'pay_time',
+    component: 'RangePicker',
+    componentProps: {
+      valueFormat: 'YYYY-MM-DD HH:mm:ss',
+      format: 'YYYY-MM-DD HH:mm:ss',
+      showTime: {
+        format: 'HH:mm',
+      },
+    },
+    colProps: {
+      md: 8,
+      xl: 8,
+    },
   },
 ];

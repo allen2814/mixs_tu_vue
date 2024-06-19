@@ -8,8 +8,12 @@
             <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
           </div>
           <div>
-            <span class="text-gray-400">昵称: </span>
+            <span class="text-gray-400">手机号: </span>
             <span class="whitespace-pre-wrap">{{ record.name }} </span>
+          </div>
+          <div>
+            <span class="text-gray-400">昵称: </span>
+            <span class="whitespace-pre-wrap">{{ record.nickname }} </span>
           </div>
         </div>
       </template>
@@ -36,7 +40,7 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
-  import { columns } from '@/views/order/recharge/data';
+  import { columns, searchFormSchema } from '@/views/order/recharge/data';
   import { rechargeList } from '@/api/order/recharge';
 
   const [registerTable] = useTable({
@@ -47,6 +51,17 @@
     defSort: {
       orderBy: 'id',
       orderType: 'desc',
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 120,
+      schemas: searchFormSchema,
+      baseColProps: {
+        xs: 24,
+        sm: 12,
+        md: 8,
+        lg: 6,
+      },
     },
   });
 </script>

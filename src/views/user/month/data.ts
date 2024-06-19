@@ -5,8 +5,8 @@ import { Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
-    dataIndex: 'user_id',
-    title: '用户ID',
+    dataIndex: 'user_info',
+    title: '用户信息',
   },
   {
     dataIndex: 'created_at',
@@ -28,6 +28,13 @@ export const columns: BasicColumn[] = [
       if (value) {
         return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
       }
+    },
+  },
+  {
+    dataIndex: 'month_time',
+    title: '包月时长',
+    customRender: ({ value }) => {
+      return value + '天';
     },
   },
   {
