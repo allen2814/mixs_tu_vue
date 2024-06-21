@@ -11,10 +11,13 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'created_at',
     title: '购买时间',
+    sorter: true,
+    defaultSortOrder: 'descend',
   },
   {
     dataIndex: 'start_date',
     title: '开始时间',
+    defaultHidden: true,
     customRender: ({ value }) => {
       if (value) {
         return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
@@ -23,7 +26,8 @@ export const columns: BasicColumn[] = [
   },
   {
     dataIndex: 'end_date',
-    title: '结束时间',
+    title: '到期时间',
+    sorter: true,
     customRender: ({ value }) => {
       if (value) {
         return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
@@ -32,7 +36,7 @@ export const columns: BasicColumn[] = [
   },
   {
     dataIndex: 'month_time',
-    title: '包月时长',
+    title: '剩余天数',
     customRender: ({ value }) => {
       return value + '天';
     },

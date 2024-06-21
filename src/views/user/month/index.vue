@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-  import { BasicTable, useTable } from '@/components/Table';
+  import { BasicTable, SorterResult, useTable } from '@/components/Table';
   import { columns } from '@/views/user/month/data';
   import { list } from '@/api/user/month';
   import PageWrapper from '@/components/Page/src/PageWrapper.vue';
@@ -46,6 +46,12 @@
     showTableSetting: true,
     columns,
     api: list,
+    sortFn: (sortInfo: SorterResult) => {
+      return {
+        orderBy: sortInfo.field,
+        orderType: sortInfo.order == 'ascend' ? 'asc' : 'desc',
+      };
+    },
     defSort: {
       orderBy: 'id',
       orderType: 'desc',
