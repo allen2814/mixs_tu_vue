@@ -67,7 +67,7 @@
       {
         required: true,
         validator: async () => {
-          if (!model.typeValue) return Promise.reject('请输入季数');
+          if (!model.series_alias) return Promise.reject('请输入季数');
           Promise.resolve();
         },
       },
@@ -201,13 +201,17 @@
       ifShow: ({ values }) => {
         return values['info.series_type'] === 3;
       },
-      field: 'typeKey',
-      fields: ['typeValue'],
-      defaultValueObj: { typeValue: '第一季' },
+      field: 'series_parent',
+      fields: ['series_alias'],
+      defaultValueObj: { series_alias: '第一季' },
       component: 'Input',
       renderColContent({ model, field }, { disabled }) {
         return (
-          <FormItem name="typeKey" label="关联剧集" rules={custom_typeKey2typeValueRules(model)}>
+          <FormItem
+            name="series_parent"
+            label="关联剧集"
+            rules={custom_typeKey2typeValueRules(model)}
+          >
             <Input.Group compact>
               <Select
                 allowClear
@@ -228,7 +232,7 @@
                 <Input
                   style="width: 100px; margin-left: -1px;"
                   placeholder="请输入"
-                  v-model:value={model['typeValue']}
+                  v-model:value={model['series_alias']}
                   disabled={disabled}
                 />
               </FormItemRest>
@@ -334,7 +338,11 @@
     state.tags = [];
     if (unref(isUpdate)) {
       rowId.value = e.record.album_id;
-      setFieldsValue({ ...e.record });
+      setFieldsValue({
+        ...e.record,
+        series_parent: e.record.series.parent_album_id,
+        series_alias: e.record.series.alias,
+      });
       state.tags = e.record.info.tags.split(',');
     }
     const treeData = await listSort();
