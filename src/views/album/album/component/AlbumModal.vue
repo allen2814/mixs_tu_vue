@@ -340,8 +340,8 @@
       rowId.value = e.record.album_id;
       setFieldsValue({
         ...e.record,
-        series_parent: e.record.series.parent_album_id,
-        series_alias: e.record.series.alias,
+        series_parent: e.record.series?.parent_album_id,
+        series_alias: e.record.series?.alias,
       });
       state.tags = e.record.info.tags.split(',');
     }
