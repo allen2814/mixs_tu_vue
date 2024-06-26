@@ -1,0 +1,49 @@
+<template>
+  <div class="h-300px">
+    <BasicTable @register="registerTable"></BasicTable>
+  </div>
+</template>
+<script setup lang="ts">
+  import { BasicTable, useTable } from '@/components/Table';
+  import { table } from '@/api/dashboard/analysis';
+
+  const [registerTable] = useTable({
+    title: '用户数据',
+    showIndexColumn: false,
+    api: table,
+    defSort: {
+      orderBy: 'date',
+      orderType: 'desc',
+    },
+    columns: [
+      {
+        title: '日期',
+        dataIndex: 'date',
+      },
+      {
+        title: '新增用户数',
+        dataIndex: 'new_users',
+      },
+      {
+        title: '活跃用户数',
+        dataIndex: 'active_users',
+      },
+      {
+        title: '启动次数',
+        dataIndex: 'launches',
+      },
+      {
+        dataIndex: 'total_users',
+        title: '总用户数',
+      },
+      {
+        title: '订单数',
+        dataIndex: 'pay_orders',
+      },
+      {
+        title: '订单金额',
+        dataIndex: 'pay_amount',
+      },
+    ],
+  });
+</script>

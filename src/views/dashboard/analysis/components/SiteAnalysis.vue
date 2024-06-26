@@ -14,16 +14,13 @@
   </Card>
 </template>
 <script lang="ts" setup>
-  import { onMounted, ref } from 'vue';
+  import { ref } from 'vue';
   import { Card } from 'ant-design-vue';
   import VisitAnalysis from './VisitAnalysis.vue';
   import VisitAnalysisBar from './VisitAnalysisBar.vue';
-  import { daily } from '@/api/dashboard/analysis';
 
   const activeKey = ref('tab1');
-  onMounted(() => {
-    daily();
-  });
+
   const tabListTitle = [
     {
       key: 'tab1',
