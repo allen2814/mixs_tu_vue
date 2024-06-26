@@ -6,12 +6,13 @@
 <script setup lang="ts">
   import BasicModal from '@/components/Modal/src/BasicModal.vue';
   import { useModalInner } from '@/components/Modal';
-  import { computed, ref, unref } from 'vue';
+  import { computed, reactive, ref, unref } from 'vue';
   import { BasicForm, useForm } from '@/components/Form';
   import { listAlbums } from '@/api/album/album';
   import { getAudioList } from '@/api/album/audio';
   import { uploadImgApi } from '@/api/sys/upload';
   import { saveRecommend, updateRecommend } from '@/api/featured/rec';
+  import { debounce } from 'lodash-es';
 
   const rowId = ref(0);
   const isUpdate = ref(false);
@@ -51,14 +52,23 @@
         component: 'ApiSelect',
         required: true,
         componentProps: ({ formModel }) => {
+          const searchAdver = reactive({
+            keyword: '',
+          });
           return {
             api: listAlbums,
             resultField: 'items',
             labelField: 'info.name',
             valueField: 'album_id',
+            params: searchAdver,
+            showSearch: true,
+            filterOption: false,
             onChange: () => {
               formModel.sound_id = [];
             },
+            onSearch: debounce((e) => {
+              searchAdver.keyword = e;
+            }, 500),
           };
         },
       },
