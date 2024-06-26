@@ -14,21 +14,24 @@
   </Card>
 </template>
 <script lang="ts" setup>
-  import { ref } from 'vue';
+  import { onMounted, ref } from 'vue';
   import { Card } from 'ant-design-vue';
   import VisitAnalysis from './VisitAnalysis.vue';
   import VisitAnalysisBar from './VisitAnalysisBar.vue';
+  import { daily } from '@/api/dashboard/analysis';
 
   const activeKey = ref('tab1');
-
+  onMounted(() => {
+    daily();
+  });
   const tabListTitle = [
     {
       key: 'tab1',
-      tab: '流量趋势',
+      tab: '访问量',
     },
     {
       key: 'tab2',
-      tab: '访问量',
+      tab: '订单量',
     },
   ];
 
