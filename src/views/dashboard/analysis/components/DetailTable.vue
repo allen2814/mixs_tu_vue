@@ -1,6 +1,6 @@
 <template>
   <div class="h-300px">
-    <BasicTable @register="registerTable"></BasicTable>
+    <BasicTable @register="registerTable" />
   </div>
 </template>
 <script setup lang="ts">
@@ -43,6 +43,9 @@
       {
         title: '订单金额',
         dataIndex: 'pay_amount',
+        customRender: ({ value }) => {
+          return (value / 100).toFixed(2);
+        },
       },
     ],
   });
