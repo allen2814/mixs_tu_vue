@@ -72,6 +72,10 @@
     searchInfo,
     immediate: false,
     showTableSetting: true,
+    defSort: {
+      orderBy: 'sort_order',
+      orderType: 'asc',
+    },
     actionColumn: {
       width: 150,
       title: '操作',
