@@ -4,8 +4,14 @@ import { Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
-    dataIndex: 'user_id',
-    title: '用户ID',
+    dataIndex: 'user',
+    title: '用户',
+    width: 120,
+  },
+  {
+    dataIndex: 'external_logon_id',
+    title: '商户登录号',
+    width: 150,
   },
   {
     dataIndex: 'alipay_user_id',
@@ -24,6 +30,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'valid_time',
     title: '生效时间',
+    width: 180,
   },
   {
     dataIndex: 'agreement_no',
@@ -34,16 +41,14 @@ export const columns: BasicColumn[] = [
     title: '签约场景',
   },
   {
-    dataIndex: 'invalid_time',
-    title: '失效时间',
-  },
-  {
     dataIndex: 'sign_time',
     title: '签约时间',
+    width: 180,
   },
   {
     dataIndex: 'status',
     title: '签约状态',
+    width: 150,
     customRender: ({ value }) => {
       const color =
         value === 'TEMP'
@@ -78,9 +83,6 @@ export const columns: BasicColumn[] = [
       },
     ],
     filterMultiple: false,
-  },
-  {
-    dataIndex: 'external_logon_id',
-    title: '商户登录号',
+    defaultFilteredValue: ['NORMAL'],
   },
 ];
