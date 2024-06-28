@@ -6,7 +6,7 @@
       <!--      <VisitRadar class="md:w-1/3 w-full" :loading="loading" />-->
       <!--      <VisitSource class="md:w-1/3 !md:mx-4 !md:my-0 !my-4 w-full" :loading="loading" />-->
       <DetailTable class="md:w-2/3 h-full w-full" :loading="loading" />
-      <SalesProductPie class="md:w-1/3 w-full" :loading="loading" />
+      <SalesProductPie class="md:w-1/3 w-full" />
     </div>
   </div>
 </template>

@@ -1,32 +1,20 @@
 <template>
-  <Card title="用户占比" :loading="loading">
-    <div ref="chartRef" :style="{ width, height }"></div>
+  <Card title="用户占比">
+    <div ref="chartRef" class="w-full h-300px"></div>
   </Card>
 </template>
 <script lang="ts" setup>
-  import { onMounted, Ref, ref, watch } from 'vue';
+  import { onMounted, Ref, ref } from 'vue';
   import { Card } from 'ant-design-vue';
   import { useECharts } from '@/hooks/web/useECharts';
   import { pie } from '@/api/dashboard/analysis';
-
-  const props = defineProps({
-    loading: Boolean,
-    width: {
-      type: String as PropType<string>,
-      default: '100%',
-    },
-    height: {
-      type: String as PropType<string>,
-      default: '300px',
-    },
-  });
 
   const chartRef = ref<HTMLDivElement | null>(null);
   const { setOptions } = useECharts(chartRef as Ref<HTMLDivElement>);
 
   onMounted(async () => {
     const data = await pie();
-    setOptions({
+    await setOptions({
       tooltip: {
         trigger: 'item',
       },
@@ -36,10 +24,7 @@
           type: 'pie',
           radius: '80%',
           center: ['50%', '50%'],
-          color: ['#5ab1ef', '#b6a2de', '#67e0e3', '#2ec7c9'],
-          data: data.sort(function (a, b) {
-            return a.value - b.value;
-          }),
+          data: data,
           roseType: 'radius',
           animationType: 'scale',
           animationEasing: 'exponentialInOut',

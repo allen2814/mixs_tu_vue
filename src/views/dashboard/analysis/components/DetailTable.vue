@@ -1,16 +1,20 @@
 <template>
-  <div class="h-300px">
+  <PageWrapper :fixedHeight="true">
     <BasicTable @register="registerTable" />
-  </div>
+  </PageWrapper>
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
   import { table } from '@/api/dashboard/analysis';
+  import PageWrapper from '@/components/Page/src/PageWrapper.vue';
 
   const [registerTable] = useTable({
     title: '用户数据',
     showIndexColumn: false,
     api: table,
+    scroll: { y: '390px' },
+    maxHeight: 400,
+    canResize: false,
     defSort: {
       orderBy: 'date',
       orderType: 'desc',
