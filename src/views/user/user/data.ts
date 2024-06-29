@@ -19,17 +19,21 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: ['info', 'avatar'],
     title: '头像',
+    width: 150,
   },
   {
     dataIndex: ['info', 'egold'],
     title: '币',
+    width: 100,
     customRender: ({ value }) => {
-      return value;
+      //value取整
+      return Math.floor(value);
     },
   },
   {
     dataIndex: ['yp', 'num'],
     title: '月票数',
+    width: 100,
     customRender: ({ value }) => {
       return value ? value : 0;
     },
@@ -37,6 +41,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'coupon',
     title: '券',
+    width: 100,
     customRender: ({ value }) => {
       return value;
     },
@@ -44,7 +49,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'status',
     title: '状态',
-    width: 180,
+    width: 120,
     customRender: ({ value }) => {
       const title = {
         '1': '正常',

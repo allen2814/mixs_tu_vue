@@ -12,3 +12,9 @@ export function updateUser(id: number, params: any) {
     params,
   });
 }
+export function saveUser(params: any) {
+  return defHttp.post({
+    url: '/user/user/save',
+    params,
+  });
+}

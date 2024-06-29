@@ -1,6 +1,9 @@
 <template>
   <div>
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate" v-auth="['user:user:save']">新增</a-button>
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'info-avatar'">
           <Avatar :src="record.info.avatar" :size="30" />
@@ -20,6 +23,7 @@
       </template>
     </BasicTable>
     <HandleModal @register="registerModal" @update="reload" />
+    <SaveModal @register="registerSaveModal" @success="reload" />
   </div>
 </template>
 <script setup lang="ts">
@@ -29,10 +33,11 @@
   import { Avatar } from 'ant-design-vue';
   import HandleModal from '@/views/user/user/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
+  import SaveModal from '@/views/user/user/component/SaveModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '用户列表',
-    showTableSettings: true,
+    showTableSetting: true,
     columns,
     api: listUser,
     searchInfo: {
@@ -62,9 +67,13 @@
   });
 
   const [registerModal, { openModal }] = useModal();
+  const [registerSaveModal, { openModal: openSaveModal }] = useModal();
   function handleEdit(record: Recordable) {
     openModal(true, {
       ...record,
     });
+  }
+  function handleCreate() {
+    openSaveModal(true);
   }
 </script>
