@@ -118,12 +118,23 @@ export const schemas: FormSchema[] = [
     field: 'user_id',
     label: '用户',
     component: 'ApiSelect',
-    defaultValue: 0,
-    componentProps: {
-      api: listUser,
-      resultField: 'items',
-      labelField: 'name',
-      valueField: 'user_id',
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: listUser,
+        resultField: 'items',
+        labelField: 'lable',
+        valueField: 'user_id',
+        showSearch: true,
+        params: search,
+        immediate: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
     },
   },
   {

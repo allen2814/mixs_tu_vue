@@ -22,7 +22,6 @@ export const schemas: FormSchema[] = [
     label: '手机号',
     field: 'mobile',
     component: 'InputNumber',
-    required: true,
     componentProps: {
       placeholder: '请输入手机号',
     },

@@ -22,8 +22,8 @@
   const title = computed(() => (isUpdate.value ? '编辑' : '新增'));
   const emit = defineEmits(['success']);
 
-  const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
-    resetFields();
+  const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
+    await resetFields();
     isUpdate.value = e.isUpdate;
     if (unref(isUpdate)) {
       rowId.value = e.record.cv_id;
