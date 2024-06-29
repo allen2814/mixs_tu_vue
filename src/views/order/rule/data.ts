@@ -14,7 +14,18 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '类型',
-    dataIndex: 'type_info',
+    dataIndex: 'type_id',
+    filters: [
+      {
+        text: '充值',
+        value: '1',
+      },
+      {
+        text: '包月',
+        value: '2',
+      },
+    ],
+    filterMultiple: true,
   },
   {
     dataIndex: 'name',
