@@ -1,27 +1,37 @@
 <template>
-  <div class="p-4">
-    <GrowCard :loading="loading" class="enter-y" />
-    <SiteAnalysis class="!my-4 enter-y" :loading="loading" />
-    <div class="md:flex enter-y">
-      <!--      <VisitRadar class="md:w-1/3 w-full" :loading="loading" />-->
-      <!--      <VisitSource class="md:w-1/3 !md:mx-4 !md:my-0 !my-4 w-full" :loading="loading" />-->
-      <DetailTable class="md:w-2/3 h-full w-full" :loading="loading" />
-      <SalesProductPie class="md:w-1/3 w-full" />
-    </div>
-  </div>
+  <Card
+    v-bind="$attrs"
+    :tab-list="tabListTitle"
+    @tab-change="onTabChange"
+    :active-tab-key="activeKey"
+  >
+    <p v-if="activeKey === 'tab1'">
+      <Base />
+    </p>
+    <p v-if="activeKey === 'tab2'">
+      <Month />
+    </p>
+  </Card>
 </template>
-<script lang="ts" setup>
+<script setup lang="ts">
+  import { Card } from 'ant-design-vue';
+  import Base from './Base.vue';
   import { ref } from 'vue';
-  import GrowCard from './components/GrowCard.vue';
-  import SiteAnalysis from './components/SiteAnalysis.vue';
-  import VisitSource from './components/VisitSource.vue';
-  import VisitRadar from './components/VisitRadar.vue';
-  import SalesProductPie from './components/SalesProductPie.vue';
-  import DetailTable from '@/views/dashboard/analysis/components/DetailTable.vue';
+  import Month from '@/views/dashboard/analysis/Month.vue';
 
-  const loading = ref(true);
+  const activeKey = ref('tab1');
+  const tabListTitle = [
+    {
+      key: 'tab1',
+      tab: '基础数据',
+    },
+    {
+      key: 'tab2',
+      tab: '连续包月数据',
+    },
+  ];
 
-  setTimeout(() => {
-    loading.value = false;
-  }, 1500);
+  function onTabChange(key) {
+    activeKey.value = key;
+  }
 </script>
