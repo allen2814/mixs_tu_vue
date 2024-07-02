@@ -31,6 +31,9 @@
       {
         title: '毛利',
         dataIndex: 'earnings_money',
+        customRender: ({ value }) => {
+          return (value / 100).toFixed(2);
+        },
       },
     ],
   });
