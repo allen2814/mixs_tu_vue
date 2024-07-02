@@ -12,8 +12,8 @@ export const schemas: FormSchema[] = [
     rules: [
       //限制长度
       {
-        max: 10,
-        message: '昵称长度不能超过10个字符',
+        max: 30,
+        message: '昵称长度不能超过30个字符',
         trigger: 'change',
       },
     ],
