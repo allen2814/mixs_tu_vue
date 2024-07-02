@@ -17,6 +17,17 @@
                 onClick: handleEdit.bind(null, record),
                 auth: ['recharge:rule:update'],
               },
+              {
+                label: '删除',
+                icon: 'ant-design:delete-outlined',
+                color: 'error',
+                auth: ['recharge:rule:delete'],
+                popConfirm: {
+                  title: '是否确认删除',
+                  placement: 'left',
+                  confirm: handleDelete.bind(null, record),
+                },
+              },
             ]"
           />
         </template>
@@ -29,7 +40,7 @@
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns, searchFormSchema } from '@/views/user/user/data';
-  import { listUser } from '@/api/user/user';
+  import { deleteUser, listUser } from '@/api/user/user';
   import { Avatar } from 'ant-design-vue';
   import HandleModal from '@/views/user/user/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
@@ -39,6 +50,7 @@
     title: '用户列表',
     showTableSetting: true,
     columns,
+    rowKey: 'user_id',
     api: listUser,
     searchInfo: {
       // 是否显示用户月票
@@ -75,5 +87,9 @@
   }
   function handleCreate() {
     openSaveModal(true);
+  }
+  async function handleDelete(record: Recordable) {
+    await deleteUser(record.user_id);
+    reload();
   }
 </script>

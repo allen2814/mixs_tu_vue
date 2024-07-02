@@ -20,9 +20,10 @@
   const rowId = ref(0);
   const emit = defineEmits(['update']);
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
+    resetFields();
     rowId.value = e.user_id;
   });
-  const [registerForm, { validate }] = useForm({
+  const [registerForm, { validate, resetFields }] = useForm({
     labelWidth: 80,
     schemas,
     baseColProps: {
