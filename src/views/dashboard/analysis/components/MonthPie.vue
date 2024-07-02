@@ -7,10 +7,12 @@
   import { Card } from 'ant-design-vue';
   import { onMounted, Ref, ref } from 'vue';
   import { useECharts } from '@/hooks/web/useECharts';
+  import { pie } from '@/api/dashboard/month';
 
   const chartRef = ref<HTMLDivElement | null>(null);
   const { setOptions } = useECharts(chartRef as Ref<HTMLDivElement>);
-  onMounted(() => {
+  onMounted(async () => {
+    const data = await pie();
     const option = {
       tooltip: {
         trigger: 'item',
@@ -38,10 +40,7 @@
           labelLine: {
             show: false,
           },
-          data: [
-            { value: 1048, name: 'Android' },
-            { value: 735, name: 'IOS' },
-          ],
+          data: data,
         },
       ],
     };

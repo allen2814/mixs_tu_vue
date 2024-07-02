@@ -3,9 +3,18 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
+  import { list } from '@/api/dashboard/month';
 
   const [register] = useTable({
     showIndexColumn: false,
+    api: list,
+    canResize: false,
+    maxHeight: 300,
+    scroll: { y: '330px' },
+    defSort: {
+      orderBy: 'date',
+      orderType: 'desc',
+    },
     columns: [
       {
         dataIndex: 'date',
@@ -13,15 +22,15 @@
       },
       {
         title: '开通',
-        dataIndex: 'open',
+        dataIndex: 'agreement_user',
       },
       {
         title: '流失',
-        dataIndex: 'close',
+        dataIndex: 'close_user',
       },
       {
         title: '毛利',
-        dataIndex: 'profit',
+        dataIndex: 'earnings_money',
       },
     ],
   });

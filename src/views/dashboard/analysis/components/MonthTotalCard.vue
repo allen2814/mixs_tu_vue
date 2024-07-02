@@ -8,7 +8,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">今日预计扣费</div>
-            <div class="text-2xl font-semibold">0</div>
+            <div class="text-2xl font-semibold">{{ data.money.estimate }}</div>
           </div>
         </Col>
       </Row>
@@ -21,7 +21,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">未来30天预计扣费</div>
-            <div class="text-2xl font-semibold">0</div>
+            <div class="text-2xl font-semibold">{{ data.money.estimate_total }}</div>
           </div>
         </Col>
       </Row>
@@ -34,7 +34,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日实际扣费</div>
-            <div class="text-2xl font-semibold">0</div>
+            <div class="text-2xl font-semibold">{{ data.money.actual_money }}</div>
           </div>
         </Col>
       </Row>
@@ -47,7 +47,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">较昨日新增</div>
-            <div class="text-2xl font-semibold">0</div>
+            <div class="text-2xl font-semibold">{{ data.money.rate }}%</div>
           </div>
         </Col>
       </Row>
@@ -60,7 +60,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">当月累计毛利</div>
-            <div class="text-2xl font-semibold">0</div>
+            <div class="text-2xl font-semibold">{{ data.money.earnings_total }}</div>
           </div>
         </Col>
       </Row>
@@ -74,8 +74,8 @@
           <div class="flex flex-col items-start">
             <div class="text-sm">连续包月用户数</div>
             <div>
-              <div><span class="text-xl">Android:</span>12312</div>
-              <div><span class="text-xl">iOS:</span>4456</div>
+              <div><span class="text-xl">Android:</span>{{ data.month_user.android }}</div>
+              <div><span class="text-xl">IOS:</span>{{ data.month_user.ios }}</div>
             </div>
           </div>
         </Col>
@@ -90,8 +90,8 @@
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日新增连续包月</div>
             <div>
-              <div><span class="text-xl">Android:</span>44343</div>
-              <div><span class="text-xl">iOS:</span>6555</div>
+              <div><span class="text-xl">Android:</span>{{ data.month_user.android_add }}</div>
+              <div><span class="text-xl">IOS:</span>{{ data.month_user.ios_add }}</div>
             </div>
           </div>
         </Col>
@@ -106,8 +106,8 @@
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日流失连续包月</div>
             <div>
-              <div><span class="text-xl">Android:</span>44343</div>
-              <div><span class="text-xl">iOS:</span>6555</div>
+              <div><span class="text-xl">Android:</span>{{ data.month_user.android_lose }}</div>
+              <div><span class="text-xl">IOS:</span>{{ data.month_user.ios_lose }}</div>
             </div>
           </div>
         </Col>
@@ -121,7 +121,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日流失率</div>
-            <div class="text-2xl font-semibold">2.8%</div>
+            <div class="text-2xl font-semibold">{{ data.month_user.lost_rate }}%</div>
           </div>
         </Col>
       </Row>
@@ -131,4 +131,11 @@
 <script setup lang="ts">
   import { Card, CardGrid, Row, Col } from 'ant-design-vue';
   import Icon from '@/components/Icon/Icon.vue';
+  import { onMounted, ref } from 'vue';
+  import { total } from '@/api/dashboard/month';
+
+  const data = ref([]);
+  onMounted(async () => {
+    data.value = await total();
+  });
 </script>

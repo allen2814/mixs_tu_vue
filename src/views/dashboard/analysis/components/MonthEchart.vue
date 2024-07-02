@@ -75,19 +75,19 @@
         {
           name: '当日预计流水',
           smooth: true,
-          data: data.android,
+          data: data.estimate,
           type: 'line',
         },
         {
           name: '当日实际流水',
           smooth: true,
-          data: data.ios,
+          data: data.actual,
           type: 'line',
         },
         {
           name: '当日实际毛利',
           smooth: true,
-          data: data.total,
+          data: data.earnings,
           type: 'line',
         },
       ],
