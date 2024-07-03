@@ -18,3 +18,8 @@ export function saveUser(params: any) {
     params,
   });
 }
+export function deleteUser(id: number) {
+  return defHttp.delete({
+    url: '/user/user/delete/' + id,
+  });
+}

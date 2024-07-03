@@ -100,4 +100,12 @@ export const schemas: FormSchema[] = [
       );
     },
   },
+  {
+    field: 'mobile',
+    component: 'InputNumber',
+    label: '手机号',
+    colProps: {
+      span: 12,
+    },
+  },
 ];

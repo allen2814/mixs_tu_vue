@@ -1,7 +1,8 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Badge, Tag } from 'ant-design-vue';
+import { Badge, Tag, Icon } from 'ant-design-vue';
 import dayjs from 'dayjs';
+import Icon from '@/components/Icon/Icon.vue';
 
 export const columns: BasicColumn[] = [
   {
@@ -9,6 +10,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'id',
     width: 80,
     defaultHidden: true,
+  },
+  {
+    title: '用户信息',
+    dataIndex: 'user_info',
+    fixed: 'left',
   },
   {
     title: '订单号',
@@ -61,14 +67,19 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    title: '支付平台',
+    dataIndex: ['rule', 'category_id'],
+    width: 100,
+    customRender: ({ value }) => {
+      const text = value === 2 ? 'IOS' : 'Android';
+      const color = value === 2 ? '#bc64a4' : '#ffec47';
+      return h(Badge, { text, color });
+    },
+  },
+  {
     title: '充值信息',
     dataIndex: 'charge_info',
     width: 150,
-  },
-  {
-    title: '用户信息',
-    dataIndex: 'user_info',
-    fixed: 'left',
   },
   {
     title: '支付时间',
@@ -142,13 +153,24 @@ export const searchFormSchema: FormSchema[] = [
     },
   },
   {
+    label: '支付平台',
+    field: 'category_id',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: 'IOS', value: 2 },
+        { label: 'Android', value: 1 },
+      ],
+    },
+  },
+  {
     label: '订单状态',
     field: 'status',
     component: 'Select',
     componentProps: {
       options: [
         { label: '已支付', value: 1 },
-        { label: '未支付', value: 2 },
+        { label: '未支付', value: 0 },
       ],
     },
   },

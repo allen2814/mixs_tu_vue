@@ -57,7 +57,7 @@
         info.url = [info.url];
       }
       if (!Array.isArray(info.lrc_url)) {
-        info.lrc_url = [info.lrc_url];
+        info.lrc_url = info.lrc_url !== '' ? [info.lrc_url] : [];
       }
 
       await setFieldsValue({ ...e.record });
