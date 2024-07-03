@@ -1,5 +1,12 @@
 <template>
   <BasicTable @register="registerTable">
+    <template #toolbar>
+      <Tag class="text-xl" color="#f50">
+        合计金额:
+        <span class="text-2xl">{{ sumTotal }}</span>
+        元
+      </Tag>
+    </template>
     <template #bodyCell="{ column, record }">
       <template v-if="column.key === 'user_info'">
         <div class="text-center">
@@ -42,12 +49,16 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { columns, searchFormSchema } from '@/views/order/recharge/data';
   import { rechargeList } from '@/api/order/recharge';
+  import { ref } from 'vue';
+  import { Tag } from 'ant-design-vue';
 
-  const [registerTable] = useTable({
+  const sumTotal = ref(0);
+  const [registerTable, { getRawDataSource }] = useTable({
     title: '充值列表',
     columns,
     showTableSetting: true,
     api: rechargeList,
+    rowKey: 'id',
     defSort: {
       orderBy: 'id',
       orderType: 'desc',
@@ -63,7 +74,11 @@
         lg: 6,
       },
     },
+    afterFetch: handleAfterFetch,
   });
-</script>
 
-<style scoped lang="less"></style>
+  function handleAfterFetch() {
+    const data = getRawDataSource();
+    sumTotal.value = Number((data.sumTotal / 100).toFixed(2));
+  }
+</script>

@@ -8,7 +8,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">今日预计扣费</div>
-            <div class="text-2xl font-semibold">{{ data.money.estimate }}</div>
+            <div class="text-2xl font-semibold mt-2">{{ data.money.estimate }}</div>
           </div>
         </Col>
       </Row>
@@ -21,7 +21,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">未来30天预计扣费</div>
-            <div class="text-2xl font-semibold">{{ data.money.estimate_total }}</div>
+            <div class="text-2xl font-semibold mt-2">{{ data.money.estimate_total }}</div>
           </div>
         </Col>
       </Row>
@@ -34,7 +34,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日实际扣费</div>
-            <div class="text-2xl font-semibold">{{ data.money.actual_money }}</div>
+            <div class="text-2xl font-semibold mt-2">{{ data.money.actual_money }}</div>
           </div>
         </Col>
       </Row>
@@ -47,7 +47,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">较昨日新增</div>
-            <div class="text-2xl font-semibold">{{ data.money.rate }}%</div>
+            <div class="text-2xl font-semibold mt-2">{{ data.money.rate }}%</div>
           </div>
         </Col>
       </Row>
@@ -60,7 +60,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">当月累计毛利</div>
-            <div class="text-2xl font-semibold">{{ data.money.earnings_total }}</div>
+            <div class="text-2xl font-semibold mt-2">{{ data.money.earnings_total }}</div>
           </div>
         </Col>
       </Row>
@@ -74,8 +74,12 @@
           <div class="flex flex-col items-start">
             <div class="text-sm">连续包月用户数</div>
             <div>
-              <div><span class="text-xl">Android:</span>{{ data.month_user.android }}</div>
-              <div><span class="text-xl">IOS:</span>{{ data.month_user.ios }}</div>
+              <div>
+                Android: <span class="text-2xl font-semibold">{{ data.month_user.android }}</span>
+              </div>
+              <div>
+                IOS: <span class="text-2xl font-semibold">{{ data.month_user.ios }}</span>
+              </div>
             </div>
           </div>
         </Col>
@@ -90,8 +94,14 @@
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日新增连续包月</div>
             <div>
-              <div><span class="text-xl">Android:</span>{{ data.month_user.android_add }}</div>
-              <div><span class="text-xl">IOS:</span>{{ data.month_user.ios_add }}</div>
+              <div>
+                Android:
+                <span class="text-2xl font-semibold">{{ data.month_user.android_add }}</span>
+              </div>
+              <div>
+                IOS:
+                <span class="text-2xl font-semibold">{{ data.month_user.ios_add }}</span>
+              </div>
             </div>
           </div>
         </Col>
@@ -106,8 +116,14 @@
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日流失连续包月</div>
             <div>
-              <div><span class="text-xl">Android:</span>{{ data.month_user.android_lose }}</div>
-              <div><span class="text-xl">IOS:</span>{{ data.month_user.ios_lose }}</div>
+              <div>
+                Android:
+                <span class="text-2xl font-semibold">{{ data.month_user.android_lose }}</span>
+              </div>
+              <div>
+                IOS:
+                <span class="text-2xl font-semibold">{{ data.month_user.ios_lose }}</span>
+              </div>
             </div>
           </div>
         </Col>
