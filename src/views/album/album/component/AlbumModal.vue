@@ -331,6 +331,26 @@
         ],
       },
     },
+    {
+      field: 'info.is_commercial',
+      label: '是否商用',
+      required: true,
+      colProps: { span: 12 },
+      component: 'RadioGroup',
+      defaultValue: 1,
+      componentProps: {
+        options: [
+          {
+            label: '否',
+            value: 0,
+          },
+          {
+            label: '是',
+            value: 1,
+          },
+        ],
+      },
+    },
   ];
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     resetFields();
