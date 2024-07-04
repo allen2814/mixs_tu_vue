@@ -27,6 +27,9 @@ export const columns: BasicColumn[] = [
     width: 120,
     customRender: ({ value }) => {
       const dur = dayjs.duration(value, 'seconds');
+      if (dur.hours() > 0) {
+        return `${dur.hours()}时${dur.minutes()}分${dur.seconds()}秒`;
+      }
       return `${dur.minutes()}分${dur.seconds()}秒`;
     },
   },

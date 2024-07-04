@@ -20,7 +20,7 @@
       },
       series: [
         {
-          name: '成交占比',
+          name: '用户占比',
           type: 'pie',
           radius: '80%',
           center: ['50%', '50%'],
