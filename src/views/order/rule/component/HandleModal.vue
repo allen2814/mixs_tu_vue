@@ -42,6 +42,7 @@
     try {
       const value = await validate();
       value.money = value.money * 100;
+      value.month_time = value.year_day;
       changeOkLoading(true);
       if (unref(isUpdate)) {
         await ruleUpdate(rowId.value, value);

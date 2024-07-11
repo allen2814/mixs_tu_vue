@@ -22,8 +22,10 @@ export const schemas: FormSchema[] = [
     defaultValue: 1,
     componentProps: {
       options: [
-        { label: '币/券', value: 1 },
+        { label: '币', value: 1 },
         { label: '包月', value: 2 },
+        { label: '连续包月', value: 3 },
+        { label: '包年', value: 4 },
       ],
     },
   },
@@ -67,7 +69,7 @@ export const schemas: FormSchema[] = [
     field: 'month_time',
     label: '包月天数',
     required: true,
-    defaultValue: 1,
+    defaultValue: 30,
     component: 'InputNumber',
     componentProps: {
       min: 1,
@@ -76,7 +78,23 @@ export const schemas: FormSchema[] = [
       addonAfter: '天',
     },
     ifShow: ({ values }) => {
-      return values.type_id === 2;
+      return values.type_id === 2 || values.type_id === 3;
+    },
+  },
+  {
+    field: 'year_day',
+    label: '包年天数',
+    required: true,
+    defaultValue: 365,
+    component: 'InputNumber',
+    componentProps: {
+      min: 1,
+      max: 500,
+      precision: 0,
+      addonAfter: '天',
+    },
+    ifShow: ({ values }) => {
+      return values.type_id === 4;
     },
   },
   {

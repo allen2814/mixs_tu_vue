@@ -1,8 +1,7 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Badge, Tag, Icon } from 'ant-design-vue';
+import { Badge, Tag } from 'ant-design-vue';
 import dayjs from 'dayjs';
-import Icon from '@/components/Icon/Icon.vue';
 
 export const columns: BasicColumn[] = [
   {
@@ -59,11 +58,21 @@ export const columns: BasicColumn[] = [
   {
     title: '充值类型',
     width: 100,
-    dataIndex: 'charge_type',
+    dataIndex: ['rule', 'type_id'],
     customRender: ({ value }) => {
-      const text = value === 1 ? '币' : '包月';
-      const color = value === 1 ? '#bc64a4' : '#e6b422';
-      return h(Tag, { color }, () => text);
+      const text = {
+        1: '胡萝卜',
+        2: '包月',
+        3: '连续包月',
+        4: '包年',
+      };
+      const color = {
+        1: 'green',
+        2: 'red',
+        3: 'blue',
+        4: 'purple',
+      };
+      return h(Tag, { color: color[value] }, () => text[value]);
     },
   },
   {
@@ -147,8 +156,10 @@ export const searchFormSchema: FormSchema[] = [
     component: 'Select',
     componentProps: {
       options: [
-        { label: '币', value: 1 },
+        { label: '胡萝卜', value: 1 },
         { label: '包月', value: 2 },
+        { label: '连续包月', value: 3 },
+        { label: '包年', value: 4 },
       ],
     },
   },

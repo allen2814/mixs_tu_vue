@@ -33,7 +33,11 @@
               <div v-else>
                 <div>
                   <span class="text-gray-400">类型: </span>
-                  <span><Tag color="#e6b422">包月</Tag></span>
+                  <span>
+                    <Tag color="#e6b422" v-if="record.type_id == 2">包月</Tag>
+                    <Tag color="#c3d825" v-else-if="record.type_id == 3">连续包月</Tag>
+                    <Tag color="#ec6800" v-else-if="record.type_id == 4">包年</Tag>
+                  </span>
                 </div>
                 <div>
                   <span class="text-gray-400">时长: </span>

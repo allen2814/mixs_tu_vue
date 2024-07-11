@@ -24,6 +24,14 @@ export const columns: BasicColumn[] = [
         text: '包月',
         value: '2',
       },
+      {
+        text: '连续包月',
+        value: '3',
+      },
+      {
+        text: '包年',
+        value: '4',
+      },
     ],
     filterMultiple: true,
   },
