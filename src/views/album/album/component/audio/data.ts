@@ -26,11 +26,12 @@ export const columns: BasicColumn[] = [
     title: '时长',
     width: 120,
     customRender: ({ value }) => {
-      const dur = dayjs.duration(value, 'seconds');
-      if (dur.hours() > 0) {
-        return `${dur.hours()}时${dur.minutes()}分${dur.seconds()}秒`;
+      //将00:00:00以:号分割
+      const [h, m, s] = value.split(':');
+      if (h > 0) {
+        return `${h}时${m}分${s}秒`;
       }
-      return `${dur.minutes()}分${dur.seconds()}秒`;
+      return `${m}分${s}秒`;
     },
   },
   {
@@ -200,12 +201,13 @@ export const schemas: FormSchema[] = [
   {
     field: 'info.duration',
     label: '时长',
-    component: 'InputNumber',
+    component: 'TimePicker',
     required: true,
     colProps: { span: 12 },
     componentProps: {
-      addonAfter: '秒',
-      defaultValue: 0,
+      allowClear: false,
+      showNow: false,
+      valueFormat: 'HH:mm:ss',
     },
   },
   {
