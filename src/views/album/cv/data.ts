@@ -48,26 +48,40 @@ export const columns: BasicColumn[] = [
   {
     title: '声线地址',
     dataIndex: ['info', 'sound_ray'],
+    defaultHidden: true,
   },
   {
     title: '血型',
     dataIndex: ['info', 'blood_type'],
+    defaultHidden: true,
   },
   {
     title: '职业',
     dataIndex: ['info', 'duty'],
+    defaultHidden: true,
   },
   {
     title: '生日',
     dataIndex: ['info', 'birthday'],
+    defaultHidden: true,
   },
   {
     title: '别名',
     dataIndex: ['info', 'alias'],
+    defaultHidden: true,
   },
   {
     title: '资料履历',
     dataIndex: ['info', 'intro'],
+    defaultHidden: true,
+  },
+  {
+    title: '排序',
+    dataIndex: 'sort_order',
+    fixed: 'right',
+    width: 150,
+    edit: true,
+    editComponent: 'InputNumber',
   },
   {
     title: '是否推荐',
@@ -87,7 +101,7 @@ export const columns: BasicColumn[] = [
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
-          changeStatus(record.cv_id, checked)
+          changeStatus(record.cv_id, { status: checked })
             .then(() => {
               record.is_rec = checked;
               createMessage.success(`修改状态成功`);

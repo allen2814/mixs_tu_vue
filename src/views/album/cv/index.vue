@@ -1,6 +1,6 @@
 <template>
   <div class="p-2">
-    <BasicTable @register="registerTable">
+    <BasicTable @register="registerTable" @edit-end="handleCol">
       <template #toolbar>
         <a-button type="primary" @click="handleCreate" v-auth="['album:group:save']">
           新增
@@ -34,7 +34,7 @@
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { useModal } from '@/components/Modal';
-  import { deletecv, getcvList } from '@/api/album/cv';
+  import { changeStatus, deletecv, getcvList } from '@/api/album/cv';
   import { columns, searchSchemas } from '@/views/album/cv/data';
   import HandleModal from '@/views/album/cv/component/HandleModal.vue';
 
@@ -52,6 +52,7 @@
       width: 180,
       fixed: 'right',
     },
+    showTableSetting: true,
     useSearchForm: true,
     formConfig: {
       labelWidth: 100,
@@ -82,6 +83,10 @@
   }
   async function handleDelete(record: Recordable) {
     await deletecv(record.cv_id);
+    reload();
+  }
+  async function handleCol({ record, key, value }) {
+    await changeStatus(record.cv_id, { [key]: value });
     reload();
   }
 </script>
