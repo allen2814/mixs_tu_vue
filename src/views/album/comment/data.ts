@@ -1,11 +1,18 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Badge, Switch, Tag } from 'ant-design-vue';
+import { Badge, Switch } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeFilter, changeRecommend, changeTop } from '@/api/album/comment';
 import dayjs, { Dayjs } from 'dayjs';
+import { listAlbums } from '@/api/album/album';
+import { listUser } from '@/api/user/user';
 
 export const columns: BasicColumn[] = [
+  {
+    dataIndex: ['album', 'name'],
+    title: '剧集',
+    fixed: 'left',
+  },
   {
     dataIndex: 'user',
     title: '用户',
@@ -37,17 +44,6 @@ export const columns: BasicColumn[] = [
       return h(Badge, { color: color, text: texts });
     },
   },
-  /*{
-    dataIndex: 'status',
-    title: '状态',
-    width: 100,
-    customRender: ({ value }) => {
-      const color = value === 1 ? 'green' : value === 0 ? '#2db7f5' : 'red';
-      const texts = value === 1 ? '审核通过' : value === 0 ? '待审核' : '未通过';
-      return h(Tag, { color: color }, texts);
-    },
-    defaultHidden: true,
-  },*/
   {
     dataIndex: 'is_filter_content',
     title: '过滤',
@@ -234,6 +230,31 @@ export const Schemas: FormSchema[] = [
       showCount: true,
       maxlength: 200,
       autoSize: true,
+    },
+  },
+];
+
+export const searchSchemas: FormSchema[] = [
+  {
+    field: 'album_id',
+    label: '剧集',
+    component: 'ApiSelect',
+    componentProps: {
+      api: listAlbums,
+      labelField: 'name',
+      valueField: 'id',
+      immediate: true,
+    },
+  },
+  {
+    field: 'user_id',
+    label: '用户',
+    component: 'ApiSelect',
+    componentProps: {
+      api: listUser,
+      labelField: 'nickname',
+      valueField: 'id',
+      immediate: true,
     },
   },
 ];
