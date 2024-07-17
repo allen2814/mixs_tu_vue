@@ -39,6 +39,9 @@
   async function handleSubmit() {
     try {
       const value = await validate();
+      if (value.info.avatar) {
+        value.info.avatar = value.info.avatar.data;
+      }
       await updateUser(rowId.value, value);
       emit('update');
       closeModal();
