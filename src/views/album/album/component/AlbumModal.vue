@@ -160,6 +160,27 @@
       },
     },
     {
+      label: '更新时间',
+      field: 'cron.rule',
+      component: 'Select',
+      required: true,
+      colProps: { span: 12 },
+      componentProps: {
+        options: [
+          { label: '每周一', value: '0 0 * * 1' },
+          { label: '每周二', value: '0 0 * * 2' },
+          { label: '每周三', value: '0 0 * * 3' },
+          { label: '每周四', value: '0 0 * * 4' },
+          { label: '每周五', value: '0 0 * * 5' },
+          { label: '每周六', value: '0 0 * * 6' },
+          { label: '每周日', value: '0 0 * * 7' },
+        ],
+      },
+      ifShow: ({ values }) => {
+        return values['info.status'] === 2;
+      },
+    },
+    {
       field: 'info.origin',
       label: '创作类型',
       component: 'RadioGroup',
