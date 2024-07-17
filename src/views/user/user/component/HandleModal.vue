@@ -23,7 +23,8 @@
     resetFields();
     rowId.value = e.user_id;
     setFieldsValue({
-      ...e,
+      'info.avatar': e.info.avatar,
+      'info.sex': e.info.sex,
     });
   });
   const [registerForm, { validate, resetFields, setFieldsValue }] = useForm({
