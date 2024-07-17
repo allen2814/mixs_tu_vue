@@ -1,5 +1,6 @@
 import { FormSchema } from '@/components/Form';
 import { FormItem, FormItemRest, Input, InputNumber, Select } from 'ant-design-vue';
+import { uploadImgApi } from '@/api/sys/upload';
 
 export const schemas: FormSchema[] = [
   {
@@ -106,6 +107,39 @@ export const schemas: FormSchema[] = [
     label: '手机号',
     colProps: {
       span: 12,
+    },
+  },
+  {
+    field: 'info.avatar',
+    label: '头像',
+    component: 'CropperAvatar',
+    componentProps: {
+      api: uploadImgApi,
+      width: 100,
+      showBtn: false,
+    },
+    colProps: {
+      span: 12,
+    },
+  },
+  {
+    field: 'info.sex',
+    component: 'Select',
+    label: '性别',
+    colProps: {
+      span: 12,
+    },
+    componentProps: {
+      options: [
+        {
+          label: '男',
+          value: 1,
+        },
+        {
+          label: '女',
+          value: 0,
+        },
+      ],
     },
   },
 ];

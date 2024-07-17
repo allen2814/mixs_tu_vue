@@ -22,8 +22,11 @@
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
     resetFields();
     rowId.value = e.user_id;
+    setFieldsValue({
+      ...e,
+    });
   });
-  const [registerForm, { validate, resetFields }] = useForm({
+  const [registerForm, { validate, resetFields, setFieldsValue }] = useForm({
     labelWidth: 80,
     schemas,
     baseColProps: {
