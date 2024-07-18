@@ -20,7 +20,6 @@
 <script setup lang="ts">
   import { BasicForm, useForm } from '@/components/Form';
   import { Schemas } from '@/views/album/comment/data';
-  import { getAudioList } from '@/api/album/audio';
   import { computed, ref, unref } from 'vue';
   import { saveComment, updateComment } from '@/api/album/comment';
   import { useModalInner } from '@/components/Modal';
@@ -33,30 +32,11 @@
     return unref(isUpdate) ? '更新评论' : '新增评论';
   });
   const chapterName = ref('');
-  const [registerForm, { resetFields, setFieldsValue, validate, updateSchema }] = useForm({
-    showActionButtonGroup: false,
-    labelWidth: 120,
-    schemas: Schemas,
-    baseColProps: { span: 22 },
-  });
 
   const [registerModel, { setModalProps, closeModal }] = useModalInner(async (data: any) => {
     await resetFields();
-    setFieldsValue({ album_id: data.album_id });
     isUpdate.value = data?.isUpdate;
-    const loadData = await getAudioList({ album_id: data.album_id });
-    //循环loadData中的每项info.name赋值为name
-    loadData.forEach((item: any) => {
-      item.name = item.info.name;
-    });
     updateSchema([
-      {
-        field: 'album_sound_id',
-        componentProps: {
-          options: loadData,
-          fieldNames: { label: 'name', value: 'album_sound_id' },
-        },
-      },
       {
         field: 'date_type',
         show: !unref(isUpdate),
@@ -67,10 +47,15 @@
       rowId.value = data.record.article_comment_id;
       chapterName.value = data.record.sound.info.name;
 
-      setFieldsValue({ ...data.record });
+      await setFieldsValue({ ...data.record });
     }
   });
-
+  const [registerForm, { resetFields, setFieldsValue, validate, updateSchema }] = useForm({
+    showActionButtonGroup: false,
+    labelWidth: 120,
+    schemas: Schemas,
+    baseColProps: { span: 22 },
+  });
   async function handleSubmit() {
     try {
       const values = await validate();
@@ -90,5 +75,3 @@
     }
   }
 </script>
-
-<style scoped lang="less"></style>

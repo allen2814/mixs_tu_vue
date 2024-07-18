@@ -1,6 +1,11 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <a-button type="primary" @click="handleCreate" v-auth="['album:comment:save']"
+          >新增评论</a-button
+        >
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user'">
           <div class="flex flex-col items-center">
@@ -29,6 +34,7 @@
         </template>
       </template>
     </BasicTable>
+    <CommentModal @register="registerModal" @success="reload" />
   </div>
 </template>
 <script setup lang="ts">
@@ -36,6 +42,8 @@
   import { columns, searchSchemas } from '@/views/album/comment/data';
   import { deleteComment, getCommentList } from '@/api/album/comment';
   import { Avatar } from 'ant-design-vue';
+  import CommentModal from '@/views/album/comment/components/CommentModal.vue';
+  import { useModal } from '@/components/Modal';
 
   const [registerTable, { reload }] = useTable({
     title: '评论列表',
@@ -45,6 +53,9 @@
     defSort: {
       orderBy: 'comment_id',
       orderType: 'desc',
+    },
+    searchInfo: {
+      show_user: true,
     },
     actionColumn: {
       title: '操作',
@@ -60,7 +71,11 @@
       schemas: searchSchemas,
     },
   });
+  const [registerModal, { openModal }] = useModal();
 
+  function handleCreate() {
+    openModal(true, { isUpdate: false });
+  }
   async function handleDelete(record) {
     await deleteComment(record.comment_id);
     reload();

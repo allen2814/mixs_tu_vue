@@ -1,11 +1,13 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
-import { h } from 'vue';
+import { h, reactive } from 'vue';
 import { Badge, Switch } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeFilter, changeRecommend, changeTop } from '@/api/album/comment';
 import dayjs, { Dayjs } from 'dayjs';
 import { listAlbums } from '@/api/album/album';
 import { listUser } from '@/api/user/user';
+import { debounce } from 'lodash-es';
+import { getAudioList } from '@/api/album/audio';
 
 export const columns: BasicColumn[] = [
   {
@@ -147,22 +149,74 @@ export const columns: BasicColumn[] = [
 
 export const Schemas: FormSchema[] = [
   {
-    field: 'comment_id',
-    label: 'ID',
-    component: 'InputNumber',
-    show: false,
+    field: 'user_id',
+    label: '用户',
+    required: true,
+    component: 'ApiSelect',
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: listUser,
+        resultField: 'items',
+        labelField: 'lable',
+        valueField: 'user_id',
+        showSearch: true,
+        params: search,
+        immediate: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
+    },
   },
   {
     field: 'album_id',
-    label: 'ID',
-    component: 'InputNumber',
-    show: false,
+    label: '剧集',
+    required: true,
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        params: searchAdver,
+        showSearch: true,
+        filterOption: false,
+        onChange: () => {
+          formModel.album_sound_id = [];
+        },
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
+    },
   },
   {
     field: 'album_sound_id',
     label: '评论章节',
-    component: 'Select',
-    required: true,
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      if (!formModel.album_id) {
+        return {
+          options: [],
+        };
+      }
+      return {
+        immediate: false,
+        api: getAudioList,
+        params: { album_id: formModel.album_id },
+        resultField: 'items',
+        labelField: 'info.full_name',
+        valueField: 'album_sound_id',
+      };
+    },
   },
   {
     field: 'is_fake',
@@ -192,6 +246,10 @@ export const Schemas: FormSchema[] = [
           label: '指定时间',
           value: '3',
         },
+        {
+          label: '范围时间',
+          value: '4',
+        },
       ],
     },
   },
@@ -211,14 +269,18 @@ export const Schemas: FormSchema[] = [
     },
   },
   {
-    label: '评论标题',
-    field: 'title',
-    component: 'InputTextArea',
+    label: '选择时间',
+    field: 'date_range',
+    component: 'RangePicker',
     required: true,
     componentProps: {
-      showCount: true,
-      maxlength: 20,
-      autoSize: true,
+      showTime: true,
+      disabledDate: (current: Dayjs) => {
+        return current && current > dayjs();
+      },
+    },
+    ifShow: ({ values }) => {
+      return values.date_type === '4';
     },
   },
   {
@@ -229,7 +291,7 @@ export const Schemas: FormSchema[] = [
     componentProps: {
       showCount: true,
       maxlength: 200,
-      autoSize: true,
+      autoSize: { minRows: 3, maxRows: 5 },
     },
   },
 ];
