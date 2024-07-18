@@ -1,6 +1,6 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Tag } from 'ant-design-vue';
+import { Avatar, Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
@@ -14,12 +14,16 @@ export const columns: BasicColumn[] = [
   },
   {
     dataIndex: 'name',
-    title: '手机号',
+    title: '用户名',
   },
   {
     dataIndex: ['info', 'avatar'],
     title: '头像',
     width: 150,
+    customRender: ({ value }) => {
+      const img = value ?? 'https://oss-api-user.zuidie.net/default-avatar.png';
+      return h(Avatar, { src: img, size: 'small' });
+    },
   },
   {
     dataIndex: ['info', 'egold'],

@@ -22,8 +22,12 @@
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
     resetFields();
     rowId.value = e.user_id;
+    setFieldsValue({
+      'info.avatar': e.info.avatar,
+      'info.sex': e.info.sex,
+    });
   });
-  const [registerForm, { validate, resetFields }] = useForm({
+  const [registerForm, { validate, resetFields, setFieldsValue }] = useForm({
     labelWidth: 80,
     schemas,
     baseColProps: {
@@ -35,6 +39,9 @@
   async function handleSubmit() {
     try {
       const value = await validate();
+      if (value.info.avatar) {
+        value.info.avatar = value.info.avatar.data;
+      }
       await updateUser(rowId.value, value);
       emit('update');
       closeModal();

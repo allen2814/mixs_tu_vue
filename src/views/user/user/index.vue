@@ -5,10 +5,7 @@
         <a-button type="primary" @click="handleCreate" v-auth="['user:user:save']">新增</a-button>
       </template>
       <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'info-avatar'">
-          <Avatar :src="record.info.avatar" :size="30" />
-        </template>
-        <template v-else-if="column.key === 'action'">
+        <template v-if="column.key === 'action'">
           <TableAction
             :actions="[
               {
