@@ -24,6 +24,12 @@ export function saveComment(params: any) {
     params,
   });
 }
+export function batchSaveComment(params: any) {
+  return defHttp.post({
+    url: '/album/comment//batch',
+    params,
+  });
+}
 export function updateComment(params: any) {
   return defHttp.put({
     url: '/album/comment/update',

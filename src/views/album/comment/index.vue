@@ -5,6 +5,9 @@
         <a-button type="primary" @click="handleCreate" v-auth="['album:comment:save']"
           >新增评论</a-button
         >
+        <a-button type="warning" @click="handleBatch" v-auth="['album:comment:save']"
+          >批量新增</a-button
+        >
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user'">
@@ -35,6 +38,7 @@
       </template>
     </BasicTable>
     <CommentModal @register="registerModal" @success="reload" />
+    <BatchModal @register="registerBatchModal" @success="reload" />
   </div>
 </template>
 <script setup lang="ts">
@@ -44,6 +48,7 @@
   import { Avatar } from 'ant-design-vue';
   import CommentModal from '@/views/album/comment/components/CommentModal.vue';
   import { useModal } from '@/components/Modal';
+  import BatchModal from '@/views/album/comment/components/BatchModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '评论列表',
@@ -72,9 +77,13 @@
     },
   });
   const [registerModal, { openModal }] = useModal();
+  const [registerBatchModal, { openModal: openBatchModal }] = useModal();
 
   function handleCreate() {
     openModal(true, { isUpdate: false });
+  }
+  function handleBatch() {
+    openBatchModal(true);
   }
   async function handleDelete(record) {
     await deleteComment(record.comment_id);

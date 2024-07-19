@@ -86,6 +86,17 @@ export default {
     //     allowSeparatedGroups: false,
     //   },
     // ],
+    // 添加或修改以下规则以忽略自定义指令的警告
+    'vue/valid-v-directive': [
+      'error',
+      {
+        arg: [
+          'auth', // 在这里列出你的所有自定义指令名称
+          // ...其他自定义指令
+        ],
+        allowModifiers: true,
+      },
+    ],
   },
   globals: { defineOptions: 'readonly' },
 };

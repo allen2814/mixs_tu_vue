@@ -8,6 +8,7 @@ import { listAlbums } from '@/api/album/album';
 import { listUser } from '@/api/user/user';
 import { debounce } from 'lodash-es';
 import { getAudioList } from '@/api/album/audio';
+import { uploadApi } from '@/api/sys/upload';
 
 export const columns: BasicColumn[] = [
   {
@@ -317,6 +318,97 @@ export const searchSchemas: FormSchema[] = [
       labelField: 'nickname',
       valueField: 'id',
       immediate: true,
+    },
+  },
+];
+
+export const BatchSchemas: FormSchema[] = [
+  {
+    field: 'nums',
+    label: '评论数量',
+    component: 'InputNumber',
+    required: true,
+    defaultValue: 10,
+    componentProps: {
+      min: 1,
+      max: 200,
+    },
+  },
+  {
+    field: 'album_id',
+    label: '剧集',
+    required: true,
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        params: searchAdver,
+        showSearch: true,
+        filterOption: false,
+        onChange: () => {
+          formModel.album_sound_id = [];
+        },
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'album_sound_id',
+    label: '评论章节',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: ({ formModel }) => {
+      if (!formModel.album_id) {
+        return {
+          options: [],
+        };
+      }
+      return {
+        immediate: false,
+        api: getAudioList,
+        params: { album_id: formModel.album_id },
+        resultField: 'items',
+        labelField: 'info.full_name',
+        valueField: 'album_sound_id',
+      };
+    },
+  },
+  {
+    field: 'is_fake',
+    label: '虚拟评价',
+    component: 'Input',
+    defaultValue: 1,
+    required: true,
+    show: false,
+  },
+  {
+    label: '评论时间',
+    field: 'date_range',
+    component: 'RangePicker',
+    required: true,
+    componentProps: {
+      showTime: true,
+      disabledDate: (current: Dayjs) => {
+        return current && current > dayjs();
+      },
+    },
+  },
+  {
+    label: '评论内容',
+    field: 'content',
+    component: 'Upload',
+    required: true,
+    componentProps: {
+      accept: ['.xlsx'],
+      api: uploadApi,
     },
   },
 ];
