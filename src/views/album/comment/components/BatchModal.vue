@@ -20,7 +20,7 @@
 
   const emit = defineEmits(['success']);
 
-  const [registerModel, { setModalProps, closeModal }] = useModalInner(() => {
+  const [registerModel, { closeModal, changeOkLoading }] = useModalInner(() => {
     resetFields();
   });
   const [registerForm, { resetFields, validate }] = useForm({
@@ -32,13 +32,13 @@
   async function handleSubmit() {
     try {
       const values = await validate();
-      setModalProps({ confirmLoading: true });
+      changeOkLoading(true);
       await batchSaveComment(values);
       closeModal();
       resetFields();
       emit('success');
     } finally {
-      setModalProps({ confirmLoading: false });
+      changeOkLoading(false);
     }
   }
 </script>
