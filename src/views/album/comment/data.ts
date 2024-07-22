@@ -5,7 +5,7 @@ import { useMessage } from '@/hooks/web/useMessage';
 import { changeFilter, changeRecommend, changeTop } from '@/api/album/comment';
 import dayjs, { Dayjs } from 'dayjs';
 import { listAlbums } from '@/api/album/album';
-import { listUser } from '@/api/user/user';
+import { changeBan, listUser } from '@/api/user/user';
 import { debounce } from 'lodash-es';
 import { getAudioList } from '@/api/album/audio';
 import { uploadApi } from '@/api/sys/upload';
@@ -141,6 +141,39 @@ export const columns: BasicColumn[] = [
             })
             .finally(() => {
               record.pendingTop = false;
+            });
+        },
+      });
+    },
+  },
+  {
+    dataIndex: 'user.status',
+    title: '禁言',
+    width: 80,
+    auth: 'album:comment:user',
+    helpMessage: '开启后用户无法发布评论',
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingBan')) {
+        record.pendingBan = false;
+      }
+      return h(Switch, {
+        checked: record.user.status,
+        checkedValue: -3,
+        unCheckedValue: 1,
+        loading: record.pendingBan,
+        onChange(checked: number) {
+          record.pendingBan = true;
+          const { createMessage } = useMessage();
+          changeBan(record.user_id, checked)
+            .then(() => {
+              record.user.status = checked;
+              createMessage.success(`禁言成功`);
+            })
+            .catch(() => {
+              createMessage.error('禁言失败');
+            })
+            .finally(() => {
+              record.pendingBan = false;
             });
         },
       });
@@ -302,22 +335,46 @@ export const searchSchemas: FormSchema[] = [
     field: 'album_id',
     label: '剧集',
     component: 'ApiSelect',
-    componentProps: {
-      api: listAlbums,
-      labelField: 'name',
-      valueField: 'id',
-      immediate: true,
+    componentProps: () => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        immediate: true,
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
     },
   },
   {
     field: 'user_id',
     label: '用户',
     component: 'ApiSelect',
-    componentProps: {
-      api: listUser,
-      labelField: 'nickname',
-      valueField: 'id',
-      immediate: true,
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: listUser,
+        resultField: 'items',
+        labelField: 'lable',
+        valueField: 'user_id',
+        showSearch: true,
+        params: search,
+        immediate: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
     },
   },
 ];

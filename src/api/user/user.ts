@@ -23,3 +23,9 @@ export function deleteUser(id: number) {
     url: '/user/user/delete/' + id,
   });
 }
+export function changeBan(id: number, status: number) {
+  return defHttp.put({
+    url: '/user/user/comment/ban/' + id,
+    params: { status },
+  });
+}
