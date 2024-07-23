@@ -49,6 +49,10 @@
         value.info.avatar = value.info.avatar.data;
       }
       if (unref(isUpdate)) {
+        //判断是否存在org_id参数，不存在则赋值0
+        if (!value.org_id) {
+          value.org_id = 0;
+        }
         await updatecv(rowId.value, value);
       } else {
         await createcv(value);
