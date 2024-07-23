@@ -57,7 +57,8 @@
         info.url = [info.url];
       }
       if (!Array.isArray(info.lrc_url)) {
-        info.lrc_url = info.lrc_url !== '' ? [info.lrc_url] : [];
+        //判断是否为空或者为null,则改为数组类型
+        info.lrc_url = info.lrc_url ? [info.lrc_url] : [];
       }
 
       await setFieldsValue({ ...e.record });
