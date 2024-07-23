@@ -82,7 +82,7 @@
 </template>
 <script setup lang="tsx">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
-  import { columns } from '@/views/album/album/data';
+  import { columns, searchSchemas } from '@/views/album/album/data';
   import { deleteAlbum, listAlbums } from '@/api/album/album';
   import { Tag } from 'ant-design-vue';
   import { useModal } from '@/components/Modal';
@@ -90,7 +90,6 @@
   import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
   import CvModal from '@/views/album/album/component/CvModal.vue';
-  import CrontabModal from '@/views/album/album/component/CrontabModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
@@ -107,6 +106,14 @@
       title: '操作',
       fixed: 'right',
       width: 280,
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 120,
+      baseColProps: {
+        span: 8,
+      },
+      schemas: searchSchemas,
     },
   });
 

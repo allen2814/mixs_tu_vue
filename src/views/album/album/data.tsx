@@ -1,8 +1,10 @@
-import { BasicColumn } from '@/components/Table';
-import { h } from 'vue';
+import { BasicColumn, FormSchema } from '@/components/Table';
+import { h, reactive } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
-import { changeStatus } from '@/api/album/album';
+import { changeStatus, listAlbums } from '@/api/album/album';
+import { debounce } from 'lodash-es';
+import { listUser } from '@/api/user/user';
 
 export const columns: BasicColumn[] = [
   {
@@ -104,5 +106,13 @@ export const columns: BasicColumn[] = [
     title: '更新时间',
     defaultHidden: true,
     width: 150,
+  },
+];
+
+export const searchSchemas: FormSchema[] = [
+  {
+    field: 'keyword',
+    label: '搜索词',
+    component: 'Input',
   },
 ];

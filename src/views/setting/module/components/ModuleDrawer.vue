@@ -7,7 +7,7 @@
     :showFooter="true"
     @ok="handleSubmit"
   >
-    <BasicForm @register="registerForm"></BasicForm>
+    <BasicForm @register="registerForm" />
   </BasicDrawer>
 </template>
 
