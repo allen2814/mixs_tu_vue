@@ -45,8 +45,8 @@
         </template>
       </template>
     </BasicTable>
+    <BarrageModal @register="registerModal" @success="handleSuccess" />
   </div>
-  <BarrageModal @register="registerModal" @success="handleSuccess" />
 </template>
 
 <script setup lang="ts">
