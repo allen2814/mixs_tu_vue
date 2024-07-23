@@ -6,29 +6,31 @@ import { changeStatus } from '@/api/album/barrage';
 
 export const columns: BasicColumn[] = [
   {
+    dataIndex: 'album_name',
+    title: '剧集',
+    width: 250,
+    ellipsis: false,
+  },
+  {
+    dataIndex: 'sound_name',
+    title: '章节',
+    width: 180,
+    ellipsis: false,
+  },
+  {
     dataIndex: 'user',
     title: '用户',
     width: 180,
   },
   {
-    dataIndex: 'created_at',
-    title: '时间',
-    width: 150,
-  },
-  {
     dataIndex: 'position',
     title: '弹幕位置/秒',
-    width: 100,
+    width: 120,
   },
   {
     dataIndex: 'content',
     title: '内容',
     ellipsis: false,
-  },
-  {
-    dataIndex: ['sound', 'info', 'name'],
-    title: '章节',
-    width: 180,
   },
   {
     dataIndex: 'status',
@@ -61,6 +63,11 @@ export const columns: BasicColumn[] = [
         },
       });
     },
+  },
+  {
+    dataIndex: 'created_at',
+    title: '时间',
+    width: 170,
   },
 ];
 

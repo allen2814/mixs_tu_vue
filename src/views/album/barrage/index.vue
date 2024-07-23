@@ -1,157 +1,98 @@
 <template>
-  <PageWrapper contentClass="flex" contentFullHeight fixedHeight>
-    <div class="bg-white w-1/6">
-      <div class="h-full flex flex-col">
-        <div class="p-2 shadow-sm flex-shrink-0">
-          <InputSearch enter-button placeholder="关键词搜素" @search="handleSearch" />
-        </div>
-        <div
-          ref="scrollRef"
-          class="flex-1 min-h-0 overscroll-contain overflow-y-auto relative"
-          @scroll="handleScroll"
+  <div class="p-2">
+    <BasicTable @register="registerTable">
+      <template #toolbar>
+        <a-button
+          type="primary"
+          @click="handleCreate"
+          v-auth="['album:barrage:save']"
+          v-if="albumId"
+          >新增弹幕</a-button
         >
-          <div
-            class="flex items-center p-2 border-b-1 border-gray-100 cursor-pointer relative h-1/8"
-            :class="[item.album_id === albumId ? 'bg-blue-700 bg-opacity-5 active' : '']"
-            v-for="(item, key) in audio"
-            :key="key"
-            @click="handleAudio(item.album_id)"
-          >
-            <div class="flex-shrink-0">
-              <Image :src="item.info.cover" height="75px" width="100px" :preview="false" />
-            </div>
-            <div class="flex-1 pl-2">{{ item.info.name }}</div>
+      </template>
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'user'">
+          <div class="flex flex-col items-center">
+            <Avatar :src="record.user_avatar" />
+            <span>{{ record.user_name }}</span>
           </div>
-        </div>
-        <div class="text-center">
-          <Spin :spinning="loading" :absolute="true" tip="加载中..." size="small" :delay="300" />
-        </div>
-      </div>
-    </div>
-    <div class="bg-white min-w-0 flex-1 relative overscroll-auto ml-3">
-      <BasicTable @register="registerTable">
-        <template #toolbar>
-          <a-button
-            type="primary"
-            @click="handleCreate"
-            v-auth="['album:barrage:save']"
-            v-if="albumId"
-            >新增弹幕</a-button
-          >
         </template>
-        <template #bodyCell="{ column, record }">
-          <template v-if="column.key === 'user'">
-            <div class="flex flex-col items-center">
-              <Avatar :src="record.user.info.avatar || 'avatar.png'" />
-              <span>{{ record.user?.info?.nickname }}</span>
-            </div>
-          </template>
 
-          <template v-else-if="column.key === 'action'">
-            <TableAction
-              :actions="[
-                {
-                  label: '编辑',
-                  icon: 'clarity:note-edit-line',
-                  tooltip: '编辑评论信息',
-                  onClick: handleEdit.bind(null, record),
-                  auth: ['album:barrage:update'],
+        <template v-else-if="column.key === 'action'">
+          <TableAction
+            :actions="[
+              {
+                label: '编辑',
+                icon: 'clarity:note-edit-line',
+                tooltip: '编辑评论信息',
+                onClick: handleEdit.bind(null, record),
+                auth: ['album:barrage:update'],
+              },
+              {
+                label: '删除',
+                icon: 'ant-design:delete-outlined',
+                color: 'error',
+                tooltip: '删除此弹幕',
+                auth: ['album:barrage:delete'],
+                popConfirm: {
+                  title: '是否确认删除',
+                  placement: 'left',
+                  confirm: handleDelete.bind(null, record),
                 },
-                {
-                  label: '删除',
-                  icon: 'ant-design:delete-outlined',
-                  color: 'error',
-                  tooltip: '删除此弹幕',
-                  auth: ['album:barrage:delete'],
-                  popConfirm: {
-                    title: '是否确认删除',
-                    placement: 'left',
-                    confirm: handleDelete.bind(null, record),
-                  },
-                },
-              ]"
-            />
-          </template>
+              },
+            ]"
+          />
         </template>
-      </BasicTable>
-    </div>
-    <BarrageModal @register="registerModal" @success="handleSuccess" />
-  </PageWrapper>
+      </template>
+    </BasicTable>
+  </div>
+  <BarrageModal @register="registerModal" @success="handleSuccess" />
 </template>
 
 <script setup lang="ts">
   import BasicTable from '@/components/Table/src/BasicTable.vue';
   import { TableAction, useTable } from '@/components/Table';
-  import { PageWrapper } from '@/components/Page';
-  import { onMounted, ref, unref, watch, reactive } from 'vue';
-  import { Image, Spin, Avatar, Input } from 'ant-design-vue';
-  import { listAlbums } from '@/api/album/album';
+  import { ref } from 'vue';
+  import { Avatar } from 'ant-design-vue';
   import { useModal } from '@/components/Modal';
   import { columns } from '@/views/album/barrage/data';
   import { deleteBarrage, getBarrageList } from '@/api/album/barrage';
   import BarrageModal from '@/views/album/barrage/components/BarrageModal.vue';
+  import { searchSchemas } from '@/views/album/comment/data';
 
   const albumId = ref();
-  const audio = ref([]);
-  const scrollRef = ref();
-  const page = ref(1);
-  const totalPage = ref(1);
-  const loading = ref<boolean>(false);
-  const search = reactive({
-    show_user: true,
-  });
-  const InputSearch = Input.Search;
-  const searchValue = ref('');
 
   const [registerModal, { openModal }] = useModal();
 
   const [registerTable, { reload, deleteTableDataRecord }] = useTable({
+    title: '弹幕列表',
     api: getBarrageList,
     rowKey: 'id',
     columns: columns,
-    searchInfo: search,
-    resizeHeightOffset: 18,
-    immediate: false,
     defSort: {
       orderBy: 'id',
       orderType: 'desc',
     },
-    showTableSetting: false,
+    showTableSetting: true,
     showIndexColumn: false,
+    searchInfo: {
+      show_user: true,
+    },
     actionColumn: {
       width: 180,
       title: '操作',
       dataIndex: 'action',
       fixed: 'right',
     },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 120,
+      baseColProps: {
+        span: 8,
+      },
+      schemas: searchSchemas,
+    },
   });
-
-  watch([page, searchValue], () => {
-    fetch();
-  });
-
-  onMounted(() => {
-    fetch();
-  });
-
-  function fetch() {
-    loading.value = true;
-    const audioSearch = {
-      page: page.value,
-      pageSize: 10,
-      keyword: searchValue.value,
-    };
-    listAlbums(audioSearch).then((res) => {
-      const items = res.items.map((item) => ({ ...item }));
-      //获取items下第一个album_id的值
-      albumId.value = items[0].album_id;
-      search.album_id = albumId.value;
-      audio.value.push(...items);
-      totalPage.value = res.pageInfo.totalPage;
-      loading.value = false;
-      reload();
-    });
-  }
 
   function handleCreate() {
     openModal(true, { isUpdate: false, album_id: albumId.value });
@@ -179,31 +120,6 @@
 
   function handleSuccess() {
     reload();
-  }
-
-  function handleSearch(e) {
-    audio.value = [];
-    searchValue.value = e;
-    page.value = 1;
-  }
-
-  function handleScroll() {
-    if (totalPage.value <= page.value) {
-      return;
-    }
-    const scrollHeight = getScroll().scrollHeight;
-    const clientHeight = getScroll().clientHeight;
-    const scrollTop = getScroll().scrollTop;
-    if (clientHeight + scrollTop >= scrollHeight) {
-      page.value++;
-    }
-  }
-  function getScroll() {
-    const scroll = unref(scrollRef);
-    if (!scroll) {
-      throw new Error('scroll is Null');
-    }
-    return scroll;
   }
 </script>
 
