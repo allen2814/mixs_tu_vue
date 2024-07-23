@@ -156,7 +156,6 @@ export const schemas: FormSchema[] = [
     field: 'org_id',
     label: '组织',
     component: 'ApiSelect',
-    required: true,
     componentProps: () => {
       const searchAdver = reactive({
         search_key: '',
