@@ -34,6 +34,25 @@
           新增
         </Tag>
       </template>
+      <template #cron_rule="{ model, field }">
+        <FormItem :name="field" label="更新时间" :rules="[{ required: true }]">
+          <inputGroup compact>
+            <Select allowClear v-model:value="model[field]" placeholder="更新周期" class="w-1/2">
+              <Select.Option :key="item.value" :value="item.value" v-for="item in weekOption">
+                {{ item.label }}
+              </Select.Option>
+            </Select>
+            <FormItemRest>
+              <TimePicker
+                v-model:value="model['cron_rule_time']"
+                class="w-1/2"
+                format="HH:mm"
+                valueFormat="HH:mm"
+              />
+            </FormItemRest>
+          </inputGroup>
+        </FormItem>
+      </template>
     </BasicForm>
   </BasicModal>
 </template>
@@ -42,7 +61,16 @@
   import { useModalInner } from '@/components/Modal';
   import { computed, nextTick, onMounted, reactive, ref, unref } from 'vue';
   import { BasicForm, FormSchema, useForm } from '@/components/Form';
-  import { Tooltip, Tag, Input, FormItem, Select, FormItemRest } from 'ant-design-vue';
+  import {
+    Tooltip,
+    Tag,
+    Input,
+    FormItem,
+    Select,
+    FormItemRest,
+    InputGroup,
+    TimePicker,
+  } from 'ant-design-vue';
   import { PlusOutlined } from '@ant-design/icons-vue';
   import { createAlbum, seriesList, updateAlbum } from '@/api/album/album';
   import { listSort } from '@/api/album/sort';
@@ -55,6 +83,15 @@
     inputValue: '',
   });
   const series = ref();
+  const weekOption = [
+    { label: '每周一', value: '1' },
+    { label: '每周二', value: '2' },
+    { label: '每周三', value: '3' },
+    { label: '每周四', value: '4' },
+    { label: '每周五', value: '5' },
+    { label: '每周六', value: '6' },
+    { label: '每周日', value: '7' },
+  ];
   onMounted(async () => {
     series.value = await seriesList();
   });
@@ -161,21 +198,12 @@
     },
     {
       label: '更新时间',
-      field: 'cron.rule',
+      field: 'cron_rule_date',
+      fields: ['cron_rule_time'],
       component: 'Select',
       required: true,
+      colSlot: 'cron_rule',
       colProps: { span: 12 },
-      componentProps: {
-        options: [
-          { label: '每周一', value: '0 0 * * 1' },
-          { label: '每周二', value: '0 0 * * 2' },
-          { label: '每周三', value: '0 0 * * 3' },
-          { label: '每周四', value: '0 0 * * 4' },
-          { label: '每周五', value: '0 0 * * 5' },
-          { label: '每周六', value: '0 0 * * 6' },
-          { label: '每周日', value: '0 0 * * 7' },
-        ],
-      },
       ifShow: ({ values }) => {
         return values['info.status'] === 2;
       },
@@ -384,7 +412,7 @@
         series_parent: e.record.series?.parent_album_id,
         series_alias: e.record.series?.alias,
       });
-      state.tags = e.record.info.tags.split(',');
+      state.tags = e.record.info.tags?.split(',');
     }
     const treeData = await listSort();
     await updateSchema({

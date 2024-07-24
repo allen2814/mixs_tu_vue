@@ -1,10 +1,8 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
-import { h, reactive } from 'vue';
+import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
-import { changeStatus, listAlbums } from '@/api/album/album';
-import { debounce } from 'lodash-es';
-import { listUser } from '@/api/user/user';
+import { changeStatus } from '@/api/album/album';
 
 export const columns: BasicColumn[] = [
   {

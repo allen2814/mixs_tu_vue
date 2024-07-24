@@ -80,7 +80,7 @@
     <CvModal @register="registerCvModal" />
   </div>
 </template>
-<script setup lang="tsx">
+<script setup lang="ts">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/album/album/data';
   import { deleteAlbum, listAlbums } from '@/api/album/album';
