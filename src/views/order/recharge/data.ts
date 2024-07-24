@@ -16,6 +16,10 @@ export const columns: BasicColumn[] = [
     fixed: 'left',
   },
   {
+    title: '累计充值',
+    dataIndex: 'total',
+  },
+  {
     title: '订单号',
     dataIndex: 'sn',
     ellipsis: false,
@@ -24,6 +28,7 @@ export const columns: BasicColumn[] = [
     title: '支付单号',
     dataIndex: 'paysn',
     ellipsis: false,
+    defaultHidden: true,
   },
   {
     title: '订单状态',
@@ -60,6 +65,7 @@ export const columns: BasicColumn[] = [
     width: 100,
     dataIndex: ['rule', 'type_id'],
     customRender: ({ value }) => {
+      const values = value || 2;
       const text = {
         1: '胡萝卜',
         2: '包月',
@@ -67,12 +73,12 @@ export const columns: BasicColumn[] = [
         4: '包年',
       };
       const color = {
-        1: 'green',
-        2: 'red',
-        3: 'blue',
-        4: 'purple',
+        1: '#c89932',
+        2: '#ffd900',
+        3: '#68be8d',
+        4: '#00a497',
       };
-      return h(Tag, { color: color[value] }, () => text[value]);
+      return h(Tag, { color: color[values] }, () => text[values]);
     },
   },
   {
@@ -152,7 +158,7 @@ export const searchFormSchema: FormSchema[] = [
   },
   {
     label: '充值类型',
-    field: 'charge_type',
+    field: 'charge_type_rule',
     component: 'Select',
     componentProps: {
       options: [
