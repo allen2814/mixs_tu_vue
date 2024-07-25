@@ -12,37 +12,8 @@ export const columns: BasicColumn[] = [
     dataIndex: 'sign_count',
   },
   {
-    dataIndex: 'alipay_user_id',
-    title: '支付宝用户ID',
-    defaultHidden: true,
-  },
-  {
-    dataIndex: 'personal_product_code',
-    title: '协议产品码',
-    defaultHidden: true,
-  },
-  {
-    dataIndex: 'external_agreement_no',
-    title: '商户签约号',
-    defaultHidden: true,
-  },
-  {
-    dataIndex: 'valid_time',
-    title: '下次扣款时间',
-  },
-  {
-    dataIndex: 'agreement_no',
-    title: '协议编号',
-    defaultHidden: true,
-  },
-  {
-    dataIndex: 'sign_scene',
-    title: '签约场景',
-    defaultHidden: true,
-  },
-  {
-    dataIndex: 'sign_time',
-    title: '签约时间',
+    title: '扣款次数',
+    dataIndex: 'deduct_count',
   },
   {
     dataIndex: 'status',
@@ -83,6 +54,50 @@ export const columns: BasicColumn[] = [
     filterMultiple: false,
     defaultFilteredValue: ['NORMAL'],
   },
+  {
+    dataIndex: 'alipay_user_id',
+    title: '支付宝用户ID',
+    defaultHidden: true,
+  },
+  {
+    dataIndex: 'personal_product_code',
+    title: '协议产品码',
+    defaultHidden: true,
+  },
+  {
+    dataIndex: 'external_agreement_no',
+    title: '商户签约号',
+    defaultHidden: true,
+  },
+  {
+    dataIndex: 'valid_time',
+    title: '下次扣款时间',
+  },
+  {
+    dataIndex: 'agreement_no',
+    title: '协议编号',
+    defaultHidden: true,
+  },
+  {
+    dataIndex: 'sign_scene',
+    title: '签约场景',
+    defaultHidden: true,
+  },
+  {
+    title: '金额',
+    dataIndex: 'price_amount',
+    customRender: ({ value }) => {
+      return '9.90';
+    },
+  },
+  {
+    dataIndex: 'sign_time',
+    title: '签约时间',
+  },
+  {
+    title: '最近扣款时间',
+    dataIndex: 'updated_at',
+  },
 ];
 
 export const iosColumns: BasicColumn[] = [
@@ -93,6 +108,10 @@ export const iosColumns: BasicColumn[] = [
   {
     title: '签约次数',
     dataIndex: 'sign_count',
+  },
+  {
+    title: '扣款次数',
+    dataIndex: 'deduct_count',
   },
   {
     title: '应用名称',
@@ -115,7 +134,7 @@ export const iosColumns: BasicColumn[] = [
     defaultHidden: true,
   },
   {
-    title: '订阅状态',
+    title: '签约状态',
     dataIndex: 'status',
     customRender: ({ value }) => {
       const text = {
@@ -134,6 +153,7 @@ export const iosColumns: BasicColumn[] = [
   {
     title: '自动续订状态',
     dataIndex: 'auto_renew_status',
+    defaultHidden: true,
     customRender: ({ value }) => {
       const text = {
         active: '开启',
@@ -162,7 +182,7 @@ export const iosColumns: BasicColumn[] = [
     dataIndex: 'original_purchase_date',
   },
   {
-    title: '本次购买日期',
+    title: '最近扣款时间',
     dataIndex: 'purchase_date',
   },
   {
