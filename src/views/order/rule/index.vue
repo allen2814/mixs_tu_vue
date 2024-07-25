@@ -1,6 +1,6 @@
 <template>
   <div class="p-2">
-    <Card :tab-list="tabList" @tab-change="handleTabChange" :active-tab-key="activeKey">
+    <Card :tab-list="tabList" @tab-change="handleTabChange">
       <template #customTab="item">
         <span>
           <Icon :icon="item.icon" />
