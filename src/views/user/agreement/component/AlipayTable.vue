@@ -34,7 +34,7 @@
       orderType: 'desc',
     },
     searchInfo: {
-      //status: ['NORMAL'],
+      status: ['NORMAL'],
     },
   });
 </script>

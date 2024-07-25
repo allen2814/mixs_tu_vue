@@ -43,7 +43,7 @@ export const columns: BasicColumn[] = [
     width: 100,
     customRender: ({ value }) => {
       const color = value === 1 ? 'red' : 'green';
-      const texts = value === 1 ? '虚拟评价' : '真实评价';
+      const texts = value === 1 ? '虚拟' : '真实';
       return h(Badge, { color: color, text: texts });
     },
   },
@@ -374,6 +374,25 @@ export const searchSchemas: FormSchema[] = [
         onSearch: debounce((e) => {
           search.search_key = e;
         }, 500),
+      };
+    },
+  },
+  {
+    field: 'is_fake',
+    label: '评论来源',
+    component: 'Select',
+    componentProps: () => {
+      return {
+        options: [
+          {
+            label: '真实',
+            value: 0,
+          },
+          {
+            label: '虚拟',
+            value: 1,
+          },
+        ],
       };
     },
   },

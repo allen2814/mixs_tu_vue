@@ -21,13 +21,13 @@
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
-              {
+              /*{
                 label: '编辑',
                 icon: 'clarity:note-edit-line',
                 tooltip: '编辑评论信息',
                 onClick: handleEdit.bind(null, record),
                 auth: ['album:barrage:update'],
-              },
+              },*/
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
