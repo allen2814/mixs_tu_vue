@@ -485,6 +485,9 @@ export const BatchSchemas: FormSchema[] = [
     componentProps: {
       accept: ['.xlsx'],
       api: uploadApi,
+      uploadParams: {
+        storage_mode: '1',
+      },
     },
   },
 ];

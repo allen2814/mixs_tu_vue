@@ -1,7 +1,10 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import dayjs from 'dayjs';
-import { h } from 'vue';
+import { h, reactive } from 'vue';
 import { Tag } from 'ant-design-vue';
+import { listAlbums } from '@/api/album/album';
+import { debounce } from 'lodash-es';
+import { listUser } from '@/api/user/user';
 
 export const columns: BasicColumn[] = [
   {
@@ -51,7 +54,85 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    title: '开通方式',
+    dataIndex: 'recharge_type',
+    customRender: ({ value }) => {
+      const text = {
+        1: '微信',
+        2: '微信扫码',
+        3: '支付宝',
+        4: '苹果内购',
+        5: '虚拟赠送',
+      };
+      const color = {
+        1: 'green',
+        2: 'red',
+        3: 'blue',
+        4: 'purple',
+        5: 'orange',
+      };
+      return h(Tag, { color: color[value] }, () => text[value]);
+    },
+  },
+  {
     dataIndex: 'updated_at',
     title: '更新时间',
+  },
+];
+
+export const searchSchemas: FormSchema[] = [
+  {
+    field: 'user_id',
+    label: '用户',
+    component: 'ApiSelect',
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: listUser,
+        resultField: 'items',
+        labelField: 'lable',
+        valueField: 'user_id',
+        showSearch: true,
+        params: search,
+        immediate: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'recharge_type',
+    label: '开通方式',
+    component: 'Select',
+    componentProps: () => {
+      return {
+        options: [
+          {
+            label: '微信',
+            value: 1,
+          },
+          {
+            label: '微信扫码',
+            value: 2,
+          },
+          {
+            label: '支付宝',
+            value: 3,
+          },
+          {
+            label: '苹果内购',
+            value: 4,
+          },
+          {
+            label: '虚拟赠送',
+            value: 5,
+          },
+        ],
+      };
+    },
   },
 ];
