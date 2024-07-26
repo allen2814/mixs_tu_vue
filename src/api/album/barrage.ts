@@ -30,3 +30,13 @@ export function changeStatus(id: number, status: number) {
     data: { id, status },
   });
 }
+
+/**
+ * 批量添加弹幕
+ */
+export function batchAdd(params: any) {
+  return defHttp.post({
+    url: '/album/barrage/batch/add',
+    data: params,
+  });
+}

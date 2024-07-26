@@ -378,7 +378,7 @@ export const searchSchemas: FormSchema[] = [
     },
   },
   {
-    field: 'is_fake',
+    field: 'type_id',
     label: '评论来源',
     component: 'Select',
     componentProps: () => {
@@ -386,11 +386,11 @@ export const searchSchemas: FormSchema[] = [
         options: [
           {
             label: '真实',
-            value: 0,
+            value: 1,
           },
           {
             label: '虚拟',
-            value: 1,
+            value: 2,
           },
         ],
       };

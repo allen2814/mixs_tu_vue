@@ -2,12 +2,11 @@
   <div class="p-2">
     <BasicTable @register="registerTable">
       <template #toolbar>
-        <a-button
-          type="primary"
-          @click="handleCreate"
-          v-auth="['album:barrage:save']"
-          v-if="albumId"
+        <!--        <a-button type="primary" @click="handleCreate" v-auth="['album:barrage:save']"
           >新增弹幕</a-button
+        >-->
+        <a-button type="warning" @click="handleBatch" v-auth="['album:barrage:batch:save']"
+          >批量新增</a-button
         >
       </template>
       <template #bodyCell="{ column, record }">
@@ -46,6 +45,7 @@
       </template>
     </BasicTable>
     <BarrageModal @register="registerModal" @success="handleSuccess" />
+    <BarrageBatchModal @register="registerBatchModal" @success="handleSuccess" />
   </div>
 </template>
 
@@ -59,10 +59,12 @@
   import { deleteBarrage, getBarrageList } from '@/api/album/barrage';
   import BarrageModal from '@/views/album/barrage/components/BarrageModal.vue';
   import { searchSchemas } from '@/views/album/comment/data';
+  import BarrageBatchModal from '@/views/album/barrage/components/BarrageBatchModal.vue';
 
   const albumId = ref();
 
   const [registerModal, { openModal }] = useModal();
+  const [registerBatchModal, { openModal: openBatchModal }] = useModal();
 
   const [registerTable, { reload, deleteTableDataRecord }] = useTable({
     title: '弹幕列表',
@@ -88,7 +90,7 @@
     formConfig: {
       labelWidth: 120,
       baseColProps: {
-        span: 8,
+        span: 6,
       },
       schemas: searchSchemas,
     },
@@ -112,27 +114,11 @@
     });
   }
 
-  function handleAudio(id) {
-    search.album_id = id;
-    albumId.value = id;
-    reload();
-  }
-
   function handleSuccess() {
     reload();
   }
-</script>
 
-<style lang="less">
-  .active:after {
-    --tw-bg-opacity: 1;
-    background-color: rgba(64, 128, 255, var(--tw-bg-opacity));
-    display: block;
-    height: 100%;
-    position: absolute;
-    right: 0px;
-    top: 0px;
-    width: 3px;
-    content: '';
+  function handleBatch() {
+    openBatchModal(true);
   }
-</style>
+</script>

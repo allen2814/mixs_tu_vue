@@ -291,7 +291,6 @@
     const fileList: string[] = [];
 
     for (const item of fileListRef.value) {
-      console.log(item);
       const { status, response } = item;
       if (status === UploadResultStatus.SUCCESS && response) {
         fileList.push(attachUrl(response.url, storageModeEnum[response.storage_mode + 's']));

@@ -1,6 +1,6 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Switch } from 'ant-design-vue';
+import { Badge, Switch } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/album/barrage';
 
@@ -68,6 +68,16 @@ export const columns: BasicColumn[] = [
     dataIndex: 'created_at',
     title: '时间',
     width: 170,
+  },
+  {
+    dataIndex: 'type_id',
+    title: '来源',
+    width: 100,
+    customRender: ({ value }) => {
+      const color = value === 2 ? 'red' : 'green';
+      const texts = value === 2 ? '虚拟' : '真实';
+      return h(Badge, { color: color, text: texts });
+    },
   },
 ];
 

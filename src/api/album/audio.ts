@@ -64,3 +64,12 @@ export function addAudio(params: any) {
     params,
   });
 }
+
+/**
+ * 获取音频秒数
+ */
+export function getDuration(id: any) {
+  return defHttp.get({
+    url: '/album/audio/duration/' + id,
+  });
+}
