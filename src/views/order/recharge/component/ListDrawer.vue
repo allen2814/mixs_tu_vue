@@ -35,7 +35,6 @@
   const searchParams = ref({
     user_id: '',
     status: 1,
-    charge_type: 2,
   });
   const [registerDrawer] = useDrawerInner((e) => {
     searchParams.value.user_id = e.user_id;
