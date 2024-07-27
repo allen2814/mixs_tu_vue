@@ -52,6 +52,7 @@
     searchInfo: {
       // 是否显示用户月票
       showYp: true,
+      showCoupon: true,
     },
     defSort: {
       orderBy: 'user_id',
