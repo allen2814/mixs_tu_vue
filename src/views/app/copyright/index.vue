@@ -49,7 +49,7 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
-  import { list } from '@/api/app/copyright';
+  import { list, remove } from '@/api/app/copyright';
   import { columns } from '@/views/app/copyright/data';
   import Icon from '@/components/Icon/Icon.vue';
   import { downloadByUrl } from '@/utils/file/download';
@@ -97,5 +97,8 @@
       record,
     });
   }
-  function handleDelete(record) {}
+  async function handleDelete(record) {
+    await remove(record.build_number);
+    reload();
+  }
 </script>
