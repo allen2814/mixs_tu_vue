@@ -47,6 +47,9 @@
         defaultValue: nestVersion,
         component: 'Input',
         label: '版本号',
+        componentProps: {
+          disabled: false,
+        },
         rules: [
           {
             required: true,

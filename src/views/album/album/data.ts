@@ -3,6 +3,7 @@ import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/album/album';
+import { listSort } from '@/api/album/sort';
 
 export const columns: BasicColumn[] = [
   {
@@ -112,5 +113,15 @@ export const searchSchemas: FormSchema[] = [
     field: 'keyword',
     label: '搜索词',
     component: 'Input',
+  },
+  {
+    field: 'album_sort_id',
+    label: '剧集分类',
+    component: 'ApiTreeSelect',
+    componentProps: {
+      api: listSort,
+      labelField: 'name',
+      valueField: 'id',
+    },
   },
 ];
