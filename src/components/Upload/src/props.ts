@@ -101,6 +101,11 @@ export const basicProps = {
     type: String as PropType<string>,
     default: 'upload',
   },
+  //是否更改文件名
+  changeName: {
+    type: Boolean as PropType<boolean>,
+    default: true,
+  },
   // support xxx.xxx.xx
   resultField: propTypes.string.def(''),
 };

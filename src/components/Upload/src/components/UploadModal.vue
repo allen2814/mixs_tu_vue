@@ -195,11 +195,17 @@
         const progress = (p, _checkpoint) => {
           // p Object的上传进度。
           // _checkpoint 分片上传的断点信息。
-          item.percent = p * 100;
+          //p * 100取整数
+          item.percent = Math.floor(p * 100);
         };
         const client = new OSS(options);
         try {
-          const filename = item.uuid + '.' + item.file.name.split('.')[1];
+          let filename = '';
+          if (props.changeName) {
+            filename = item.uuid + '.' + item.file.name.split('.')[1];
+          } else {
+            filename = item.file.name;
+          }
           const result = await client.multipartUpload(props.path + filename, item.file, {
             progress,
           });

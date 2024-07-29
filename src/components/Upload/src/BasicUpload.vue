@@ -27,8 +27,6 @@
     <UploadModal
       v-bind="bindValue"
       :previewFileList="fileList"
-      :fileListOpenDrag="fileListOpenDrag"
-      :fileListDragOptions="fileListDragOptions"
       @register="registerUploadModal"
       @change="handleChange"
       @delete="handleDelete"
@@ -65,7 +63,7 @@
 
   const props = defineProps(uploadContainerProps);
 
-  const emit = defineEmits(['change', 'delete', 'preview-delete', 'update:value']);
+  const emit = defineEmits(['change', 'delete', 'preview-delete', 'update:value', 'upload']);
 
   const attrs = useAttrs();
   const { t } = useI18n();
@@ -162,5 +160,8 @@
 
   function handlePreviewDelete(url: string) {
     emit('preview-delete', url);
+  }
+  function handleUpload(file: File) {
+    emit('upload', file);
   }
 </script>
