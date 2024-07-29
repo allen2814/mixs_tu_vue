@@ -1,8 +1,11 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
-import { h } from 'vue';
+import { h, reactive } from 'vue';
 import { Badge, Switch } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/album/barrage';
+import { listAlbums } from '@/api/album/album';
+import { debounce } from 'lodash-es';
+import { listUser } from '@/api/user/user';
 
 export const columns: BasicColumn[] = [
   {
@@ -131,5 +134,73 @@ export const schema: FormSchema[] = [
     label: 'ID',
     component: 'InputNumber',
     show: false,
+  },
+];
+
+export const searchSchemas: FormSchema[] = [
+  {
+    field: 'album_id',
+    label: '剧集',
+    component: 'ApiSelect',
+    componentProps: () => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        immediate: true,
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'user_id',
+    label: '用户',
+    component: 'ApiSelect',
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: listUser,
+        resultField: 'items',
+        labelField: 'lable',
+        valueField: 'user_id',
+        showSearch: true,
+        params: search,
+        immediate: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'type_id',
+    label: '评论来源',
+    component: 'Select',
+    componentProps: () => {
+      return {
+        options: [
+          {
+            label: '真实',
+            value: 1,
+          },
+          {
+            label: '虚拟',
+            value: 2,
+          },
+        ],
+      };
+    },
   },
 ];

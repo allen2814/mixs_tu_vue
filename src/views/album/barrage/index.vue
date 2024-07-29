@@ -55,10 +55,9 @@
   import { ref } from 'vue';
   import { Avatar } from 'ant-design-vue';
   import { useModal } from '@/components/Modal';
-  import { columns } from '@/views/album/barrage/data';
+  import { columns, searchSchemas } from '@/views/album/barrage/data';
   import { deleteBarrage, getBarrageList } from '@/api/album/barrage';
   import BarrageModal from '@/views/album/barrage/components/BarrageModal.vue';
-  import { searchSchemas } from '@/views/album/comment/data';
   import BarrageBatchModal from '@/views/album/barrage/components/BarrageBatchModal.vue';
 
   const albumId = ref();
