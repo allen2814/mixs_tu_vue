@@ -51,7 +51,7 @@
   const searchInfo = {
     flag: 0,
   };
-  const [registerTable, { reload }] = useTable({
+  const [registerTable, { reload, setColumns }] = useTable({
     title: '用户列表',
     showTableSetting: true,
     columns,
@@ -71,7 +71,7 @@
     formConfig: {
       labelWidth: 120,
       baseColProps: {
-        span: 8,
+        span: 6,
       },
       schemas: searchSchemas,
     },
@@ -79,6 +79,12 @@
 
   function tabChange(key) {
     searchInfo.flag = key;
+    if (key === 1) {
+      columns[4].title = '过期天数';
+    } else {
+      columns[4].title = '剩余天数';
+    }
+    setColumns(columns);
     reload();
   }
 </script>

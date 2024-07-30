@@ -2,7 +2,6 @@ import { BasicColumn, FormSchema } from '@/components/Table';
 import dayjs from 'dayjs';
 import { h, reactive } from 'vue';
 import { Tag } from 'ant-design-vue';
-import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
 
@@ -59,14 +58,12 @@ export const columns: BasicColumn[] = [
     customRender: ({ value }) => {
       const text = {
         1: '微信',
-        2: '微信扫码',
         3: '支付宝',
         4: '苹果内购',
         5: '虚拟赠送',
       };
       const color = {
         1: 'green',
-        2: 'red',
         3: 'blue',
         4: 'purple',
         5: 'orange',
@@ -116,10 +113,6 @@ export const searchSchemas: FormSchema[] = [
             value: 1,
           },
           {
-            label: '微信扫码',
-            value: 2,
-          },
-          {
             label: '支付宝',
             value: 3,
           },
@@ -130,6 +123,25 @@ export const searchSchemas: FormSchema[] = [
           {
             label: '虚拟赠送',
             value: 5,
+          },
+        ],
+      };
+    },
+  },
+  {
+    label: '开通类型',
+    field: 'type',
+    component: 'Select',
+    componentProps: () => {
+      return {
+        options: [
+          {
+            label: '真实',
+            value: 1,
+          },
+          {
+            label: '虚拟',
+            value: 2,
           },
         ],
       };
