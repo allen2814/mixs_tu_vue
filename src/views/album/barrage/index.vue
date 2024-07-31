@@ -11,7 +11,7 @@
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user'">
-          <div class="flex flex-col items-center">
+          <div class="flex flex-col items-center" v-if="record.user_avatar">
             <Avatar :src="record.user_avatar" />
             <span>{{ record.user_name }}</span>
           </div>
