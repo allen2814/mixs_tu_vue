@@ -20,12 +20,14 @@
 
   onMounted(async () => {
     const data = await echarts();
-    setOptions({
+    // @ts-ignore
+    await setOptions({
       title: {
         text: '连续包月数据',
       },
       tooltip: {
         trigger: 'axis',
+        valueFormatter: (value) => value,
       },
       legend: {
         data: ['当日预计流水', '当日实际流水', '当日实际毛利'],
