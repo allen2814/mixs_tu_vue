@@ -186,6 +186,9 @@ export const schemas: FormSchema[] = [
     component: 'CropperAvatar',
     componentProps: {
       uploadApi: uploadImgApi,
+      uploadParams: {
+        storage_mode: 2,
+      },
       width: 100,
       showBtn: false,
     },

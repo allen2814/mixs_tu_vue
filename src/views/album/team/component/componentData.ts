@@ -44,6 +44,9 @@ export const schemas: FormSchema[] = [
       uploadApi: uploadImgApi,
       width: 100,
       showBtn: false,
+      uploadParams: {
+        storage_mode: 2,
+      },
     },
   },
   {

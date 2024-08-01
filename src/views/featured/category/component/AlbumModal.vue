@@ -95,9 +95,9 @@
         componentProps: {
           maxSize: 10,
           api: uploadImgApi,
-          // uploadParams: {
-          //   storage_mode: 2,
-          // },
+          uploadParams: {
+            storage_mode: 2,
+          },
           name: 'image',
           maxNumber: 1,
           multiple: false,
