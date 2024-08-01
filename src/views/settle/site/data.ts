@@ -10,11 +10,11 @@ export const columns: BasicColumn[] = [
     title: '剧集',
   },
   {
-    dataIndex: 'date',
+    dataIndex: 'statement_date',
     title: '日期',
   },
   {
-    dataIndex: 'a',
+    dataIndex: 'statement_income',
     title: '金额',
   },
   {
@@ -48,7 +48,7 @@ export const searchSchemas: FormSchema[] = [
     },
   },
   {
-    field: 'date',
+    field: 'statement_date',
     label: '日期',
     component: 'RangePicker',
     componentProps: {
@@ -63,27 +63,27 @@ export const surplusColumns: BasicColumn[] = [
     title: '用户',
   },
   {
-    dataIndex: 'date',
+    dataIndex: 'statement_date',
     title: '日期',
   },
   {
-    dataIndex: 'a',
+    dataIndex: 'distributable_income',
     title: '用户月可分配收益',
   },
   {
-    dataIndex: 'b',
+    dataIndex: 'distributed_income',
     title: '用户月已分配收益',
   },
   {
-    dataIndex: 'c',
+    dataIndex: 'balance',
     title: '平台结余',
   },
   {
-    dataIndex: 'd',
+    dataIndex: 'total_income',
     title: '平台分成收入',
   },
   {
-    dataIndex: 'e',
+    dataIndex: 'balance_income',
     title: '平台总收入',
   },
 ];
@@ -113,7 +113,7 @@ export const surplusSearchSchemas: FormSchema[] = [
     },
   },
   {
-    field: 'date',
+    field: 'statement_date',
     label: '日期',
     component: 'RangePicker',
     componentProps: {
@@ -124,11 +124,11 @@ export const surplusSearchSchemas: FormSchema[] = [
 
 export const earningsColumns: BasicColumn[] = [
   {
-    dataIndex: 'date',
+    dataIndex: 'statement_date',
     title: '日期',
   },
   {
-    dataIndex: 'a',
+    dataIndex: 'income',
     title: '当月总收益',
   },
   {
@@ -139,7 +139,7 @@ export const earningsColumns: BasicColumn[] = [
 
 export const earningsSearchSchemas: FormSchema[] = [
   {
-    field: 'date',
+    field: 'statement_date',
     label: '日期',
     component: 'RangePicker',
     componentProps: {

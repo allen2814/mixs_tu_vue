@@ -16,35 +16,35 @@ export const columns: BasicColumn[] = [
     title: '用户',
   },
   {
-    dataIndex: 'date',
+    dataIndex: 'statement_date',
     title: '日期',
   },
   {
-    dataIndex: 'a',
+    dataIndex: 'total_amount',
     title: '当月总计有效播放',
   },
   {
-    dataIndex: 'b',
+    dataIndex: 'amount',
     title: '用户有效播放',
   },
   {
-    dataIndex: 'c',
+    dataIndex: 'distributable_income',
     title: '用户当月可分配收益',
   },
   {
-    dataIndex: 'd',
+    dataIndex: 'total_income',
     title: '剧集分成前收入',
   },
   {
-    dataIndex: 'e',
+    dataIndex: 'ratio',
     title: '剧集分成比例',
   },
   {
-    dataIndex: 'f',
+    dataIndex: 'album_income',
     title: '剧集收入',
   },
   {
-    dataIndex: 'g',
+    dataIndex: 'platform_income',
     title: '平台收入',
   },
   {

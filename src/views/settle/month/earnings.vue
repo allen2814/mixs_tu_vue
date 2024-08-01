@@ -1,23 +1,68 @@
 <template>
   <div class="p-2">
-    <BasicTable @register="registerTable" />
+    <BasicTable @register="registerTable">
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'user'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+            </div>
+            <div>
+              <a>
+                <span class="text-gray-400">昵称: </span>
+                <span class="whitespace-pre-wrap">{{ record.user.nickname }} </span>
+              </a>
+            </div>
+          </div>
+        </template>
+        <template v-if="column.key === 'order'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">订单号: </span>
+              <span class="whitespace-pre-wrap">{{ record.recharge.sn }}</span>
+            </div>
+            <div>
+              <a>
+                <span class="text-gray-400">支付方式: </span>
+                <span class="whitespace-pre-wrap">{{ payText[record.recharge.pay_type] }} </span>
+              </a>
+            </div>
+          </div>
+        </template>
+      </template>
+    </BasicTable>
   </div>
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/settle/month/data';
+  import { incomeList } from '@/api/settle/earnings';
+
+  const payText = {
+    1: '微信',
+    2: '微信扫码',
+    3: '支付宝',
+    4: '苹果内购',
+  };
 
   const [registerTable] = useTable({
     title: '收益分配列表',
     showTableSetting: false,
     columns,
     useSearchForm: true,
+    api: incomeList,
+    rowKey: 'statement_month_income_id',
     formConfig: {
       labelWidth: 120,
       schemas: searchSchemas,
       baseColProps: {
         span: 6,
       },
+    },
+    defSort: {
+      orderBy: 'statement_month_income_id',
+      orderType: 'desc',
     },
   });
 </script>

@@ -1,23 +1,47 @@
 <template>
   <div class="p-2">
-    <BasicTable @register="registerTable" />
+    <BasicTable @register="registerTable">
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'album'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.album_id }}</span>
+            </div>
+            <div>
+              <a>
+                <span class="text-gray-400">名称: </span>
+                <span class="whitespace-pre-wrap">{{ record.album.name }} </span>
+              </a>
+            </div>
+          </div>
+        </template>
+      </template>
+    </BasicTable>
   </div>
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
   import { indexColumns, indexSearchSchemas } from '@/views/settle/earnings/data';
+  import { incomeList } from '@/api/settle/album';
 
   const [registerTable] = useTable({
     title: '剧集月结算列表',
     showTableSetting: false,
     columns: indexColumns,
     useSearchForm: true,
+    rowKey: 'statement_album_id',
+    api: incomeList,
     formConfig: {
       labelWidth: 120,
       schemas: indexSearchSchemas,
       baseColProps: {
         span: 8,
       },
+    },
+    defSort: {
+      orderBy: 'statement_album_id',
+      orderType: 'desc',
     },
   });
 </script>

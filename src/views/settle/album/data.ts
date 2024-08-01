@@ -18,7 +18,7 @@ export const columns: BasicColumn[] = [
     title: '音频',
   },
   {
-    dataIndex: 'date',
+    dataIndex: 'statement_date',
     title: '日期',
   },
   {

@@ -13,27 +13,27 @@ export const columns: BasicColumn[] = [
     title: '订单',
   },
   {
-    dataIndex: 'a',
+    dataIndex: 'promotion_fee',
     title: '推广费',
   },
   {
-    dataIndex: 'b',
+    dataIndex: 'channel_fee',
     title: '渠道费',
   },
   {
-    dataIndex: 'c',
+    dataIndex: 'distributable_amount',
     title: '订单可分配金额',
   },
   {
-    dataIndex: 'd',
+    dataIndex: 'month',
     title: '日期',
   },
   {
-    dataIndex: 'e',
+    dataIndex: 'day_ratio',
     title: '月天数比例',
   },
   {
-    dataIndex: 'f',
+    dataIndex: 'income',
     title: '月分配收益',
   },
 ];
@@ -68,7 +68,7 @@ export const searchSchemas: FormSchema[] = [
     },
   },
   {
-    field: 'date',
+    field: 'month',
     label: '日期',
     component: 'RangePicker',
     componentProps: {
