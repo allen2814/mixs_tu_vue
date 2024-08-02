@@ -4,6 +4,12 @@ import { computeFileMD5 } from '@/utils/helper/uploadHelper';
 
 export const schemas: FormSchema[] = [
   {
+    field: 'build_number',
+    label: '构建号',
+    component: 'InputNumber',
+    required: true,
+  },
+  {
     field: 'version',
     label: '版本号',
     component: 'Input',

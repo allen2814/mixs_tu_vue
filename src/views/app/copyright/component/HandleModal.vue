@@ -32,6 +32,11 @@
           componentProps: {
             disabled: true,
           },
+          rules: [
+            {
+              required: true,
+            },
+          ],
         },
       ]);
       setFieldsValue({ ...e.record });
