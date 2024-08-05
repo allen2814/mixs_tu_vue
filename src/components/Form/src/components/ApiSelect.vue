@@ -3,7 +3,6 @@
     @dropdown-visible-change="handleFetch"
     v-bind="$attrs"
     @change="handleChange"
-    @search="debounceSearchFn"
     :options="getOptions"
     v-model:value="state"
   >
