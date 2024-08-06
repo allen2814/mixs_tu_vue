@@ -69,6 +69,12 @@
                 onClick: handleCv.bind(null, record),
                 color: 'warning',
               },
+              {
+                label: '制作组管理',
+                icon: 'mdi:steam',
+                auth: ['album:album:team'],
+                onClick: handleTeam.bind(null, record),
+              },
             ]"
           />
         </template>
@@ -78,6 +84,7 @@
     <AlbumModal @register="registerModal" @ok="handleSubmit" />
     <AudioDrawer @register="registerDrawer" />
     <CvModal @register="registerCvModal" />
+    <TeamModal @register="registerTeamModal" />
   </div>
 </template>
 <script setup lang="ts">
@@ -90,6 +97,7 @@
   import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
   import CvModal from '@/views/album/album/component/CvModal.vue';
+  import TeamModal from '@/views/album/album/component/TeamModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
@@ -120,6 +128,7 @@
   const [registerModal, { openModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
+  const [registerTeamModal, { openModal: openTeamModal }] = useModal();
 
   function handleEdit(record) {
     openModal(true, { isUpdate: true, record });
@@ -145,5 +154,8 @@
 
   function handleCv(record) {
     openCvModal(true, { album_id: record.album_id });
+  }
+  function handleTeam(record) {
+    openTeamModal(true, { album_id: record.album_id });
   }
 </script>

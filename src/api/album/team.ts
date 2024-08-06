@@ -23,3 +23,14 @@ export function teamDelete(id: number) {
     url: '/album/team/delete/' + id,
   });
 }
+export function teamBind(params: any) {
+  return defHttp.post({
+    url: '/album/team/bind',
+    params,
+  });
+}
+export function getTeamBind(id: number) {
+  return defHttp.get({
+    url: '/album/team/bind/' + id,
+  });
+}

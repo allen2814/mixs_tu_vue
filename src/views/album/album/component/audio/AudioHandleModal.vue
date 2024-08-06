@@ -1,5 +1,5 @@
 <template>
-  <BasicModal @register="registerModal" @ok="handleSubmit" width="30%">
+  <BasicModal @register="registerModal" @ok="handleSubmit" width="30%" :title="title">
     <BasicForm @register="registerForm">
       <template #info_url="{ model, field }">
         <BasicUpload
@@ -22,7 +22,7 @@
   import { useModalInner } from '@/components/Modal';
   import { BasicForm, useForm } from '@/components/Form';
   import { schemas } from '@/views/album/album/component/audio/data';
-  import { ref, unref } from 'vue';
+  import { computed, ref, unref } from 'vue';
   import BasicUpload from '@/components/Upload/src/BasicUpload.vue';
   import { uploadApi } from '@/api/sys/upload';
   import { addAudio, audioDuration, counts, updateAudio } from '@/api/album/audio';
@@ -32,6 +32,7 @@
   const path = ref('');
   const albumId = ref(0);
   const emit = defineEmits(['success']);
+  const title = computed(() => (isUpdate.value ? '编辑' : '新增'));
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     await resetFields();
     isUpdate.value = e.isUpdate;
