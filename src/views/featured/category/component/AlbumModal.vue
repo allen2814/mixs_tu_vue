@@ -77,6 +77,11 @@
         label: '关联音频',
         component: 'ApiSelect',
         componentProps: ({ formModel }) => {
+          if (!formModel.album_id) {
+            return {
+              options: [],
+            };
+          }
           return {
             api: getAudioList,
             params: { album_id: formModel.album_id },

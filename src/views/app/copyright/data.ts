@@ -4,6 +4,11 @@ import { h } from 'vue';
 
 export const columns: BasicColumn[] = [
   {
+    dataIndex: 'build_number',
+    title: '构建号',
+    width: 150,
+  },
+  {
     dataIndex: 'version',
     title: '版本号',
     width: 150,
