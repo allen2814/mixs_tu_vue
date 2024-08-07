@@ -20,16 +20,13 @@
   import { useModalInner } from '@/components/Modal';
   import { reactive, ref } from 'vue';
   import { createCv, cvList } from '@/api/album/album';
-  import { getcvList, getInfoList } from '@/api/album/cv';
+  import { getInfoList } from '@/api/album/cv';
   import { debounce } from 'lodash-es';
 
   const n = ref(0);
   const f = ref(1);
   const row: Recordable = {};
-  const searchAdver = reactive({
-    pageSize: '200',
-    search_key: '',
-  });
+
   const albumId = ref(0);
 
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
@@ -46,6 +43,7 @@
           row[`cv_${m}`] = e[m].cv_id;
           row[`actor_${m}`] = e[m].actor;
           row[`type_${m}`] = e[m].type_id;
+          row[`sort_${m}`] = e[m].sort_order;
         }
         setFieldsValue(row);
       }
@@ -79,7 +77,7 @@
           label: 'CV',
           required: true,
           colProps: {
-            span: 7,
+            span: 6,
           },
           componentProps: () => {
             const searchAdver = reactive({
@@ -107,7 +105,7 @@
           label: '角色',
           required: true,
           colProps: {
-            span: 7,
+            span: 6,
           },
           componentProps: {
             placeholder: '请输入角色',
@@ -119,7 +117,7 @@
           label: '类型',
           required: true,
           colProps: {
-            span: 7,
+            span: 5,
           },
           defaultValue: 1,
           componentProps: {
@@ -134,6 +132,20 @@
               },
             ],
           },
+        },
+        {
+          field: `sort_${n.value}`,
+          component: 'InputNumber',
+          label: '排序',
+          required: true,
+          helpMessage: '数值越小排序越靠前',
+          colProps: {
+            span: 4,
+          },
+          componentProps: {
+            controls: false,
+          },
+          defaultValue: n.value + 1,
         },
         {
           field: `${n.value}`,
@@ -153,7 +165,13 @@
   }
 
   function del(field) {
-    removeSchemaByField([`cv_${field}`, `actor_${field}`, `type_${field}`, `${field}`]);
+    removeSchemaByField([
+      `cv_${field}`,
+      `actor_${field}`,
+      `type_${field}`,
+      `${field}`,
+      `sort_${field}`,
+    ]);
     f.value--;
     if (f.value === 1) {
       n.value = 0;
