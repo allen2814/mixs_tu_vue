@@ -4,7 +4,7 @@
       <Row :gutter="[20, 20]">
         <Col :xl="12" :lg="24">
           <Card title="广播剧热搜">
-            <BasicTable @register="registerAlbumTable">
+            <BasicTable @register="registerAlbumTable" @edit-end="albumChange">
               <template #toolbar>
                 <a-button type="primary" @click="handleAlbumCreate" v-auth="['album:rank:save']">
                   新增
@@ -36,7 +36,7 @@
         </Col>
         <Col :xl="12" :lg="24">
           <Card title="CV热搜">
-            <BasicTable @register="registerCvTable">
+            <BasicTable @register="registerCvTable" @edit-end="cvChange">
               <template #toolbar>
                 <a-button type="primary" @click="handleCvCreate" v-auth="['album:rank:save']">
                   新增
@@ -79,7 +79,7 @@
   import { albumColumns, cvColumns } from '@/views/album/rank/data';
   import AlbumModal from '@/views/album/rank/component/AlbumModal.vue';
   import { useModal } from '@/components/Modal';
-  import { albumDel, albumList, cvDel, cvList } from '@/api/album/rank';
+  import { albumDel, albumEdit, albumList, cvDel, cvEdit, cvList } from '@/api/album/rank';
   import CvModal from '@/views/album/rank/component/CvModal.vue';
 
   const [registerAlbumTable, { reload: albumReload }] = useTable({
@@ -92,6 +92,10 @@
       redo: true,
       size: false,
     },
+    defSort: {
+      orderBy: 'sort_order',
+      orderType: 'asc',
+    },
     actionColumn: {
       title: '操作',
       dataIndex: 'action',
@@ -103,6 +107,10 @@
     pagination: false,
     rowKey: 'cv_search_hot_id',
     showTableSetting: true,
+    defSort: {
+      orderBy: 'sort_order',
+      orderType: 'asc',
+    },
     tableSetting: {
       redo: true,
       size: false,
@@ -145,6 +153,17 @@
   }
   async function handleCvDelete(record: Recordable) {
     await cvDel(record.cv_search_hot_id);
+    await cvReload();
+  }
+
+  async function albumChange(e) {
+    const id = e.record.album_search_hot_id;
+    await albumEdit(id, { [e.key]: e.value });
+    await albumReload();
+  }
+  async function cvChange(e) {
+    const id = e.record.cv_search_hot_id;
+    await cvEdit(id, { [e.key]: e.value });
     await cvReload();
   }
 </script>
