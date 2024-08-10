@@ -41,12 +41,7 @@
   import { attachUrl } from '@/utils/helper/uploadHelper';
   import { storageModeEnum } from '@/enums/uploadEnum';
   import { useMessage } from '@/hooks/web/useMessage';
-  import {
-    downloadByBase64,
-    downloadByData,
-    downloadByOnlineUrl,
-    downloadByUrl,
-  } from '@/utils/file/download';
+  import { downloadByData, downloadByOnlineUrl } from '@/utils/file/download';
   import { download } from '@/api/sys/upload';
 
   const [registerTable] = useTable({

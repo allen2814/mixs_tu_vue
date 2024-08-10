@@ -23,19 +23,13 @@
   </BasicDrawer>
 </template>
 <script lang="ts" setup>
-  import { ref, unref } from 'vue';
+  import { ref } from 'vue';
   import { BasicForm, useForm } from '/@/components/Form/index';
   import { menuSchema } from './role.data';
   import { BasicDrawer, useDrawerInner } from '/@/components/Drawer';
   import { BasicTree, TreeItem } from '@/components/Tree';
 
-  import {
-    getUserRole,
-    MenuTree,
-    roleAdd,
-    roleUpdate,
-    updateMenuPermission,
-  } from '/src/api/sys/system';
+  import { getUserRole, MenuTree, updateMenuPermission } from '/src/api/sys/system';
 
   const emit = defineEmits(['success', 'register']);
   const treeData = ref<TreeItem[]>([]);

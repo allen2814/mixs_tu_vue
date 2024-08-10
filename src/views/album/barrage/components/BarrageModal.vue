@@ -15,7 +15,6 @@
   import { BasicForm, useForm } from '@/components/Form';
   import { getAudioList } from '@/api/album/audio';
   import { computed, ref, unref } from 'vue';
-  import { saveComment, updateComment } from '@/api/album/comment';
   import { useModalInner } from '@/components/Modal';
   import BasicModal from '@/components/Modal/src/BasicModal.vue';
   import { schema } from '@/views/album/barrage/data';

@@ -17,7 +17,7 @@
   import { batchAdd } from '@/api/album/barrage';
 
   const emit = defineEmits(['success']);
-  const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
+  const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async () => {
     await resetFields();
   });
 
