@@ -14,7 +14,7 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'content',
+    field: 'alert',
     label: '内容',
     component: 'InputTextArea',
     required: true,
@@ -67,7 +67,7 @@ export const schemas: FormSchema[] = [
     field: 'divider',
   },
   {
-    field: 'page',
+    field: 'path',
     label: '跳转页面',
     component: 'Select',
     required: true,
@@ -89,7 +89,7 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'album_id',
+    field: 'work_detail_id',
     label: '剧集',
     component: 'ApiSelect',
     required: true,
@@ -114,7 +114,7 @@ export const schemas: FormSchema[] = [
       };
     },
     ifShow: ({ values }) => {
-      return values.page === 'work_detail';
+      return values.path === 'work_detail';
     },
   },
   {

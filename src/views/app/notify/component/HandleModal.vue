@@ -43,6 +43,7 @@
   import { InputSearch } from 'ant-design-vue';
   import { useMessage } from '@/hooks/web/useMessage';
   import { PopConfirmButton } from '@/components/Button';
+  import { pushMessage } from '@/api/app/notify';
 
   const loadingTip = ref<string>('');
   const openPopConfirm = ref<boolean>(false);
@@ -95,19 +96,21 @@
     openPopConfirm.value = true;
   }
 
-  function handleTest(e) {
+  async function handleTest(e) {
     try {
       const uIds = e;
       if (!uIds) {
         useMessage().createMessage.error('请输入测试用户ID');
-        scrollToField('test_uid');
+        await scrollToField('test_uid');
         return;
       }
-      const value = validateFields(['title', 'content', 'page', 'album_id']);
-
-      console.log(value, uIds);
-      //发送测试接口
+      const value = await validateFields(['title', 'alert', 'path', 'work_detail_id']);
       loadingTest.value = true;
+      //发送测试接口
+      await pushMessage(value, true);
+
+      await pushMessage(value, false);
+      useMessage().createMessage.success('推送成功');
     } finally {
       loadingTest.value = false;
     }
