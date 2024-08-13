@@ -108,7 +108,7 @@
       const value = await validateFields(['title', 'alert', 'path', 'work_detail_id']);
       loadingTest.value = true;
       await pushMessage({ ...value, uid: uIds }, true);
-      await pushMessage(value, false);
+      await pushMessage({ ...value, uid: uIds }, false);
       useMessage().createMessage.success('推送成功');
     } finally {
       loadingTest.value = false;
