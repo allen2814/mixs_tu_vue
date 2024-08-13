@@ -312,7 +312,7 @@ export const schemas: FormSchema[] = [
     component: 'RadioGroup',
     required: true,
     defaultValue: 1,
-    colProps: { span: 18 },
+    colProps: { span: 24 },
     componentProps: {
       options: [
         {
@@ -334,7 +334,6 @@ export const schemas: FormSchema[] = [
     field: 'cron.rule',
     label: '发布时间',
     component: 'DatePicker',
-    required: true,
     colProps: { span: 18 },
     componentProps: () => {
       const currentValue = dayjs().add(1, 'hour').format('HH:mm');
@@ -363,6 +362,26 @@ export const schemas: FormSchema[] = [
     ],
     ifShow: ({ values }) => {
       return values.status == 2;
+    },
+  },
+  {
+    field: 'is_download',
+    label: '可否下载',
+    component: 'RadioGroup',
+    defaultValue: 0,
+    required: true,
+    colProps: { span: 12 },
+    componentProps: {
+      options: [
+        {
+          label: '允许',
+          value: 1,
+        },
+        {
+          label: '禁止',
+          value: 0,
+        },
+      ],
     },
   },
 ];
