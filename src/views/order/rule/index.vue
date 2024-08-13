@@ -37,11 +37,20 @@
                     <Tag color="#e6b422" v-if="record.type_id == 2">包月</Tag>
                     <Tag color="#c3d825" v-else-if="record.type_id == 3">连续包月</Tag>
                     <Tag color="#ec6800" v-else-if="record.type_id == 4">包年</Tag>
+                    <span v-else-if="record.type_id == 5">
+                      <Tag color="#ec6800" v-if="record.day_type == 1">天</Tag>
+                      <Tag color="#ec6800" v-else-if="record.day_type == 2">小时</Tag>
+                      <Tag color="#ec6800" v-else-if="record.day_type == 3">分钟</Tag>
+                    </span>
                   </span>
                 </div>
                 <div>
                   <span class="text-gray-400">时长: </span>
-                  <span class="whitespace-pre-wrap">{{ record.month_time / 86400 }}天</span>
+                  <span class="whitespace-pre-wrap" v-if="record.type_id == 5">
+                    {{ record.day_time }}
+                    {{ record.day_type == 1 ? '天' : record.day_type == 2 ? '小时' : '分钟' }}
+                  </span>
+                  <span class="whitespace-pre-wrap" v-else>{{ record.month_time / 86400 }}天</span>
                 </div>
               </div>
             </div>

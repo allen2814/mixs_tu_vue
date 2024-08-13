@@ -110,6 +110,7 @@
       },
     ];
   };
+  //@ts-ignore
   const schemas: FormSchema[] = [
     {
       field: 'album.status',
