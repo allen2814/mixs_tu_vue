@@ -28,6 +28,7 @@
           @confirm="handleSubmit"
           :open="openPopConfirm"
           @click="handleValidate"
+          @cancel="openPopConfirm = false"
           >提交
         </PopConfirmButton>
       </div>
@@ -106,9 +107,7 @@
       }
       const value = await validateFields(['title', 'alert', 'path', 'work_detail_id']);
       loadingTest.value = true;
-      //发送测试接口
-      await pushMessage(value, true);
-
+      await pushMessage({ ...value, uid: uIds }, true);
       await pushMessage(value, false);
       useMessage().createMessage.success('推送成功');
     } finally {
