@@ -36,8 +36,6 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { nextTick } from 'vue';
-
   import { BasicTable, useTable, TableAction } from '/@/components/Table';
   import { getMenuList, menuDelete } from '/src/api/sys/system';
 
@@ -47,7 +45,7 @@
   import { columns, searchFormSchema } from './menu.data';
 
   const [registerDrawer, { openDrawer }] = useDrawer();
-  const [registerTable, { reload, expandAll }] = useTable({
+  const [registerTable, { reload }] = useTable({
     title: '菜单列表',
     api: getMenuList,
     columns,

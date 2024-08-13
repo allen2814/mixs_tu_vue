@@ -86,7 +86,7 @@ export const columns: BasicColumn[] = [
   {
     title: '金额',
     dataIndex: 'price_amount',
-    customRender: ({ value }) => {
+    customRender: () => {
       return '9.90';
     },
   },

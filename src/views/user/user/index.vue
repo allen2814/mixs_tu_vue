@@ -38,7 +38,6 @@
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns, searchFormSchema } from '@/views/user/user/data';
   import { deleteUser, listUser } from '@/api/user/user';
-  import { Avatar } from 'ant-design-vue';
   import HandleModal from '@/views/user/user/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
   import SaveModal from '@/views/user/user/component/SaveModal.vue';

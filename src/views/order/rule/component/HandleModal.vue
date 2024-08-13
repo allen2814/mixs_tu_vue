@@ -9,7 +9,7 @@
     <BasicForm @register="registerForm" />
   </BasicModal>
 </template>
-<script setup lang="ts">
+<script setup lang="tsx">
   import BasicModal from '@/components/Modal/src/BasicModal.vue';
   import { useModalInner } from '@/components/Modal';
   import { BasicForm, useForm } from '@/components/Form';
@@ -41,8 +41,11 @@
   async function handleSubmit() {
     try {
       const value = await validate();
+
       value.money = value.money * 100;
-      value.month_time = value.year_day;
+      if (value.type_id === 4) {
+        value.month_time = value.year_day;
+      }
       changeOkLoading(true);
       if (unref(isUpdate)) {
         await ruleUpdate(rowId.value, value);

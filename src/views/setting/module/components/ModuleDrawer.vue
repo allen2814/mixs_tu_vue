@@ -20,7 +20,7 @@
   import { save } from '@/api/setting/module';
 
   const emit = defineEmits(['success']);
-  const [registerDrawer, { setDrawerProps, closeDrawer }] = useDrawerInner((data: any) => {
+  const [registerDrawer, { setDrawerProps, closeDrawer }] = useDrawerInner(() => {
     resetFields();
   });
 

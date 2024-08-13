@@ -61,7 +61,7 @@ export const schemas: FormSchema[] = [
     rules: [
       {
         validator: async (rule, value) => {
-          if (!/^[0-9\.]{3,}$/g.test(value)) {
+          if (!/^[0-9.]{3,}$/g.test(value)) {
             return Promise.reject('版本号必须包含数字和小数点');
           }
           return Promise.resolve();

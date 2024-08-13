@@ -8,7 +8,6 @@
   import { onMounted, Ref, ref } from 'vue';
   import { useECharts } from '@/hooks/web/useECharts';
   import { Card } from 'ant-design-vue';
-  import { daily } from '@/api/dashboard/analysis';
   import { echarts } from '@/api/dashboard/month';
 
   defineProps({
