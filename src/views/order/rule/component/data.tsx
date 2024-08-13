@@ -59,7 +59,6 @@ export const schemas: FormSchema[] = [
     defaultValue: 1,
     componentProps: {
       min: 1,
-      max: 5000,
       precision: 0,
     },
     ifShow: ({ values }) => {
@@ -74,7 +73,6 @@ export const schemas: FormSchema[] = [
     component: 'InputNumber',
     componentProps: {
       min: 0,
-      max: 5000,
       precision: 0,
     },
     ifShow: ({ values }) => {
@@ -89,7 +87,6 @@ export const schemas: FormSchema[] = [
     component: 'InputNumber',
     componentProps: {
       min: 1,
-      max: 500,
       precision: 0,
       addonAfter: '天',
     },
@@ -105,7 +102,6 @@ export const schemas: FormSchema[] = [
     component: 'InputNumber',
     componentProps: {
       min: 1,
-      max: 500,
       precision: 0,
       addonAfter: '天',
     },
