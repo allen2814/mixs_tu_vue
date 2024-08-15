@@ -55,9 +55,17 @@
             </div>
             <div v-else>
               <span class="text-gray-400">时长: </span>
-              <span class="whitespace-pre-wrap" v-if="record.type_id == 5">
+              <span class="whitespace-pre-wrap" v-if="record.rule.type_id == 5">
                 {{ record.day_time }}
-                {{ record.day_type == 1 ? '天' : record.day_type == 2 ? '小时' : '分钟' }}
+                {{
+                  record.day_type == 1
+                    ? '天'
+                    : record.day_type == 2
+                      ? '小时'
+                      : record.day_type == 3
+                        ? '分钟'
+                        : '秒'
+                }}
               </span>
               <span class="whitespace-pre-wrap" v-else>{{ record.month_time / 86400 }}天</span>
             </div>
