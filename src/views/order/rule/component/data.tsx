@@ -1,5 +1,20 @@
 import { FormSchema } from '@/components/Form';
+import { FormItem, FormItemRest, Input, InputNumber, Select } from 'ant-design-vue';
 
+const options = [
+  {
+    label: '天',
+    value: 1,
+  },
+  {
+    label: '小时',
+    value: 2,
+  },
+  {
+    label: '分钟',
+    value: 3,
+  },
+];
 export const schemas: FormSchema[] = [
   {
     label: '客户端',
@@ -15,25 +30,26 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    label: '名称',
+    field: 'name',
+    component: 'Input',
+    required: true,
+  },
+  {
     label: '类型',
     field: 'type_id',
-    component: 'RadioGroup',
+    component: 'Select',
     required: true,
-    defaultValue: 1,
+    defaultValue: 5,
     componentProps: {
       options: [
         { label: '币', value: 1 },
         { label: '包月', value: 2 },
         { label: '连续包月', value: 3 },
         { label: '包年', value: 4 },
+        { label: '天', value: 5 },
       ],
     },
-  },
-  {
-    label: '名称',
-    field: 'name',
-    component: 'Input',
-    required: true,
   },
   {
     field: 'egold',
@@ -94,6 +110,46 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'day_time',
+    label: '时长',
+    required: true,
+    defaultValue: 1,
+    component: 'InputNumber',
+    fields: ['day_type'],
+    defaultValueObj: { day_type: 1 },
+    ifShow: ({ values }) => {
+      return values.type_id === 5;
+    },
+    render({ model }, { disabled }) {
+      return (
+        <FormItem name="day_time" rules={[{ required: true, message: '请输入天数' }]}>
+          <Input.Group compact>
+            <InputNumber
+              style="width: 60%"
+              defaultValue={1}
+              v-model:value={model['day_time']}
+              disabled={disabled}
+              min={1}
+              max={500}
+              precision={0}
+            />
+            <FormItemRest>
+              <Select disabled={disabled} style="width: 40%" v-model:value={model['day_type']}>
+                {options.map((item) => {
+                  return (
+                    <Select.Option key={item.value} value={item.value}>
+                      {item.label}
+                    </Select.Option>
+                  );
+                })}
+              </Select>
+            </FormItemRest>
+          </Input.Group>
+        </FormItem>
+      );
+    },
+  },
+  {
     field: 'sort_order',
     label: '排序',
     defaultValue: 1,
@@ -129,6 +185,20 @@ export const schemas: FormSchema[] = [
       options: [
         { label: '正常', value: 1 },
         { label: '隐藏', value: 2 },
+      ],
+    },
+  },
+  {
+    field: 'icon',
+    label: '标签',
+    component: 'Select',
+    defaultValue: 'http://oss-api-audio.zuidie.net/common/tuijian.webp',
+    componentProps: {
+      options: [
+        { label: '包年', value: 'http://oss-api-audio.zuidie.net/common/baonian.webp' },
+        { label: '包月', value: 'http://oss-api-audio.zuidie.net/common/baoyue.webp' },
+        { label: '试用', value: 'http://oss-api-audio.zuidie.net/common/shiyong.webp' },
+        { label: '推荐', value: 'http://oss-api-audio.zuidie.net/common/tuijian.webp' },
       ],
     },
   },
