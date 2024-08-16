@@ -403,12 +403,12 @@
     },
   ];
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
-    resetFields();
+    await resetFields();
     isUpdate.value = e.isUpdate;
     state.tags = [];
     if (unref(isUpdate)) {
       rowId.value = e.record.album_id;
-      setFieldsValue({
+      await setFieldsValue({
         ...e.record,
         series_parent: e.record.series?.parent_album_id,
         series_alias: e.record.series?.alias,
@@ -446,7 +446,12 @@
 
   function handleInputConfirm() {
     const inputValue = state.inputValue;
+    // 确保 state.tags 是一个数组
+    if (!Array.isArray(state.tags)) {
+      state.tags = [];
+    }
     let tags = state.tags;
+
     if (inputValue && tags.indexOf(inputValue) === -1) {
       tags = [...tags, inputValue];
     }
