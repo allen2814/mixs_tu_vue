@@ -29,7 +29,6 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'content',
     title: '内容',
-    ellipsis: false,
   },
   {
     dataIndex: 'sound_name',

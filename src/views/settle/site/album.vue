@@ -1,0 +1,47 @@
+<template>
+  <div class="p-2">
+    <BasicTable @register="registerTable">
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'album'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.album_id }}</span>
+            </div>
+            <div>
+              <a>
+                <span class="text-gray-400">名称: </span>
+                <span class="whitespace-pre-wrap">{{ record.album.name }} </span>
+              </a>
+            </div>
+          </div>
+        </template>
+      </template>
+    </BasicTable>
+  </div>
+</template>
+<script setup lang="ts">
+  import { BasicTable, useTable } from '@/components/Table';
+  import { columns, searchSchemas } from '@/views/settle/site/data';
+  import { siteAlbumIncomeList } from '@/api/settle/site';
+
+  const [registerTable] = useTable({
+    title: '剧集平台月收益列表',
+    showTableSetting: false,
+    columns,
+    useSearchForm: true,
+    api: siteAlbumIncomeList,
+    rowKey: 'statement_album_platform_income_id',
+    formConfig: {
+      labelWidth: 120,
+      schemas: searchSchemas,
+      baseColProps: {
+        span: 6,
+      },
+    },
+    defSort: {
+      orderBy: 'statement_album_platform_income_id',
+      orderType: 'desc',
+    },
+  });
+</script>
