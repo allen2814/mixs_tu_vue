@@ -1,49 +1,43 @@
 <template>
   <div class="p-2">
-    <BasicTable @register="registerTable">
-      <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'total_play_count'">
-          <div class="text-center" @click="handlePlayDrawer(record['album_id'])">
-            <a>{{ record['total_play_count'] }}</a>
-          </div>
-        </template>
-        <template v-if="column.key === 'total_follow_count'">
-          <div class="text-center" @click="handleSubDrawer(record['album_id'])">
-            <a>{{ record['total_follow_count'] }}</a>
-          </div>
-        </template>
+    <Card :tab-list="tabList" :active-tab-key="activeKey" @tab-change="handleTabChange">
+      <template #customTab="item">
+        <span>
+          {{ item.tab }}
+        </span>
       </template>
-    </BasicTable>
-    <PlayListDrawer @register="registerPlayDrawer" />
-    <SubListDrawer @register="registerSubDrawer" />
+      <component :is="component[activeKey]" />
+    </Card>
   </div>
 </template>
+
 <script setup lang="ts">
-  import { BasicTable, useTable } from '@/components/Table';
-  import { columns } from '@/views/user/history/data';
-  import { listAlbums } from '@/api/user/history';
-  import { useDrawer } from '@/components/Drawer';
-  import PlayListDrawer from '@/views/user/history/component/PlayListDrawer.vue';
-  import SubListDrawer from '@/views/user/history/component/SubListDrawer.vue';
+  import { Card } from 'ant-design-vue';
+  import { ref } from 'vue';
+  import Album from '@/views/user/history/Album.vue';
+  import List from '@/views/user/history/List.vue';
 
-  const [registerTable] = useTable({
-    title: '收听记录',
-    columns,
-    api: listAlbums,
-    defSort: {
-      groupAlbum: true,
+  const activeKey = ref('album');
+  const component = {
+    album: Album,
+    list: List,
+  };
+  const tabList = [
+    {
+      tab: '收听剧集',
+      key: 'album',
+      icon: 'fa6-brands:alipay',
     },
-    showTableSetting: true,
-    tableSetting: {},
-  });
+    {
+      tab: '收听列表',
+      key: 'list',
+      icon: 'ant-design:apple-filled',
+    },
+  ];
 
-  const [registerPlayDrawer, { openDrawer: openPlayDrawer }] = useDrawer();
-  const [registerSubDrawer, { openDrawer: openSubDrawer }] = useDrawer();
-
-  function handlePlayDrawer(albumId) {
-    openPlayDrawer(true, { album_id: albumId });
-  }
-  function handleSubDrawer(albumId) {
-    openSubDrawer(true, { album_id: albumId });
+  function handleTabChange(e) {
+    activeKey.value = e;
   }
 </script>
+
+<style scoped lang="less"></style>
