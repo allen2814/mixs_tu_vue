@@ -12,8 +12,7 @@ export const playSchemas: BasicColumn[] = [
   },
   {
     title: '音频',
-    dataIndex: ['sound', 'full_name'],
-    ellipsis: false,
+    dataIndex: 'sound',
   },
   {
     title: '播放时长',
