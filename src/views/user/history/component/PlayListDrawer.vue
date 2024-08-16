@@ -7,6 +7,7 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+              <Icon icon="tdesign:user-vip" color="#ffd900" size="20" v-show="record.user_is_vip" />
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
@@ -15,6 +16,19 @@
             <div>
               <span class="text-gray-400">昵称: </span>
               <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'sound'">
+          <div class="text-center">
+            <div>
+              <span class="whitespace-pre-wrap">{{ record.sound.full_name }}</span>
+              <Icon
+                icon="icon-park-outline:vip-one"
+                color="#ea5506"
+                size="25"
+                v-show="record.sound_is_vip"
+              />
             </div>
           </div>
         </template>
@@ -30,6 +44,7 @@
   import { playSchemas } from '@/views/user/history/component/componentData';
   import { albumHistory } from '@/api/user/history';
   import { nextTick, reactive } from 'vue';
+  import Icon from '@/components/Icon/Icon.vue';
 
   const searchInfo = reactive({
     album_id: 0,
@@ -44,6 +59,7 @@
     columns: playSchemas,
     api: albumHistory,
     immediate: false,
+    showTableSetting: true,
     searchInfo,
     defSort: {
       orderBy: 'id',
