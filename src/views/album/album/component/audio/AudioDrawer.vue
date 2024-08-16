@@ -60,17 +60,22 @@
   const searchInfo = reactive({
     album_id: 0,
   });
-  const audioData = ref([]);
+  //const audioData = ref([]);
   const [registerDrawer] = useDrawerInner(async (e) => {
     albumId.value = e.album_id;
     searchInfo.album_id = e.album_id;
-    audioData.value = await getAudioList(searchInfo);
-    nextTick(() => {
-      loading.value = false;
+    //audioData.value = await getAudioList(searchInfo);
+    await nextTick(() => {
+      reload().then(() => {
+        loading.value = false;
+      });
     });
   });
   const [registerTable, { reload }] = useTable({
-    dataSource: audioData.value,
+    //dataSource: audioData.value,
+    api: getAudioList,
+    searchInfo: searchInfo,
+    immediate: false,
     columns,
     defSort: {
       orderBy: ['sort_order', 'album_sound_id'],
