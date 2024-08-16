@@ -6,11 +6,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'album_name',
   },
   {
-    title: '总播放数',
+    title: '总播放用户',
     dataIndex: 'total_play_count',
   },
   {
-    title: '总追剧数',
+    title: '总追剧用户',
     dataIndex: 'total_follow_count',
   },
 ];
