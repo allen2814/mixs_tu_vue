@@ -1,0 +1,22 @@
+import { defHttp } from '@/utils/http/axios';
+
+export function listAlbums(params = {}) {
+  return defHttp.get({
+    url: '/user/history/album',
+    params,
+  });
+}
+
+export function albumHistory(params = {}) {
+  return defHttp.get({
+    url: `/user/history/album/list`,
+    params,
+  });
+}
+
+export function subscribeAlbum(params = {}) {
+  return defHttp.get({
+    url: `/user/history/sub/list`,
+    params,
+  });
+}
