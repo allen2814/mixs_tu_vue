@@ -1,0 +1,55 @@
+<template>
+  <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="剧集播放列表" width="55%">
+    <BasicTable @register="registerTable">
+      <template #bodyCell="{ record, column }">
+        <template v-if="column.key === 'user_info'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+            </div>
+            <div>
+              <span class="text-gray-400">手机号: </span>
+              <span class="whitespace-pre-wrap">{{ record.user.name }} </span>
+            </div>
+            <div>
+              <span class="text-gray-400">昵称: </span>
+              <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
+            </div>
+          </div>
+        </template>
+      </template>
+    </BasicTable>
+  </BasicDrawer>
+</template>
+
+<script setup lang="ts">
+  import BasicDrawer from '@/components/Drawer/src/BasicDrawer.vue';
+  import { BasicTable, useTable } from '@/components/Table';
+  import { useDrawerInner } from '@/components/Drawer';
+  import { playSchemas } from '@/views/user/history/component/componentData';
+  import { albumHistory } from '@/api/user/history';
+  import { nextTick, reactive } from 'vue';
+
+  const searchInfo = reactive({
+    album_id: 0,
+  });
+  const [registerDrawer] = useDrawerInner((e) => {
+    searchInfo.album_id = e.album_id;
+    nextTick(() => {
+      reload();
+    });
+  });
+  const [registerTable, { reload }] = useTable({
+    columns: playSchemas,
+    api: albumHistory,
+    immediate: false,
+    searchInfo,
+    defSort: {
+      orderBy: 'id',
+      orderType: 'desc',
+    },
+  });
+</script>
+
+<style scoped lang="less"></style>

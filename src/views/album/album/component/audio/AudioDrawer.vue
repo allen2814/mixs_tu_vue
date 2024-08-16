@@ -15,7 +15,7 @@
           <TableImg :imgList="[record.info.cover]" />
         </template>
         <template v-else-if="column.key === 'info-url'">
-          <audio :src="record.info.url" controls class="w-full"></audio>
+          <audio :src="record.info.url" controls="true" class="w-full"></audio>
         </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
@@ -60,29 +60,35 @@
   const searchInfo = reactive({
     album_id: 0,
   });
-  const [registerDrawer] = useDrawerInner((e) => {
+  //const audioData = ref([]);
+  const [registerDrawer] = useDrawerInner(async (e) => {
     albumId.value = e.album_id;
     searchInfo.album_id = e.album_id;
-    nextTick(() => {
+    //audioData.value = await getAudioList(searchInfo);
+    await nextTick(() => {
       reload().then(() => {
         loading.value = false;
       });
     });
   });
   const [registerTable, { reload }] = useTable({
-    immediate: false,
+    //dataSource: audioData.value,
     api: getAudioList,
+    searchInfo: searchInfo,
+    immediate: false,
     columns,
     defSort: {
       orderBy: ['sort_order', 'album_sound_id'],
     },
-    searchInfo,
     actionColumn: {
       fixed: 'right',
       title: '操作',
       dataIndex: 'action',
     },
     showTableSetting: true,
+    // customRow: (record, index) => {
+    //   return tableRowDragSort(record, index, audioData.value, () => {});
+    // },
   });
   const [registerModal, { openModal }] = useModal();
 
@@ -102,5 +108,76 @@
 
   function handleSuccess() {
     reload();
+  }
+
+  const sourceObj = ref({});
+  const targetObj = ref({});
+  let sourceIndex;
+  let targetIndex;
+  function tableRowDragSort(record, index, tableList, callback) {
+    const style = {
+      cursor: 'pointer',
+    };
+    // 鼠标移入
+    const onMouseenter = (event) => {
+      // 兼容IE
+      const ev = event || window.event;
+      if ('target' in ev) {
+        ev.target.draggable = true;
+      }
+    };
+    // 开始拖拽
+    const onDragstart = (event) => {
+      const ev = event || window.event;
+      if ('stopPropagation' in ev) {
+        ev.stopPropagation();
+      }
+      // 得到源目标数据
+      sourceObj.value = record;
+      sourceIndex = index;
+    };
+    // 拖动元素经过的元素
+    const onDragover = (event) => {
+      const ev = event || window.event;
+      ev.preventDefault();
+      ev.dataTransfer.dropEffect = 'move';
+      ev.dataTransfer.effectAllowed = 'move';
+      targetIndex = index;
+    };
+    // 拖动到达目标元素
+    const onDragenter = (event) => {
+      const ev = event || window.event;
+      ev.preventDefault();
+      const list = document.getElementsByClassName('ant-table-row');
+      const node = document.getElementsByClassName('target');
+      if (node.length) {
+        node[0].classList.remove('target');
+      }
+      list[index].classList.add('target');
+    };
+    // 鼠标松开
+    const onDrop = (event) => {
+      const ev = event || window.event;
+      ev.stopPropagation();
+      // 得到目标数据
+      targetObj.value = record;
+      targetIndex = index;
+      const node = document.getElementsByClassName('target');
+      if (node.length) {
+        node[0].classList.remove('target');
+      }
+      if (targetIndex === sourceIndex) return;
+      tableList.splice(sourceIndex, 1);
+      tableList.splice(targetIndex, 0, sourceObj.value);
+      callback();
+    };
+    return {
+      style,
+      onMouseenter,
+      onDragstart,
+      onDragover,
+      onDrop,
+      onDragenter,
+    };
   }
 </script>
