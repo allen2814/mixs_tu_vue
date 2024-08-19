@@ -4,7 +4,6 @@ export const playSchemas: BasicColumn[] = [
   {
     title: '剧集',
     dataIndex: 'album_name',
-    ellipsis: false,
   },
   {
     title: '用户',
@@ -65,3 +64,26 @@ function formatSecondsToHMS(seconds) {
     return `${hours}时${minutes}分${secs}秒`; // 显示小时、分钟和秒数
   }
 }
+
+export const userSchemas: BasicColumn[] = [
+  {
+    title: '剧集',
+    dataIndex: 'album_name',
+  },
+  {
+    title: '用户',
+    dataIndex: 'user_info',
+  },
+  {
+    title: '收听音频',
+    dataIndex: 'sound_count',
+  },
+  {
+    title: '总播放时长',
+    dataIndex: 'position_sum',
+    customRender: ({ value }) => {
+      //将秒数转为时分秒显示
+      return formatSecondsToHMS(value);
+    },
+  },
+];
