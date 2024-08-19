@@ -31,6 +31,14 @@
           </div>
         </div>
       </template>
+      <template v-else-if="column.key === 'album_name'">
+        <div class="text-center">
+          <div>
+            <span class="whitespace-pre-wrap">{{ record.album_name }}</span>
+            <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.album_is_vip" />
+          </div>
+        </div>
+      </template>
     </template>
   </BasicTable>
 </template>

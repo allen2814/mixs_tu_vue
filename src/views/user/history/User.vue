@@ -20,7 +20,7 @@
           </div>
         </template>
         <template v-else-if="column.key === 'total_play_count'">
-          <div class="text-center" @click="handlePlayDrawer(record['user_id'])">
+          <div class="text-center" @click="handlePlayDrawer(record)">
             <a>{{ record['total_play_count'] }}</a>
           </div>
         </template>
@@ -31,7 +31,7 @@
         </template>
       </template>
     </BasicTable>
-    <PlayListDrawer @register="registerPlayDrawer" />
+    <AlbumListDrawer @register="registerPlayDrawer" />
     <SubListDrawer @register="registerSubDrawer" />
   </div>
 </template>
@@ -40,9 +40,9 @@
   import { userColumns } from '@/views/user/history/data';
   import { listUsers } from '@/api/user/history';
   import { useDrawer } from '@/components/Drawer';
-  import PlayListDrawer from '@/views/user/history/component/PlayListDrawer.vue';
   import SubListDrawer from '@/views/user/history/component/SubListDrawer.vue';
   import Icon from '@/components/Icon/Icon.vue';
+  import AlbumListDrawer from '@/views/user/history/component/AlbumListDrawer.vue';
 
   const [registerTable] = useTable({
     columns: userColumns,
@@ -57,8 +57,15 @@
   const [registerPlayDrawer, { openDrawer: openPlayDrawer }] = useDrawer();
   const [registerSubDrawer, { openDrawer: openSubDrawer }] = useDrawer();
 
-  function handlePlayDrawer(userId) {
-    openPlayDrawer(true, { user_id: userId });
+  function handlePlayDrawer(record) {
+    openPlayDrawer(true, {
+      user: {
+        user_id: record.user_id,
+        user_is_vip: record.user_is_vip,
+        user_name: record.user.name,
+        nickname: record.user.info.nickname,
+      },
+    });
   }
   function handleSubDrawer(userId) {
     openSubDrawer(true, { user_id: userId });
