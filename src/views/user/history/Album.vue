@@ -39,7 +39,7 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
-  import { columns } from '@/views/user/history/data';
+  import { albumSearchSchemas, columns } from '@/views/user/history/data';
   import { listAlbums } from '@/api/user/history';
   import { useDrawer } from '@/components/Drawer';
   import PlayListDrawer from '@/views/user/history/component/PlayListDrawer.vue';
@@ -54,7 +54,14 @@
       groupAlbum: true,
     },
     showTableSetting: true,
-    tableSetting: {},
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 120,
+      baseColProps: {
+        span: 8,
+      },
+      schemas: albumSearchSchemas,
+    },
   });
 
   const [registerPlayDrawer, { openDrawer: openPlayDrawer }] = useDrawer();

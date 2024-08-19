@@ -1,4 +1,9 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
+import { reactive } from 'vue';
+import { listAlbums } from '@/api/album/album';
+import { debounce } from 'lodash-es';
+import { listUser } from '@/api/user/user';
+import { getAudioList } from '@/api/album/audio';
 
 export const columns: BasicColumn[] = [
   {
@@ -42,5 +47,105 @@ export const userColumns: BasicColumn[] = [
   {
     title: '追剧剧集',
     dataIndex: 'total_follow_count',
+  },
+];
+
+export const albumSearchSchemas: FormSchema[] = [
+  {
+    field: 'album_id',
+    label: '剧集',
+    component: 'ApiSelect',
+    componentProps: () => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        immediate: true,
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
+    },
+  },
+];
+
+export const userSearchSchemas: FormSchema[] = [
+  {
+    field: 'user_id',
+    label: '用户',
+    component: 'ApiSelect',
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: listUser,
+        resultField: 'items',
+        labelField: 'lable',
+        valueField: 'user_id',
+        showSearch: true,
+        params: search,
+        immediate: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
+    },
+  },
+];
+
+export const listSearchSchemas: FormSchema[] = [
+  {
+    field: 'album_id',
+    label: '剧集',
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        params: searchAdver,
+        showSearch: true,
+        filterOption: false,
+        onChange: () => {
+          formModel.album_sound_id = [];
+        },
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'album_sound_id',
+    label: '评论章节',
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      if (!formModel.album_id) {
+        return {
+          options: [],
+        };
+      }
+      return {
+        immediate: false,
+        api: getAudioList,
+        params: { album_id: formModel.album_id },
+        resultField: 'items',
+        labelField: 'info.full_name',
+        valueField: 'album_sound_id',
+      };
+    },
   },
 ];
