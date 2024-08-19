@@ -19,7 +19,8 @@ export const playSchemas: BasicColumn[] = [
     dataIndex: 'position',
     width: 80,
     customRender: ({ value }) => {
-      return value + '秒';
+      //将秒数转为时分秒显示
+      return formatSecondsToHMS(value);
     },
   },
   {
@@ -48,3 +49,19 @@ export const subSchemas: BasicColumn[] = [
     dataIndex: 'created_at',
   },
 ];
+
+function formatSecondsToHMS(seconds) {
+  // 计算小时、分钟和秒
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+
+  // 根据条件返回不同的格式
+  if (hours === 0 && minutes === 0) {
+    return `${secs}秒`; // 只显示秒数
+  } else if (hours === 0) {
+    return `${minutes}分${secs}秒`; // 显示分钟和秒数
+  } else {
+    return `${hours}时${minutes}分${secs}秒`; // 显示小时、分钟和秒数
+  }
+}

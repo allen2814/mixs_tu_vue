@@ -1,5 +1,5 @@
 <template>
-  <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="追剧列表" width="50%">
+  <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="追剧列表" width="55%">
     <BasicTable @register="registerTable">
       <template #bodyCell="{ record, column }">
         <template v-if="column.key === 'user_info'">
@@ -33,9 +33,15 @@
 
   const searchInfo = reactive({
     album_id: 0,
+    user_id: 0,
   });
   const [registerDrawer] = useDrawerInner((e) => {
-    searchInfo.album_id = e.album_id;
+    if (e.album_id) {
+      searchInfo.album_id = e.album_id;
+    }
+    if (e.user_id) {
+      searchInfo.user_id = e.user_id;
+    }
     nextTick(() => {
       reload();
     });
