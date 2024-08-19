@@ -7,11 +7,11 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '播放量',
-    dataIndex: 'total_click',
+    dataIndex: 'total_play_count',
   },
   {
     title: '播放用户',
-    dataIndex: 'total_play_count',
+    dataIndex: 'total_user_count',
   },
   {
     title: '会员用户',

@@ -1,5 +1,5 @@
 <template>
-  <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="剧集播放列表" width="55%">
+  <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="剧集播放列表" width="60%">
     <BasicTable @register="registerTable">
       <template #bodyCell="{ record, column }">
         <template v-if="column.key === 'user_info'">
