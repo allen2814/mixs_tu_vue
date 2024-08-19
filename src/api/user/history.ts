@@ -18,7 +18,12 @@ export function albumUsers(params = {}) {
     params,
   });
 }
-
+export function usersAlbum(params = {}) {
+  return defHttp.get({
+    url: '/user/history/user/album',
+    params,
+  });
+}
 export function albumHistory(params = {}) {
   return defHttp.get({
     url: `/user/history/album/list`,
