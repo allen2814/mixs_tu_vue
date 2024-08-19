@@ -48,6 +48,7 @@
   import { playSchemas } from '@/views/user/history/component/componentData';
   import { albumHistory } from '@/api/user/history';
   import Icon from '@/components/Icon/Icon.vue';
+  import { listSearchSchemas } from '@/views/user/history/data';
 
   const [registerTable] = useTable({
     columns: playSchemas,
@@ -56,6 +57,14 @@
     defSort: {
       orderBy: 'id',
       orderType: 'desc',
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 120,
+      baseColProps: {
+        span: 8,
+      },
+      schemas: listSearchSchemas,
     },
   });
 </script>

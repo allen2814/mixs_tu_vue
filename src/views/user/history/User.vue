@@ -37,7 +37,7 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
-  import { userColumns } from '@/views/user/history/data';
+  import { userColumns, userSearchSchemas } from '@/views/user/history/data';
   import { listUsers } from '@/api/user/history';
   import { useDrawer } from '@/components/Drawer';
   import SubListDrawer from '@/views/user/history/component/SubListDrawer.vue';
@@ -51,7 +51,14 @@
       groupUser: true,
     },
     showTableSetting: true,
-    tableSetting: {},
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 120,
+      baseColProps: {
+        span: 8,
+      },
+      schemas: userSearchSchemas,
+    },
   });
 
   const [registerPlayDrawer, { openDrawer: openPlayDrawer }] = useDrawer();
