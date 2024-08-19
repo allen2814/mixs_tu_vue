@@ -16,22 +16,26 @@
   import { ref } from 'vue';
   import Album from '@/views/user/history/Album.vue';
   import List from '@/views/user/history/List.vue';
+  import User from '@/views/user/history/User.vue';
 
   const activeKey = ref('album');
   const component = {
     album: Album,
     list: List,
+    user: User,
   };
   const tabList = [
     {
       tab: '收听剧集',
       key: 'album',
-      icon: 'fa6-brands:alipay',
+    },
+    {
+      tab: '收听用户',
+      key: 'user',
     },
     {
       tab: '收听列表',
       key: 'list',
-      icon: 'ant-design:apple-filled',
     },
   ];
 

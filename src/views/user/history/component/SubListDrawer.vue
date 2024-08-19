@@ -33,9 +33,15 @@
 
   const searchInfo = reactive({
     album_id: 0,
+    user_id: 0,
   });
   const [registerDrawer] = useDrawerInner((e) => {
-    searchInfo.album_id = e.album_id;
+    if (e.album_id) {
+      searchInfo.album_id = e.album_id;
+    }
+    if (e.user_id) {
+      searchInfo.user_id = e.user_id;
+    }
     nextTick(() => {
       reload();
     });
