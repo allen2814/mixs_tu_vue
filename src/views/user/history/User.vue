@@ -7,7 +7,15 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-              <Icon icon="tdesign:user-vip" color="#ffd900" size="20" v-show="record.user_is_vip" />
+              <Icon
+                icon="tdesign:user-vip"
+                color="#ffd900"
+                size="20"
+                v-show="record.user_is_vip.is_vip"
+              />
+              <Tag v-show="record.user_is_vip.is_vip" color="green">{{
+                record.user_is_vip.text
+              }}</Tag>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
@@ -43,6 +51,7 @@
   import SubListDrawer from '@/views/user/history/component/SubListDrawer.vue';
   import Icon from '@/components/Icon/Icon.vue';
   import AlbumListDrawer from '@/views/user/history/component/AlbumListDrawer.vue';
+  import { Tag } from 'ant-design-vue';
 
   const [registerTable] = useTable({
     columns: userColumns,

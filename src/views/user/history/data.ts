@@ -13,18 +13,30 @@ export const columns: BasicColumn[] = [
   {
     title: '播放量',
     dataIndex: 'total_play_count',
+    sorter: {
+      compare: (a, b) => a.total_play_count - b.total_play_count,
+    },
   },
   {
     title: '播放用户',
     dataIndex: 'total_user_count',
+    sorter: {
+      compare: (a, b) => a.total_user_count - b.total_user_count,
+    },
   },
   {
     title: '会员用户',
     dataIndex: 'total_vip_count',
+    sorter: {
+      compare: (a, b) => a.total_vip_count - b.total_vip_count,
+    },
   },
   {
     title: '追剧用户',
     dataIndex: 'total_follow_count',
+    sorter: {
+      compare: (a, b) => a.total_follow_count - b.total_follow_count,
+    },
   },
   {
     title: '付费转化率',
@@ -79,7 +91,12 @@ export const albumSearchSchemas: FormSchema[] = [
 export const userSearchSchemas: FormSchema[] = [
   {
     field: 'user_id',
-    label: '用户',
+    label: '用户ID',
+    component: 'InputNumber',
+  },
+  {
+    field: 'user_name',
+    label: '用户名称',
     component: 'ApiSelect',
     componentProps: () => {
       const search = reactive({

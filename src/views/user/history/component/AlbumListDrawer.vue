@@ -11,8 +11,11 @@
                 icon="tdesign:user-vip"
                 color="#ffd900"
                 size="20"
-                v-show="userInfo.user_is_vip"
+                v-show="userInfo.user_is_vip.is_vip"
               />
+              <Tag v-show="record.user_is_vip.is_vip" color="green">{{
+                record.user_is_vip.text
+              }}</Tag>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
@@ -50,6 +53,7 @@
   import { nextTick, reactive, ref } from 'vue';
   import Icon from '@/components/Icon/Icon.vue';
   import PlayListDrawer from '@/views/user/history/component/PlayListDrawer.vue';
+  import { Tag } from 'ant-design-vue';
 
   const searchInfo = reactive({
     user_id: 0,

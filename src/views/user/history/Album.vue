@@ -53,8 +53,9 @@
     defSort: {
       groupAlbum: true,
     },
+    pagination: true,
     showTableSetting: true,
-    useSearchForm: true,
+    useSearchForm: false,
     formConfig: {
       labelWidth: 120,
       baseColProps: {

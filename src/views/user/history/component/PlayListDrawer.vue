@@ -7,7 +7,15 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-              <Icon icon="tdesign:user-vip" color="#ffd900" size="20" v-show="record.user_is_vip" />
+              <Icon
+                icon="tdesign:user-vip"
+                color="#ffd900"
+                size="20"
+                v-show="record.user_is_vip.is_vip"
+              />
+              <Tag v-show="record.user_is_vip.is_vip" color="green">{{
+                record.user_is_vip.text
+              }}</Tag>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
@@ -23,12 +31,7 @@
           <div class="text-center">
             <div>
               <span class="whitespace-pre-wrap">{{ record.sound.full_name }}</span>
-              <Icon
-                icon="icon-park-outline:vip-one"
-                color="#ea5506"
-                size="25"
-                v-show="record.sound_is_vip"
-              />
+              <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.sound_is_vip" />
             </div>
           </div>
         </template>
@@ -45,6 +48,7 @@
   import { albumHistory } from '@/api/user/history';
   import { nextTick, reactive } from 'vue';
   import Icon from '@/components/Icon/Icon.vue';
+  import { Tag } from 'ant-design-vue';
 
   const searchInfo = reactive({
     album_id: 0,
