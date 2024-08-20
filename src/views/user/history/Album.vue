@@ -55,7 +55,7 @@
     },
     pagination: true,
     showTableSetting: true,
-    useSearchForm: false,
+    useSearchForm: true,
     formConfig: {
       labelWidth: 120,
       baseColProps: {
