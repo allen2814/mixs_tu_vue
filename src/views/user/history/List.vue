@@ -6,6 +6,15 @@
           <div>
             <span class="text-gray-400">ID: </span>
             <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+            <Icon
+              icon="tdesign:user-vip"
+              color="#ffd900"
+              size="20"
+              v-show="record.user_is_vip.is_vip"
+            />
+            <Tag v-show="record.user_is_vip.is_vip" color="green">{{
+              record.user_is_vip.text
+            }}</Tag>
           </div>
           <div>
             <span class="text-gray-400">手机号: </span>
@@ -17,6 +26,22 @@
           </div>
         </div>
       </template>
+      <template v-else-if="column.key === 'sound'">
+        <div class="text-center">
+          <div>
+            <span class="whitespace-pre-wrap">{{ record.sound.full_name }}</span>
+            <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.sound_is_vip" />
+          </div>
+        </div>
+      </template>
+      <template v-else-if="column.key === 'album_name'">
+        <div class="text-center">
+          <div>
+            <span class="whitespace-pre-wrap">{{ record.album_name }}</span>
+            <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.album_is_vip" />
+          </div>
+        </div>
+      </template>
     </template>
   </BasicTable>
 </template>
@@ -25,13 +50,25 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { playSchemas } from '@/views/user/history/component/componentData';
   import { albumHistory } from '@/api/user/history';
+  import Icon from '@/components/Icon/Icon.vue';
+  import { listSearchSchemas } from '@/views/user/history/data';
+  import { Tag } from 'ant-design-vue';
 
   const [registerTable] = useTable({
     columns: playSchemas,
     api: albumHistory,
+    showTableSetting: true,
     defSort: {
       orderBy: 'id',
       orderType: 'desc',
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 120,
+      baseColProps: {
+        span: 8,
+      },
+      schemas: listSearchSchemas,
     },
   });
 </script>

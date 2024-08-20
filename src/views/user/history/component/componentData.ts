@@ -4,7 +4,6 @@ export const playSchemas: BasicColumn[] = [
   {
     title: '剧集',
     dataIndex: 'album_name',
-    ellipsis: false,
   },
   {
     title: '用户',
@@ -12,15 +11,15 @@ export const playSchemas: BasicColumn[] = [
   },
   {
     title: '音频',
-    dataIndex: ['sound', 'full_name'],
-    ellipsis: false,
+    dataIndex: 'sound',
   },
   {
     title: '播放时长',
     dataIndex: 'position',
     width: 80,
     customRender: ({ value }) => {
-      return value + '秒';
+      //将秒数转为时分秒显示
+      return formatSecondsToHMS(value);
     },
   },
   {
@@ -47,5 +46,44 @@ export const subSchemas: BasicColumn[] = [
   {
     title: '添加时间',
     dataIndex: 'created_at',
+  },
+];
+
+function formatSecondsToHMS(seconds) {
+  // 计算小时、分钟和秒
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+
+  // 根据条件返回不同的格式
+  if (hours === 0 && minutes === 0) {
+    return `${secs}秒`; // 只显示秒数
+  } else if (hours === 0) {
+    return `${minutes}分${secs}秒`; // 显示分钟和秒数
+  } else {
+    return `${hours}时${minutes}分${secs}秒`; // 显示小时、分钟和秒数
+  }
+}
+
+export const userSchemas: BasicColumn[] = [
+  {
+    title: '剧集',
+    dataIndex: 'album_name',
+  },
+  {
+    title: '用户',
+    dataIndex: 'user_info',
+  },
+  {
+    title: '收听音频',
+    dataIndex: 'sound_count',
+  },
+  {
+    title: '总播放时长',
+    dataIndex: 'position_sum',
+    customRender: ({ value }) => {
+      //将秒数转为时分秒显示
+      return formatSecondsToHMS(value);
+    },
   },
 ];

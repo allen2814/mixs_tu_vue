@@ -1,5 +1,5 @@
 <template>
-  <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="剧集播放列表" width="55%">
+  <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="剧集播放列表" width="60%">
     <BasicTable @register="registerTable">
       <template #bodyCell="{ record, column }">
         <template v-if="column.key === 'user_info'">
@@ -7,6 +7,15 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+              <Icon
+                icon="tdesign:user-vip"
+                color="#ffd900"
+                size="20"
+                v-show="record.user_is_vip.is_vip"
+              />
+              <Tag v-show="record.user_is_vip.is_vip" color="green">{{
+                record.user_is_vip.text
+              }}</Tag>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
@@ -15,6 +24,14 @@
             <div>
               <span class="text-gray-400">昵称: </span>
               <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'sound'">
+          <div class="text-center">
+            <div>
+              <span class="whitespace-pre-wrap">{{ record.sound.full_name }}</span>
+              <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.sound_is_vip" />
             </div>
           </div>
         </template>
@@ -30,12 +47,20 @@
   import { playSchemas } from '@/views/user/history/component/componentData';
   import { albumHistory } from '@/api/user/history';
   import { nextTick, reactive } from 'vue';
+  import Icon from '@/components/Icon/Icon.vue';
+  import { Tag } from 'ant-design-vue';
 
   const searchInfo = reactive({
     album_id: 0,
+    user_id: 0,
   });
   const [registerDrawer] = useDrawerInner((e) => {
-    searchInfo.album_id = e.album_id;
+    if (e.album_id) {
+      searchInfo.album_id = e.album_id;
+    }
+    if (e.user_id) {
+      searchInfo.user_id = e.user_id;
+    }
     nextTick(() => {
       reload();
     });
@@ -44,6 +69,7 @@
     columns: playSchemas,
     api: albumHistory,
     immediate: false,
+    showTableSetting: true,
     searchInfo,
     defSort: {
       orderBy: 'id',
