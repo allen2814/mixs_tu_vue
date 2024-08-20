@@ -6,12 +6,6 @@
           <div>
             <span class="text-gray-400">ID: </span>
             <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-            <Icon
-              icon="tdesign:user-vip"
-              color="#ffd900"
-              size="20"
-              v-show="record.user_is_vip.is_vip"
-            />
             <Tag v-show="record.user_is_vip.is_vip" color="green">{{
               record.user_is_vip.text
             }}</Tag>
@@ -42,13 +36,25 @@
           </div>
         </div>
       </template>
+      <!--      <template v-else-if="column.key === 'position'">
+        <div class="text-center">
+          <div>
+            <span class="text-gray-400">总播放: </span>
+            <span class="whitespace-pre-wrap">{{ formatSecondsToHMS(record.position) }} </span>
+          </div>
+          <div v-show="record.sound_is_vip">
+            <span class="text-gray-400">VIP播放: </span>
+            <span class="whitespace-pre-wrap">{{ formatSecondsToHMS(record.vip_time) }} </span>
+          </div>
+        </div>
+      </template>-->
     </template>
   </BasicTable>
 </template>
 
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
-  import { playSchemas } from '@/views/user/history/component/componentData';
+  import { formatSecondsToHMS, playSchemas } from '@/views/user/history/component/componentData';
   import { albumHistory } from '@/api/user/history';
   import Icon from '@/components/Icon/Icon.vue';
   import { listSearchSchemas } from '@/views/user/history/data';
@@ -62,11 +68,17 @@
       orderBy: 'id',
       orderType: 'desc',
     },
+    sortFn: (sortInfo) => {
+      return {
+        orderBy: sortInfo.field,
+        orderType: sortInfo.order === 'ascend' ? 'asc' : 'desc',
+      };
+    },
     useSearchForm: true,
     formConfig: {
       labelWidth: 120,
       baseColProps: {
-        span: 8,
+        span: 6,
       },
       schemas: listSearchSchemas,
     },

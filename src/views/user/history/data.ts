@@ -11,7 +11,14 @@ export const columns: BasicColumn[] = [
     dataIndex: 'album_name',
   },
   {
-    title: '播放量',
+    title: '点击量',
+    dataIndex: 'total_click',
+    sorter: {
+      compare: (a, b) => a.total_click - b.total_click,
+    },
+  },
+  {
+    title: '收听量',
     dataIndex: 'total_play_count',
     sorter: {
       compare: (a, b) => a.total_play_count - b.total_play_count,
@@ -55,10 +62,16 @@ export const userColumns: BasicColumn[] = [
   {
     title: '总播放数',
     dataIndex: 'total_play_count',
+    sorter: {
+      compare: (a, b) => a.total_play_count - b.total_play_count,
+    },
   },
   {
     title: '追剧剧集',
     dataIndex: 'total_follow_count',
+    sorter: {
+      compare: (a, b) => a.total_follow_count - b.total_follow_count,
+    },
   },
 ];
 
@@ -84,6 +97,23 @@ export const albumSearchSchemas: FormSchema[] = [
           searchAdver.keyword = e;
         }, 500),
       };
+    },
+  },
+  {
+    label: '是否VIP',
+    field: 'is_vip_album',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '是',
+          value: 1,
+        },
+        {
+          label: '否',
+          value: 0,
+        },
+      ],
     },
   },
 ];
@@ -163,6 +193,19 @@ export const listSearchSchemas: FormSchema[] = [
         labelField: 'info.full_name',
         valueField: 'album_sound_id',
       };
+    },
+  },
+  {
+    label: 'VIP用户',
+    field: 'is_vip_user',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '是',
+          value: 1,
+        },
+      ],
     },
   },
 ];
