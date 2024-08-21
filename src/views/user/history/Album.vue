@@ -54,11 +54,20 @@
   import Icon from '@/components/Icon/Icon.vue';
   import AlbumClickDrawer from '@/views/user/history/component/AlbumClickDrawer.vue';
 
+  const props = defineProps({
+    series: {
+      type: String,
+      default: '1,3',
+    },
+  });
   const [registerTable] = useTable({
     columns,
     api: listAlbums,
     defSort: {
       groupAlbum: true,
+    },
+    searchInfo: {
+      series: props.series,
     },
     pagination: true,
     showTableSetting: true,
