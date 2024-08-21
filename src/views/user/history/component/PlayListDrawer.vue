@@ -69,6 +69,12 @@
       orderBy: 'id',
       orderType: 'desc',
     },
+    sortFn: (sortInfo) => {
+      return {
+        orderBy: sortInfo.field,
+        orderType: sortInfo.order === 'ascend' ? 'asc' : 'desc',
+      };
+    },
   });
 </script>
 

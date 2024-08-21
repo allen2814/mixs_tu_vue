@@ -7,9 +7,6 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ userInfo.user_id }}</span>
-              <Tag v-show="record.user_is_vip.is_vip" color="green">{{
-                record.user_is_vip.text
-              }}</Tag>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
