@@ -39,12 +39,14 @@ export const columns: BasicColumn[] = [
         2: '包月',
         3: '连续包月',
         4: '包年',
+        5: '天',
       };
       const color = {
         1: '#c89932',
         2: '#ffd900',
         3: '#68be8d',
         4: '#00a497',
+        5: '#ee827c',
       };
       return h(Tag, { color: color[values] }, () => text[values]);
     },

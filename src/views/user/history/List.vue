@@ -6,17 +6,25 @@
           <div>
             <span class="text-gray-400">ID: </span>
             <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-            <Tag v-show="record.user_is_vip.is_vip" color="green">{{
-              record.user_is_vip.text
-            }}</Tag>
+            <span class="ml-2" v-show="record.user_is_vip.is_vip">
+              <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
+                record.user_is_vip.text
+              }}</Tag>
+              <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
+                record.user_is_vip.text
+              }}</Tag>
+              <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
+            </span>
           </div>
           <div>
             <span class="text-gray-400">手机号: </span>
             <span class="whitespace-pre-wrap">{{ record.user.name }} </span>
           </div>
           <div>
-            <span class="text-gray-400">昵称: </span>
-            <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
+            <a @click="handleRechargeDrawer(record.user_id)">
+              <span class="text-gray-400">昵称: </span>
+              <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
+            </a>
           </div>
         </div>
       </template>
@@ -50,6 +58,7 @@
       </template>-->
     </template>
   </BasicTable>
+  <ListDrawer @register="registerDrawer" />
 </template>
 
 <script setup lang="ts">
@@ -59,7 +68,15 @@
   import Icon from '@/components/Icon/Icon.vue';
   import { listSearchSchemas } from '@/views/user/history/data';
   import { Tag } from 'ant-design-vue';
+  import ListDrawer from '@/views/order/recharge/component/ListDrawer.vue';
+  import { useDrawer } from '@/components/Drawer';
 
+  const props = defineProps({
+    series: {
+      type: String,
+      default: '1,3',
+    },
+  });
   const [registerTable] = useTable({
     columns: playSchemas,
     api: albumHistory,
@@ -67,6 +84,9 @@
     defSort: {
       orderBy: 'id',
       orderType: 'desc',
+    },
+    searchInfo: {
+      series: props.series,
     },
     sortFn: (sortInfo) => {
       return {
@@ -83,6 +103,10 @@
       schemas: listSearchSchemas,
     },
   });
-</script>
 
-<style scoped lang="less"></style>
+  const [registerDrawer, { openDrawer }] = useDrawer();
+
+  function handleRechargeDrawer(userId: number) {
+    openDrawer(true, { user_id: userId });
+  }
+</script>
