@@ -63,7 +63,7 @@
 
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
-  import { formatSecondsToHMS, playSchemas } from '@/views/user/history/component/componentData';
+  import { playSchemas } from '@/views/user/history/component/componentData';
   import { albumHistory } from '@/api/user/history';
   import Icon from '@/components/Icon/Icon.vue';
   import { listSearchSchemas } from '@/views/user/history/data';

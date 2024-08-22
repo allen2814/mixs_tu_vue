@@ -44,3 +44,10 @@ export function listStat(params = {}) {
     params,
   });
 }
+
+export function albumStat(params = {}) {
+  return defHttp.get({
+    url: '/user/history/album/stat',
+    params,
+  });
+}
