@@ -17,12 +17,14 @@
   import Album from '@/views/user/history/Album.vue';
   import List from '@/views/user/history/List.vue';
   import User from '@/views/user/history/User.vue';
+  import Stat from '@/views/user/history/Stat.vue';
 
-  const activeKey = ref('album');
+  const activeKey = ref('stat');
   const component = {
     album: Album,
     list: List,
     user: User,
+    stat: Stat,
   };
   const tabList = [
     {
@@ -36,6 +38,10 @@
     {
       tab: '收听列表',
       key: 'list',
+    },
+    {
+      tab: '付费章节统计',
+      key: 'stat',
     },
   ];
 

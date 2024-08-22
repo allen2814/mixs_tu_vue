@@ -4,6 +4,7 @@ import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
 import { getAudioList } from '@/api/album/audio';
+import { formatSecondsToHMS } from '@/views/user/history/component/componentData';
 
 export const columns: BasicColumn[] = [
   {
@@ -206,6 +207,104 @@ export const listSearchSchemas: FormSchema[] = [
           value: 1,
         },
       ],
+    },
+  },
+];
+
+export const statColumns: BasicColumn[] = [
+  {
+    title: '剧集',
+    dataIndex: 'album_name',
+    fixed: 'left',
+  },
+  {
+    title: '上架时间',
+    dataIndex: 'publish_time',
+    width: 120,
+  },
+  {
+    title: '总播放人次',
+    dataIndex: 'total_user_count',
+    width: 120,
+    sorter: {
+      compare: (a, b) => a.total_user_count - b.total_user_count,
+    },
+  },
+  {
+    title: 'VIP播放人次',
+    dataIndex: 'total_vip_count',
+    width: 120,
+    sorter: {
+      compare: (a, b) => a.total_vip_count - b.total_vip_count,
+    },
+  },
+  {
+    title: '音频时长',
+    dataIndex: 'total_time',
+    width: 120,
+    customRender: ({ value }) => {
+      //将秒数转为时分秒显示
+      return formatSecondsToHMS(value);
+    },
+  },
+  {
+    title: '总播完量',
+    width: 120,
+    dataIndex: 'total_play_complete_count',
+    sorter: {
+      compare: (a, b) => a.total_play_complete_count - b.total_play_complete_count,
+    },
+  },
+  {
+    title: '总完播率',
+    width: 120,
+    dataIndex: 'total_play_complete_rate',
+    customRender: ({ value }) => {
+      return value.toFixed(2) + '%';
+    },
+    sorter: {
+      compare: (a, b) => a.total_play_complete_rate - b.total_play_complete_rate,
+    },
+  },
+  {
+    title: '付费节点',
+    width: 120,
+    dataIndex: 'free_duration',
+    customRender: ({ value }) => {
+      //将秒数转为时分秒显示
+      return formatSecondsToHMS(value);
+    },
+  },
+  {
+    title: '付费人次',
+    width: 120,
+    dataIndex: 'total_pay_user_count',
+    sorter: {
+      compare: (a, b) => a.total_pay_user_count - b.total_pay_user_count,
+    },
+  },
+  {
+    title: '付费转化率',
+    width: 120,
+    dataIndex: 'total_pay_rate',
+    sorter: {
+      compare: (a, b) => a.total_pay_rate - b.total_pay_rate,
+    },
+  },
+  {
+    title: '付费留存率',
+    width: 120,
+    dataIndex: 'total_pay_retention_rate',
+    sorter: {
+      compare: (a, b) => a.total_pay_retention_rate - b.total_pay_retention_rate,
+    },
+  },
+  {
+    title: '付费完播率',
+    width: 120,
+    dataIndex: 'total_pay_complete_rate',
+    sorter: {
+      compare: (a, b) => a.total_pay_complete_rate - b.total_pay_complete_rate,
     },
   },
 ];
