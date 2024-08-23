@@ -7,15 +7,6 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ userInfo.user_id }}</span>
-              <Icon
-                icon="tdesign:user-vip"
-                color="#ffd900"
-                size="20"
-                v-show="userInfo.user_is_vip.is_vip"
-              />
-              <Tag v-show="record.user_is_vip.is_vip" color="green">{{
-                record.user_is_vip.text
-              }}</Tag>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>

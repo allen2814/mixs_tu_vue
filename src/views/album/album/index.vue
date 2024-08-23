@@ -90,7 +90,7 @@
 <script setup lang="ts">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/album/album/data';
-  import { deleteAlbum, listAlbums } from '@/api/album/album';
+  import { deleteAlbum, pageAlbums } from '@/api/album/album';
   import { Tag } from 'ant-design-vue';
   import { useModal } from '@/components/Modal';
   import AlbumModal from '@/views/album/album/component/AlbumModal.vue';
@@ -102,7 +102,7 @@
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
     columns,
-    api: listAlbums,
+    api: pageAlbums,
     showTableSetting: true,
     rowKey: 'album_id',
     defSort: {

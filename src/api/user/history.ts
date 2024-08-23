@@ -37,3 +37,17 @@ export function subscribeAlbum(params = {}) {
     params,
   });
 }
+
+export function listStat(params = {}) {
+  return defHttp.get({
+    url: '/user/history/stat/click',
+    params,
+  });
+}
+
+export function albumStat(params = {}) {
+  return defHttp.get({
+    url: '/user/history/album/stat',
+    params,
+  });
+}

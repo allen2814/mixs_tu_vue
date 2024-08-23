@@ -22,6 +22,11 @@
             <a>{{ record['total_vip_count'] }}</a>
           </div>
         </template>
+        <template v-if="column.key === 'total_click'">
+          <div class="text-center" @click="handleClickDrawer(record, true)">
+            <a>{{ record['total_click'] }}</a>
+          </div>
+        </template>
         <template v-else-if="column.key === 'album_name'">
           <div class="text-center">
             <div>
@@ -35,6 +40,7 @@
     <PlayListDrawer @register="registerPlayDrawer" />
     <SubListDrawer @register="registerSubDrawer" />
     <UserListDrawer @register="registerUserDrawer" />
+    <AlbumClickDrawer @register="registerClickDrawer" />
   </div>
 </template>
 <script setup lang="ts">
@@ -46,12 +52,22 @@
   import SubListDrawer from '@/views/user/history/component/SubListDrawer.vue';
   import UserListDrawer from '@/views/user/history/component/UserListDrawer.vue';
   import Icon from '@/components/Icon/Icon.vue';
+  import AlbumClickDrawer from '@/views/user/history/component/AlbumClickDrawer.vue';
 
+  const props = defineProps({
+    series: {
+      type: String,
+      default: '1,3',
+    },
+  });
   const [registerTable] = useTable({
     columns,
     api: listAlbums,
     defSort: {
       groupAlbum: true,
+    },
+    searchInfo: {
+      series: props.series,
     },
     pagination: true,
     showTableSetting: true,
@@ -68,6 +84,7 @@
   const [registerPlayDrawer, { openDrawer: openPlayDrawer }] = useDrawer();
   const [registerSubDrawer, { openDrawer: openSubDrawer }] = useDrawer();
   const [registerUserDrawer, { openDrawer: openUserDrawer }] = useDrawer();
+  const [registerClickDrawer, { openDrawer: openClickDrawer }] = useDrawer();
 
   function handlePlayDrawer(albumId) {
     openPlayDrawer(true, { album_id: albumId });
@@ -81,6 +98,12 @@
       album_name: record.album_name,
       vip: vip,
       is_vip: record.album_is_vip,
+    });
+  }
+  function handleClickDrawer(record) {
+    openClickDrawer(true, {
+      album_id: record.album_id,
+      album_name: record.album_name,
     });
   }
 </script>

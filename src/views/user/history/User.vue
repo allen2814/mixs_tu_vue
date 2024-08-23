@@ -7,15 +7,15 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-              <Icon
-                icon="tdesign:user-vip"
-                color="#ffd900"
-                size="20"
-                v-show="record.user_is_vip.is_vip"
-              />
-              <Tag v-show="record.user_is_vip.is_vip" color="green">{{
-                record.user_is_vip.text
-              }}</Tag>
+              <span class="ml-2" v-show="record.user_is_vip.is_vip">
+                <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
+                  record.user_is_vip.text
+                }}</Tag>
+                <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
+                  record.user_is_vip.text
+                }}</Tag>
+                <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
+              </span>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
@@ -49,22 +49,30 @@
   import { listUsers } from '@/api/user/history';
   import { useDrawer } from '@/components/Drawer';
   import SubListDrawer from '@/views/user/history/component/SubListDrawer.vue';
-  import Icon from '@/components/Icon/Icon.vue';
   import AlbumListDrawer from '@/views/user/history/component/AlbumListDrawer.vue';
   import { Tag } from 'ant-design-vue';
 
+  const props = defineProps({
+    series: {
+      type: String,
+      default: '1,3',
+    },
+  });
   const [registerTable] = useTable({
     columns: userColumns,
     api: listUsers,
     defSort: {
       groupUser: true,
     },
+    searchInfo: {
+      series: props.series,
+    },
     showTableSetting: true,
     useSearchForm: true,
     formConfig: {
       labelWidth: 120,
       baseColProps: {
-        span: 8,
+        span: 6,
       },
       schemas: userSearchSchemas,
     },
