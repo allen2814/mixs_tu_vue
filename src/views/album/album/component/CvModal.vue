@@ -22,6 +22,7 @@
   import { createCv, cvList } from '@/api/album/album';
   import { getInfoList } from '@/api/album/cv';
   import { debounce } from 'lodash-es';
+  import { roleList } from '@/api/album/role';
 
   const n = ref(0);
   const f = ref(1);
@@ -41,7 +42,7 @@
         for (var m = 0; m < e.length; m++) {
           add();
           row[`cv_${m}`] = e[m].cv_id;
-          row[`actor_${m}`] = e[m].actor;
+          row[`actor_${m}`] = e[m].role_id;
           row[`type_${m}`] = e[m].type_id;
           row[`sort_${m}`] = e[m].sort_order;
         }
@@ -81,13 +82,12 @@
           },
           componentProps: () => {
             const searchAdver = reactive({
-              pageSize: '200',
               search_key: '',
             });
             return {
               placeholder: '请选择创作者',
               api: getInfoList,
-              showSearch: true,
+              showSearch: false,
               params: searchAdver,
               resultField: 'items',
               labelField: 'nickname',
@@ -101,14 +101,29 @@
         },
         {
           field: `actor_${n.value}`,
-          component: 'Input',
+          component: 'ApiSelect',
           label: '角色',
           required: true,
           colProps: {
             span: 6,
           },
-          componentProps: {
-            placeholder: '请输入角色',
+          componentProps: () => {
+            const searchAdver = reactive({
+              pageSize: '200',
+              search_key: '',
+            });
+            return {
+              placeholder: '请选择角色',
+              api: roleList,
+              showSearch: true,
+              params: searchAdver,
+              labelField: 'name',
+              valueField: 'role_id',
+              filterOption: false,
+              onSearch: debounce((e) => {
+                searchAdver.search_key = e;
+              }, 500),
+            };
           },
         },
         {
