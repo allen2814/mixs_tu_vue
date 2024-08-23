@@ -148,6 +148,19 @@ export const userSearchSchemas: FormSchema[] = [
       };
     },
   },
+  {
+    label: '充值用户',
+    field: 'is_recharge_user',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '是',
+          value: 1,
+        },
+      ],
+    },
+  },
 ];
 
 export const listSearchSchemas: FormSchema[] = [
