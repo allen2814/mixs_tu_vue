@@ -64,6 +64,11 @@
     defSort: {
       groupUser: true,
     },
+    sortFn: (sortInfo) => {
+      return {
+        doOrder: sortInfo.field,
+      };
+    },
     searchInfo: {
       series: props.series,
     },
