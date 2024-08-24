@@ -41,3 +41,20 @@ export function storageConfig() {
 export function download(url) {
   return defHttp.get({ url, responseType: 'blob' }, { isTransformResponse: false });
 }
+export function getFileInfoByHash(hash: any) {
+  return defHttp.get({
+    url: '/system/getFileInfoByHash',
+    params: {
+      hash,
+    },
+  });
+}
+export function addNetworkFile(params = {}) {
+  return defHttp.post(
+    {
+      url: '/system/addNetworkFile',
+      params,
+    },
+    { errorMessageMode: 'none', successMessageMode: 'none' },
+  );
+}

@@ -14,6 +14,19 @@
           v-model:value="model[field]"
         />
       </template>
+      <template #video_url="{ model, field }">
+        <BasicUpload
+          :api="uploadApi"
+          :maxSize="5000"
+          :maxNumber="1"
+          :multiple="false"
+          :accept="['video/*']"
+          :direct="true"
+          :path="path + '/video/'"
+          @upload="handleUpload"
+          v-model:value="model[field]"
+        />
+      </template>
     </BasicForm>
   </BasicModal>
 </template>
@@ -57,6 +70,9 @@
       if (!Array.isArray(info.url)) {
         info.url = [info.url];
       }
+      if (e.record.sound_type == 2) {
+        info.video_url = info.url;
+      }
       if (!Array.isArray(info.lrc_url)) {
         //判断是否为空或者为null,则改为数组类型
         info.lrc_url = info.lrc_url ? [info.lrc_url] : [];
@@ -78,6 +94,9 @@
   async function handleSubmit() {
     try {
       const values = await validate();
+      if (values.sound_type == 2) {
+        values.info.url = values.info.video_url;
+      }
       changeOkLoading(true);
       if (unref(isUpdate)) {
         await updateAudio(values);
