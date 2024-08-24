@@ -10,7 +10,7 @@
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user_info'">
-          <div class="text-center" @click="handleDrawer(record)">
+          <div class="text-center">
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
@@ -20,7 +20,7 @@
               <span class="whitespace-pre-wrap">{{ record.name }} </span>
             </div>
             <div>
-              <a>
+              <a @click="handleDrawer(record)">
                 <span class="text-gray-400">昵称: </span>
                 <span class="whitespace-pre-wrap">{{ record.nickname }} </span>
               </a>
