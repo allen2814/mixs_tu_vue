@@ -62,13 +62,13 @@
   // utils
   import { checkImgType, getBase64WithFile } from '../helper';
   import { buildUUID } from '@/utils/uuid';
-  import { isFunction } from '@/utils/is';
+  import { isEmpty, isFunction } from '@/utils/is';
   import { warn } from '@/utils/log';
   import FileList from './FileList.vue';
   import { useI18n } from '@/hooks/web/useI18n';
-  import { storageConfig } from '@/api/sys/upload';
+  import { addNetworkFile, getFileInfoByHash, storageConfig } from '@/api/sys/upload';
   import OSS from 'ali-oss';
-  import { attachUrl } from '@/utils/helper/uploadHelper';
+  import { attachUrl, computeFileMD5 } from '@/utils/helper/uploadHelper';
   import { storageModeEnum } from '@/enums/uploadEnum';
   import { get } from 'lodash-es';
 
@@ -174,7 +174,7 @@
     }
   }
 
-  async function uploadApiByItem(item: FileItem) {
+  async function uploadApiByItem(item) {
     const { api } = props;
     if (!api || !isFunction(api)) {
       return warn('upload api must exist and be a function');
@@ -182,6 +182,20 @@
     try {
       item.status = UploadResultStatus.UPLOADING;
       if (props.direct) {
+        //判断文件是否上传存在
+        const hash = await computeFileMD5(item.file);
+        const exist = await getFileInfoByHash(hash);
+
+        if (!isEmpty(exist)) {
+          item.percent = 100;
+          item.status = UploadResultStatus.SUCCESS;
+          item.response = exist;
+          return {
+            success: true,
+            error: null,
+          };
+        }
+
         const config = await storageConfig();
         const options = {
           accessKeyId: config.AccessKeyId,
@@ -211,6 +225,19 @@
           });
           item.status = UploadResultStatus.SUCCESS;
           item.response = { url: result.name, storage_mode: '2' };
+
+          const fileinfo = {
+            url: result.name,
+            storage_mode: '2',
+            origin_name: item.name,
+            object_name: filename,
+            mime_type: item.file.type,
+            storage_path: props.path,
+            suffix: item.type,
+            hash: hash,
+            size_byte: item.file.size,
+          };
+          addNetworkFile(fileinfo);
         } catch (e) {
           item.status = UploadResultStatus.ERROR;
           return {
