@@ -166,6 +166,7 @@ export const schemas: FormSchema[] = [
     field: 'info.cover',
     label: '封面',
     component: 'ImageUpload',
+    colProps: { span: 12 },
     componentProps: {
       api: uploadImgApi,
       uploadParams: {
@@ -178,11 +179,44 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'sound_type',
+    label: '文件类型',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    colProps: { span: 12 },
+    componentProps: {
+      options: [
+        {
+          label: '音频',
+          value: 1,
+        },
+        {
+          label: '视频',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
     field: 'info.url',
     label: '音频文件',
     required: true,
     slot: 'info_url',
     colProps: { span: 12 },
+    ifShow: ({ model }) => {
+      return model.sound_type === 1;
+    },
+  },
+  {
+    field: 'info.video_url',
+    label: '视频文件',
+    required: true,
+    slot: 'video_url',
+    colProps: { span: 12 },
+    ifShow: ({ model }) => {
+      return model.sound_type === 2;
+    },
   },
   {
     field: 'info.lrc_url',
@@ -219,14 +253,6 @@ export const schemas: FormSchema[] = [
     colProps: { span: 12 },
   },
   {
-    field: 'info.intro',
-    label: '简介',
-    component: 'InputTextArea',
-    componentProps: {
-      autoSize: { minRows: 4, maxRows: 7 },
-    },
-  },
-  {
     field: 'album_id',
     label: '剧集ID',
     component: 'Input',
@@ -237,23 +263,6 @@ export const schemas: FormSchema[] = [
     label: '音频ID',
     component: 'Input',
     show: false,
-  },
-  {
-    field: 'sound_type',
-    label: '类型',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    colProps: { span: 12 },
-    show: false,
-    componentProps: {
-      options: [
-        {
-          label: '音频',
-          value: 1,
-        },
-      ],
-    },
   },
   {
     field: 'is_free',
@@ -382,6 +391,14 @@ export const schemas: FormSchema[] = [
           value: 0,
         },
       ],
+    },
+  },
+  {
+    field: 'info.intro',
+    label: '简介',
+    component: 'InputTextArea',
+    componentProps: {
+      autoSize: { minRows: 4, maxRows: 7 },
     },
   },
 ];

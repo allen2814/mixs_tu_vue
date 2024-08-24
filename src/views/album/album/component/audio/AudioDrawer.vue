@@ -15,7 +15,13 @@
           <TableImg :imgList="[record.info.cover]" />
         </template>
         <template v-else-if="column.key === 'info-url'">
-          <audio :src="record.info.url" controls="true" class="w-full"></audio>
+          <audio
+            :src="record.info.url"
+            controls="true"
+            class="w-full"
+            v-if="record.sound_type == 1"
+          ></audio>
+          <video :src="record.info.url" controls="true" class="w-full h-20" v-else></video>
         </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
