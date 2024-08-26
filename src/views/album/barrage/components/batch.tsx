@@ -4,7 +4,6 @@ import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { getAudioList, getDuration } from '@/api/album/audio';
 import { uploadApi } from '@/api/sys/upload';
-import { FormItem, Row, Col, InputNumber } from 'ant-design-vue';
 
 // @ts-ignore
 export const BatchSchemas: FormSchema[] = [
@@ -73,29 +72,13 @@ export const BatchSchemas: FormSchema[] = [
   },
   {
     label: '弹幕位置/秒',
-    field: 'position_mini',
-    component: 'Input',
+    field: 'position',
+    component: 'TimeRangePicker',
     required: true,
-    fields: ['position_max'],
-    defaultValue: 1,
-    render({ model }) {
-      return (
-        <Row>
-          <Col span="10">
-            <FormItem name="position_mini" rules={[{ required: true, message: '请输入秒数' }]}>
-              <InputNumber v-model:value={model['position_mini']} />
-            </FormItem>
-          </Col>
-          <Col span="2" class="text-center">
-            <div>至</div>
-          </Col>
-          <Col span="10">
-            <FormItem name="position_max" rules={[{ required: true, message: '请输入秒数' }]}>
-              <InputNumber v-model:value={model['position_max']} />
-            </FormItem>
-          </Col>
-        </Row>
-      );
+    componentProps: {
+      allowClear: false,
+      showNow: false,
+      valueFormat: 'HH:mm:ss',
     },
   },
   {
