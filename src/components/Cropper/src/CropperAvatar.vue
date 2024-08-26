@@ -10,7 +10,7 @@
         />
       </div>
       <img :src="sourceValue.data" v-if="sourceValue.data" alt="avatar" />
-      <img :src="sourceValue" v-else alt="avatar" />
+      <img :src="sourceValue" v-else-if="sourceValue" alt="avatar" />
     </div>
     <a-button
       :class="`${prefixCls}-upload-btn`"

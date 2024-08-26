@@ -6,7 +6,10 @@
         <a-button type="warning" @click="handleCv" v-auth="['album:cv:index']">CV绑定</a-button>
       </template>
       <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'action'">
+        <template v-if="column.key === 'avatar'">
+          <TableImage :imgList="[record.avatar]" :simpleShow="true" />
+        </template>
+        <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
               {
@@ -39,7 +42,7 @@
 <script setup lang="ts">
   import { nextTick, ref } from 'vue';
   import BasicDrawer from '@/components/Drawer/src/BasicDrawer.vue';
-  import { BasicTable, TableAction, useTable } from '@/components/Table';
+  import { BasicTable, TableAction, TableImg as TableImage, useTable } from '@/components/Table';
   import { roleColumns } from '@/views/album/album/component/roleData';
   import RoleModal from '@/views/album/album/component/RoleModal.vue';
   import { useDrawerInner } from '@/components/Drawer';
