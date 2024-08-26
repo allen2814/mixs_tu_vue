@@ -37,6 +37,9 @@
   async function handleOk() {
     try {
       const value = await validate();
+      if (value.avatar) {
+        value.avatar = value.avatar.data;
+      }
       changeOkLoading(true);
       if (unref(isUpdate)) {
         await roleUpdate(rowKey.value, value);
