@@ -75,6 +75,12 @@
                 auth: ['album:album:team'],
                 onClick: handleTeam.bind(null, record),
               },
+              {
+                label: '角色组管理',
+                icon: 'oui:app-users-roles',
+                auth: ['album:role:index'],
+                onClick: handleRole.bind(null, record),
+              },
             ]"
           />
         </template>
@@ -85,6 +91,7 @@
     <AudioDrawer @register="registerDrawer" />
     <CvModal @register="registerCvModal" />
     <TeamModal @register="registerTeamModal" />
+    <RoleDrawer @register="registerRoleDrawer" />
   </div>
 </template>
 <script setup lang="ts">
@@ -98,6 +105,7 @@
   import { useDrawer } from '@/components/Drawer';
   import CvModal from '@/views/album/album/component/CvModal.vue';
   import TeamModal from '@/views/album/album/component/TeamModal.vue';
+  import RoleDrawer from '@/views/album/album/component/RoleDrawer.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
@@ -129,6 +137,7 @@
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
   const [registerTeamModal, { openModal: openTeamModal }] = useModal();
+  const [registerRoleDrawer, { openDrawer: openRoleDrawer }] = useDrawer();
 
   function handleEdit(record) {
     openModal(true, { isUpdate: true, record });
@@ -157,5 +166,8 @@
   }
   function handleTeam(record) {
     openTeamModal(true, { album_id: record.album_id });
+  }
+  function handleRole(record) {
+    openRoleDrawer(true, { album_id: record.album_id });
   }
 </script>
