@@ -1,53 +1,63 @@
 <template>
-  <BasicDrawer @register="registerDrawer" width="50%" title="用户扣费记录">
-    <BasicTable @register="registerTable">
-      <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'user_info'">
-          <div class="text-center">
-            <div>
-              <span class="text-gray-400">ID: </span>
-              <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-            </div>
-            <div>
-              <span class="text-gray-400">手机号: </span>
-              <span class="whitespace-pre-wrap">{{ record.name }} </span>
-            </div>
-            <div>
-              <span class="text-gray-400">昵称: </span>
-              <span class="whitespace-pre-wrap">{{ record.nickname }} </span>
-            </div>
-          </div>
-        </template>
+  <BasicDrawer @register="registerDrawer" width="50%" title="用户记录">
+    <Card :tab-list="tabList" :active-tab-key="activeKey" @tab-change="handleTabChange">
+      <template #customTab="item">
+        <span>
+          {{ item.tab }}
+        </span>
       </template>
-    </BasicTable>
+      <component
+        :is="component[activeKey]"
+        :userId="userId"
+        v-if="userId"
+        :key="rerenderKey"
+        :userInfo="userInfo"
+      />
+    </Card>
   </BasicDrawer>
 </template>
 <script setup lang="ts">
-  import { BasicTable, useTable } from '@/components/Table';
   import BasicDrawer from '@/components/Drawer/src/BasicDrawer.vue';
   import { useDrawerInner } from '@/components/Drawer';
-  import { columns } from '@/views/order/recharge/component/data';
-  import { rechargeList } from '@/api/order/recharge';
-  import { nextTick, ref } from 'vue';
+  import { reactive, ref, watch } from 'vue';
+  import { Card } from 'ant-design-vue';
+  import UserRechargeList from '@/views/order/recharge/component/UserRechargeList.vue';
+  import AlbumListComponent from '@/views/user/history/component/AlbumListComponent.vue';
 
-  const searchParams = ref({
-    user_id: '',
-    status: 1,
+  const userId = ref<number>(0);
+  const activeKey = ref('recharge');
+  const userInfo = reactive({
+    user_id: 0,
+    user_name: '',
+    nickname: '',
   });
+  const component = {
+    recharge: UserRechargeList,
+    history: AlbumListComponent,
+  };
   const [registerDrawer] = useDrawerInner((e) => {
-    searchParams.value.user_id = e.user_id;
-    nextTick(() => {
-      reload();
-    });
+    userInfo.user_id = e.user_id;
+    userInfo.user_name = e.name;
+    userInfo.nickname = e.nickname;
+    userId.value = e.user_id;
   });
-  const [registerTable, { reload }] = useTable({
-    columns,
-    api: rechargeList,
-    immediate: false,
-    searchInfo: searchParams,
-    defSort: {
-      orderBy: 'id',
-      orderType: 'desc',
+
+  const tabList = [
+    {
+      tab: '充值记录',
+      key: 'recharge',
     },
+    {
+      tab: '收听记录',
+      key: 'history',
+    },
+  ];
+
+  function handleTabChange(e) {
+    activeKey.value = e;
+  }
+  const rerenderKey = ref(0); // 用于强制组件重新渲染
+  watch(userId, () => {
+    rerenderKey.value++;
   });
 </script>

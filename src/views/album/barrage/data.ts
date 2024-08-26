@@ -6,6 +6,7 @@ import { changeStatus } from '@/api/album/barrage';
 import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
+import { formatSecondsToHMS } from '@/views/user/history/component/componentData';
 
 export const columns: BasicColumn[] = [
   {
@@ -29,6 +30,10 @@ export const columns: BasicColumn[] = [
     dataIndex: 'position',
     title: '弹幕位置/秒',
     width: 120,
+    customRender: ({ value }) => {
+      //将秒数转为时分秒显示
+      return formatSecondsToHMS(value);
+    },
   },
   {
     dataIndex: 'content',
@@ -49,6 +54,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 0,
         loading: record.pendingStatus,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
