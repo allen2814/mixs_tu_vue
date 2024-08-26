@@ -87,7 +87,7 @@
             return {
               placeholder: '请选择创作者',
               api: getInfoList,
-              showSearch: false,
+              showSearch: true,
               params: searchAdver,
               resultField: 'items',
               labelField: 'nickname',
