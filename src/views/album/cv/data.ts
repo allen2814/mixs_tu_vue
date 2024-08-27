@@ -98,6 +98,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 0,
         loading: record.pendingStatus,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
