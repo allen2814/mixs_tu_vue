@@ -106,4 +106,12 @@ export const clickColumns: BasicColumn[] = [
       compare: (a, b) => a.total_click - b.total_click,
     },
   },
+  {
+    title: '播放量',
+    dataIndex: 'sound_count',
+    width: 150,
+    sorter: {
+      compare: (a, b) => b.sound_count - a.sound_count,
+    },
+  },
 ];
