@@ -15,7 +15,7 @@
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
                 tooltip: '删除此评论',
-                auth: ['album:comment:delete'],
+                auth: ['album:comment:library:delete'],
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',
@@ -36,7 +36,7 @@
   import { libraryColumns } from '@/views/album/comment/data';
   import LibraryModal from '@/views/album/comment/components/LibraryModal.vue';
   import { useModal } from '@/components/Modal';
-  import { libraryList } from '@/api/album/comment';
+  import { libraryDelete, libraryList } from '@/api/album/comment';
 
   const [registerTable, { reload }] = useTable({
     columns: libraryColumns,
@@ -59,7 +59,8 @@
     openModal(true, { isUpdate: false });
   }
 
-  function handleDelete(record) {
-    console.log('handleDelete', record);
+  async function handleDelete(record) {
+    await libraryDelete(record.album_sound_comment_library_id);
+    await reload();
   }
 </script>
