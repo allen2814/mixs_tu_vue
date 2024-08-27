@@ -61,3 +61,8 @@ export function librarySave(params: any) {
     params,
   });
 }
+export function libraryDelete(id: number) {
+  return defHttp.delete({
+    url: '/album/comment/library/delete/' + id,
+  });
+}
