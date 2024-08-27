@@ -62,6 +62,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 0,
         loading: record.pendingFilter,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingFilter = true;
           const { createMessage } = useMessage();
@@ -95,6 +96,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 0,
         loading: record.pendingRecom,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingRecom = true;
           const { createMessage } = useMessage();
@@ -128,6 +130,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 0,
         loading: record.pendingTop,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingTop = true;
           const { createMessage } = useMessage();
@@ -161,6 +164,7 @@ export const columns: BasicColumn[] = [
         checkedValue: -3,
         unCheckedValue: 1,
         loading: record.pendingBan,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingBan = true;
           const { createMessage } = useMessage();
@@ -488,6 +492,67 @@ export const BatchSchemas: FormSchema[] = [
       uploadParams: {
         storage_mode: '1',
       },
+    },
+  },
+];
+
+export const libraryColumns: BasicColumn[] = [
+  {
+    title: '内容',
+    dataIndex: 'content',
+  },
+];
+
+export const librarySearchSchemas: FormSchema[] = [
+  {
+    field: 'type',
+    label: '添加方式',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 1,
+    componentProps: () => {
+      return {
+        options: [
+          {
+            label: '手动添加',
+            value: 1,
+          },
+          {
+            label: '批量添加',
+            value: 2,
+          },
+        ],
+      };
+    },
+  },
+  {
+    field: 'content',
+    label: '评论内容',
+    component: 'InputTextArea',
+    required: true,
+    componentProps: {
+      autoSize: { minRows: 6, maxRows: 12 },
+      placeholder: '请输入评论内容，每行一个评论，最多200行',
+    },
+    ifShow: ({ values }) => {
+      return values.type === 1;
+    },
+  },
+  {
+    field: 'content_file',
+    label: '评论文件',
+    component: 'Upload',
+    required: true,
+    componentProps: {
+      accept: ['.xlsx'],
+      api: uploadApi,
+      uploadParams: {
+        storage_mode: '1',
+      },
+      maxSize: 5,
+    },
+    ifShow: ({ values }) => {
+      return values.type === 2;
     },
   },
 ];

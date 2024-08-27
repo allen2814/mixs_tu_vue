@@ -48,3 +48,16 @@ export function changeTop(id: number, status: number) {
     params: { id, status },
   });
 }
+export function libraryList(params: any) {
+  return defHttp.get({
+    url: '/album/comment/library/index',
+    params,
+  });
+}
+
+export function librarySave(params: any) {
+  return defHttp.post({
+    url: '/album/comment/library/save',
+    params,
+  });
+}
