@@ -21,7 +21,7 @@
     isUpdate.value = e.isUpdate;
     resetFields();
     if (unref(isUpdate)) {
-      rowKey.value = e.record.id;
+      rowKey.value = e.record.role_id;
       setFieldsValue({ ...e.record });
     } else {
       albumId.value = e.albumId;
