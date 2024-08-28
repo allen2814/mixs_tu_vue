@@ -4,7 +4,7 @@
     @register="registerModal"
     @ok="handleSubmit"
     title="CV信息"
-    width="45%"
+    width="50%"
   >
     <BasicForm @register="registerForm">
       <template #add="{ field }">
@@ -42,7 +42,8 @@
         for (var m = 0; m < e.length; m++) {
           add();
           row[`cv_${m}`] = e[m].cv_id;
-          row[`actor_${m}`] = e[m].role_id;
+          row[`actor_${m}`] = e[m].actor;
+          row[`role_${m}`] = e[m].role_id;
           row[`type_${m}`] = e[m].type_id;
           row[`sort_${m}`] = e[m].sort_order;
         }
@@ -53,7 +54,7 @@
   const [registerForm, { removeSchemaByField, setFieldsValue, appendSchemaByField, validate }] =
     useForm({
       showActionButtonGroup: false,
-      labelWidth: 60,
+      labelWidth: 40,
     });
 
   async function handleSubmit() {
@@ -78,11 +79,12 @@
           label: 'CV',
           required: true,
           colProps: {
-            span: 6,
+            span: 5,
           },
           componentProps: () => {
             const searchAdver = reactive({
               search_key: '',
+              pageSize: '200',
             });
             return {
               placeholder: '请选择创作者',
@@ -101,16 +103,26 @@
         },
         {
           field: `actor_${n.value}`,
+          component: 'Input',
+          label: '角色',
+          colProps: {
+            span: 5,
+          },
+          componentProps: {
+            placeholder: '请输入角色',
+          },
+        },
+        {
+          field: `role_${n.value}`,
           component: 'ApiSelect',
           label: '角色',
-          required: true,
           colProps: {
-            span: 6,
+            span: 5,
           },
           componentProps: () => {
             const searchAdver = reactive({
-              pageSize: '200',
               search_key: '',
+              album_id: albumId.value,
             });
             return {
               placeholder: '请选择角色',
@@ -132,7 +144,7 @@
           label: '类型',
           required: true,
           colProps: {
-            span: 5,
+            span: 3,
           },
           defaultValue: 1,
           componentProps: {
@@ -155,7 +167,7 @@
           required: true,
           helpMessage: '数值越小排序越靠前',
           colProps: {
-            span: 4,
+            span: 3,
           },
           componentProps: {
             controls: false,
@@ -168,7 +180,7 @@
           label: ' ',
           slot: 'add',
           colProps: {
-            span: 1,
+            span: 2,
           },
         },
       ],
@@ -183,6 +195,7 @@
     removeSchemaByField([
       `cv_${field}`,
       `actor_${field}`,
+      `role_${field}`,
       `type_${field}`,
       `${field}`,
       `sort_${field}`,

@@ -45,7 +45,6 @@ export const schemas: FormSchema[] = [
     field: 'avatar',
     label: '角色头像',
     component: 'CropperAvatar',
-    required: true,
     componentProps: {
       accept: ['png', 'jpg', 'jpeg'],
       uploadParams: {
