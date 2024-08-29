@@ -8,12 +8,12 @@
         <template v-if="column.key === 'action'">
           <TableAction
             :actions="[
-              {
+              /*{
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
                 auth: ['app:notify:update'],
-              },
+              },*/
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
