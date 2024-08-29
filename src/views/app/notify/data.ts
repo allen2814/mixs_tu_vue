@@ -9,7 +9,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '内容',
-    dataIndex: 'content',
+    dataIndex: 'message_content',
     ellipsis: false,
   },
   {

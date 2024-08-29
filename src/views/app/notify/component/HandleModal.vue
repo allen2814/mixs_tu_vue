@@ -44,7 +44,7 @@
   import { InputSearch } from 'ant-design-vue';
   import { useMessage } from '@/hooks/web/useMessage';
   import { PopConfirmButton } from '@/components/Button';
-  import { pushMessage } from '@/api/app/notify';
+  import { messageSave, pushMessage } from '@/api/app/notify';
 
   const loadingTip = ref<string>('');
   const openPopConfirm = ref<boolean>(false);
@@ -77,13 +77,9 @@
       const value = await validate();
       changeLoading(true);
       loadingTip.value = '正在效验推送信息';
-      await new Promise((resolve) => {
-        setTimeout(() => resolve(true), 3000);
-      });
+      await messageSave({ ...value, is_dev: true });
       loadingTip.value = '效验完成,等待推送';
-      await new Promise((resolve) => {
-        setTimeout(() => resolve(true), 5000);
-      });
+      await messageSave({ ...value, is_dev: false });
       openPopConfirm.value = false;
       closeModal();
       emit('success', value);

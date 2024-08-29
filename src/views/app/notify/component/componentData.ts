@@ -42,6 +42,7 @@ export const schemas: FormSchema[] = [
         {
           label: '定时发送',
           value: 8,
+          disabled: true,
         },
       ],
     },
@@ -71,8 +72,13 @@ export const schemas: FormSchema[] = [
     label: '跳转页面',
     component: 'Select',
     required: true,
+    defaultValue: 'home',
     componentProps: {
       options: [
+        {
+          label: '首页',
+          value: 'home',
+        },
         {
           label: '剧集详情页',
           value: 'work_detail',
