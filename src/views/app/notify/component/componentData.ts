@@ -1,0 +1,180 @@
+import { FormSchema } from '@/components/Form';
+import { reactive } from 'vue';
+import { listAlbums } from '@/api/album/album';
+import { debounce } from 'lodash-es';
+
+export const schemas: FormSchema[] = [
+  {
+    field: 'title',
+    label: '标题',
+    component: 'Input',
+    componentProps: {
+      maxlength: 32,
+      showCount: true,
+    },
+  },
+  {
+    field: 'alert',
+    label: '内容',
+    component: 'InputTextArea',
+    required: true,
+    componentProps: {
+      autosize: {
+        minRows: 4,
+        maxRows: 8,
+      },
+      showCount: true,
+      maxlength: 100,
+    },
+  },
+  {
+    field: 'status',
+    label: '发送状态',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '立即发送',
+          value: 1,
+        },
+        {
+          label: '定时发送',
+          value: 8,
+          disabled: true,
+        },
+      ],
+    },
+  },
+  {
+    field: 'rule',
+    label: '发送时间',
+    component: 'DatePicker',
+    required: true,
+    componentProps: {
+      valueFormat: 'YYYY-MM-DD HH:mm',
+      showTime: {
+        format: 'HH:mm',
+      },
+    },
+    ifShow: ({ values }) => {
+      return values.status === 8;
+    },
+  },
+  {
+    component: 'Divider',
+    label: '跳转页面信息',
+    field: 'divider',
+  },
+  {
+    field: 'path',
+    label: '跳转页面',
+    component: 'Select',
+    required: true,
+    defaultValue: 'home',
+    componentProps: {
+      options: [
+        {
+          label: '首页',
+          value: 'home',
+        },
+        {
+          label: '剧集详情页',
+          value: 'work_detail',
+        },
+        {
+          label: '开通会员页',
+          value: 'become_vip',
+        },
+        {
+          label: '活动页面',
+          value: 'activity',
+        },
+      ],
+    },
+  },
+  {
+    field: 'work_detail_id',
+    label: '剧集',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: ({ formModel }) => {
+      const search = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        params: search,
+        showSearch: true,
+        filterOption: false,
+        onChange: () => {
+          formModel.album_sound_id = [];
+        },
+        onSearch: debounce((e) => {
+          search.keyword = e;
+        }, 500),
+      };
+    },
+    ifShow: ({ values }) => {
+      return values.path === 'work_detail';
+    },
+  },
+  {
+    component: 'Divider',
+    label: '接收用户信息',
+    field: 'divider',
+  },
+  {
+    field: 'receiver_type',
+    label: '接收用户群',
+    labelWidth: 120,
+    component: 'RadioButtonGroup',
+    required: true,
+    defaultValue: 'all',
+    componentProps: {
+      options: [
+        {
+          label: '全部用户',
+          value: 'all',
+        },
+        {
+          label: '指定用户',
+          value: 'user',
+        },
+        {
+          label: '条件用户',
+          value: 'condition',
+          disabled: true,
+        },
+      ],
+    },
+  },
+  {
+    field: 'receiver_ids',
+    label: '用户ID',
+    component: 'InputTextArea',
+    required: true,
+    componentProps: {
+      placeholder: '请输入用户ID，多个用户ID用英文逗号分隔,最多1000个',
+      autosize: {
+        minRows: 4,
+        maxRows: 8,
+      },
+    },
+    ifShow: ({ values }) => {
+      return values.receiver_type === 'user';
+    },
+  },
+  {
+    field: 'test_uid',
+    label: '测试用户ID',
+    slot: 'test',
+    // componentProps: {
+    //   enterButton: '发送测试',
+    // },
+  },
+];
