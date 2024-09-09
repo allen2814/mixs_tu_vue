@@ -75,6 +75,7 @@
       },
       schemas: searchSchemas,
     },
+    beforeFetch: beforeFetchFn,
   });
 
   function tabChange(key) {
@@ -86,5 +87,13 @@
     }
     setColumns(columns);
     reload();
+  }
+
+  function beforeFetchFn(e) {
+    if (e.user_id_name) {
+      e.user_id = e.user_id_name;
+      delete e.user_id_name;
+    }
+    return e;
   }
 </script>

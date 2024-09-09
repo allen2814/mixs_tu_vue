@@ -80,6 +80,11 @@ export const columns: BasicColumn[] = [
 export const searchSchemas: FormSchema[] = [
   {
     field: 'user_id',
+    label: '用户ID',
+    component: 'InputNumber',
+  },
+  {
+    field: 'user_id_name',
     label: '用户',
     component: 'ApiSelect',
     componentProps: () => {
