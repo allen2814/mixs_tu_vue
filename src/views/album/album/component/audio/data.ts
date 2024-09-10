@@ -176,6 +176,7 @@ export const schemas: FormSchema[] = [
       maxSize: 5,
       maxNumber: 1,
       multiple: false,
+      accept: ['jpg', 'png'],
     },
   },
   {
