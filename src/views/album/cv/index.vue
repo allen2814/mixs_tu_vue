@@ -2,9 +2,7 @@
   <div class="p-2">
     <BasicTable @register="registerTable" @edit-end="handleCol">
       <template #toolbar>
-        <a-button type="primary" @click="handleCreate" v-auth="['album:group:save']">
-          新增
-        </a-button>
+        <a-button type="primary" @click="handleCreate" v-auth="['album:cv:save']"> 新增 </a-button>
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'action'">
@@ -12,7 +10,7 @@
             :actions="[
               {
                 label: '编辑',
-                auth: 'album:group:update',
+                auth: 'album:cv:update',
                 onClick: handleEdit.bind(null, record),
                 icon: 'clarity:note-edit-line',
               },
@@ -21,7 +19,7 @@
                 color: 'error',
                 onClick: handleDelete.bind(null, record),
                 icon: 'ant-design:delete-outlined',
-                auth: ['album:group:delete'],
+                auth: ['album:cv:delete'],
               },
             ]"
           />

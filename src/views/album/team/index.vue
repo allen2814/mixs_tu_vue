@@ -2,7 +2,7 @@
   <div class="p-2">
     <BasicTable @register="registerTable">
       <template #toolbar>
-        <a-button type="primary" @click="handleCreate" v-auth="['album:team:index']">
+        <a-button type="primary" @click="handleCreate" v-auth="['album:team:save']">
           新增
         </a-button>
       </template>
@@ -12,7 +12,7 @@
             :actions="[
               {
                 label: '编辑',
-                auth: 'album:group:update',
+                auth: 'album:team:update',
                 onClick: handleEdit.bind(null, record),
                 icon: 'clarity:note-edit-line',
               },
@@ -21,7 +21,7 @@
                 color: 'error',
                 onClick: handleDelete.bind(null, record),
                 icon: 'ant-design:delete-outlined',
-                auth: ['album:group:delete'],
+                auth: ['album:team:delete'],
               },
             ]"
           />
