@@ -8,6 +8,7 @@ import { listSort } from '@/api/album/sort';
 export const columns: BasicColumn[] = [
   {
     dataIndex: ['info', 'name'],
+    ellipsis: false,
     title: '剧集名',
   },
   {
@@ -77,6 +78,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 0,
         loading: record.pendingStatus,
+        //@ts-ignore
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
@@ -122,6 +124,23 @@ export const searchSchemas: FormSchema[] = [
       api: listSort,
       labelField: 'name',
       valueField: 'id',
+    },
+  },
+  {
+    field: 'status',
+    label: '上架状态',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '上架',
+          value: 1,
+        },
+        {
+          label: '下架',
+          value: 0,
+        },
+      ],
     },
   },
 ];
