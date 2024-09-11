@@ -8,7 +8,7 @@
   >
     <BasicTable @register="registerTable" @edit-end="handleCol">
       <template #toolbar>
-        <a-button type="primary" @click="handleCreate" v-auth="['album:album:save']">新增</a-button>
+        <a-button type="primary" @click="handleCreate" v-auth="['album:audio:save']">新增</a-button>
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'info-cover'">
@@ -30,13 +30,13 @@
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
-                auth: ['system:attachment:update'],
+                auth: ['album:audio:update'],
               },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
-                auth: ['system:attachment:delete'],
+                auth: ['album:audio:delete'],
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',
