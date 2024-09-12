@@ -127,7 +127,7 @@
     formConfig: {
       labelWidth: 80,
       baseColProps: {
-        span: 6,
+        span: 4,
       },
       schemas: searchSchemas,
     },
