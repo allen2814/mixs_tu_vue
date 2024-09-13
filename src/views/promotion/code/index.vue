@@ -28,7 +28,7 @@
     columns,
     showTableSetting: true,
     defSort: {
-      orderBy: 'user_card_exchange_code',
+      orderBy: 'user_card_exchange_code_id',
       orderType: 'desc',
     },
   });
