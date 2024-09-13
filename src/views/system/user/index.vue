@@ -63,22 +63,23 @@
 <script lang="ts" setup>
   import { reactive } from 'vue';
 
-  import { BasicTable, useTable, TableAction } from '/@/components/Table';
+  import { BasicTable, useTable, TableAction } from '@/components/Table';
   import { getAccountList, resetPassword, userCache, userDel } from '/src/api/sys/system';
-  import { PageWrapper } from '/@/components/Page';
+  import { PageWrapper } from '@/components/Page';
   import DeptTree from './DeptTree.vue';
 
-  import { useModal } from '/@/components/Modal';
+  import { useModal } from '@/components/Modal';
   import AccountModal from './AccountModal.vue';
 
   import { columns, searchFormSchema } from './data';
   import { Avatar } from 'ant-design-vue';
-  import dayjs from 'dayjs';
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createInfoModal } = useMessage();
   const [registerModal, { openModal }] = useModal();
-  const searchInfo = reactive({});
+  const searchInfo = reactive({
+    dept_id: '',
+  });
   const [registerTable, { reload, updateTableDataRecord }] = useTable({
     title: '账号列表',
     api: getAccountList,
@@ -105,14 +106,14 @@
     });
   }
 
-  function handleEdit(record) {
+  function handleEdit(record: Recordable) {
     openModal(true, {
       record,
       isUpdate: true,
     });
   }
 
-  async function handleDelete(record) {
+  async function handleDelete(record: Recordable) {
     await userDel({ ids: [record.id] });
     reload();
   }
@@ -133,16 +134,13 @@
     reload();
   }
 
-  function handleCache(record) {
+  function handleCache(record: Recordable) {
     userCache({ id: record.id });
   }
 
-  function handlePassword(record) {
-    const math = dayjs().unix();
-    const str = record.password.substring(0, 8);
-    const pass = str + math;
-    resetPassword({ id: record.id, password: pass }).then(() => {
-      createInfoModal({ title: '提示', content: '密码改为: ' + pass });
+  function handlePassword(record: Recordable) {
+    resetPassword({ id: record.id }).then((e) => {
+      createInfoModal({ title: '提示', content: '密码改为: ' + e.password });
     });
   }
 </script>

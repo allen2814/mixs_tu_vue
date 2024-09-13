@@ -47,13 +47,13 @@
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
-                auth: ['system:attachment:update'],
+                auth: ['album:album:update'],
               },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
-                auth: ['system:attachment:delete'],
+                auth: ['album:album:delete'],
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',
@@ -72,7 +72,7 @@
               {
                 label: '制作组管理',
                 icon: 'mdi:steam',
-                auth: ['album:album:team'],
+                auth: ['album:team:index'],
                 onClick: handleTeam.bind(null, record),
               },
               {
@@ -125,9 +125,9 @@
     },
     useSearchForm: true,
     formConfig: {
-      labelWidth: 120,
+      labelWidth: 80,
       baseColProps: {
-        span: 8,
+        span: 4,
       },
       schemas: searchSchemas,
     },

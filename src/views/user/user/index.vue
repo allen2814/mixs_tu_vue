@@ -12,13 +12,13 @@
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
-                auth: ['recharge:rule:update'],
+                auth: ['user:user:update'],
               },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
-                auth: ['recharge:rule:delete'],
+                auth: ['user:user:delete'],
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',

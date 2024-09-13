@@ -1,5 +1,5 @@
-import { getAllRoleList, getPostList, setAccountStatus, getDepTree } from '/src/api/sys/system';
-import { BasicColumn, FormSchema } from '/@/components/Table';
+import { getAllRoleList, getPostList, setAccountStatus, getDepTree } from '@/api/sys/system';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Switch } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
@@ -39,6 +39,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 2,
         loading: record.pendingStatus,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();
@@ -82,7 +83,6 @@ export const accountFormSchema: FormSchema[] = [
   {
     field: 'avatar',
     label: '头像',
-    component: 'Upload',
     slot: 'avatar',
     colProps: {
       span: 24,
