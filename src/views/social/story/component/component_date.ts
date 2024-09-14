@@ -39,6 +39,19 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'is_vip',
+    label: 'VIP',
+    required: true,
+    component: 'RadioGroup',
+    defaultValue: '0',
+    componentProps: {
+      options: [
+        { label: '是', value: '1' },
+        { label: '否', value: '0' },
+      ],
+    },
+  },
+  {
     field: 'free_length',
     label: '免费比',
     component: 'InputNumber',
@@ -48,30 +61,20 @@ export const schemas: FormSchema[] = [
       max: 100,
       min: 0,
     },
+    ifShow: ({ model }) => {
+      return model.is_vip === '1';
+    },
   },
   {
     field: 'status',
     label: '状态',
     component: 'RadioGroup',
-    defaultValue: 1,
+    defaultValue: '1',
     required: true,
     componentProps: {
       options: [
-        { label: '发布', value: 1 },
-        { label: '下架', value: 0 },
-      ],
-    },
-  },
-  {
-    field: 'is_vip',
-    label: 'VIP',
-    required: true,
-    component: 'RadioGroup',
-    defaultValue: 0,
-    componentProps: {
-      options: [
-        { label: '是', value: 1 },
-        { label: '否', value: 0 },
+        { label: '发布', value: '1' },
+        { label: '下架', value: '0' },
       ],
     },
   },
@@ -79,12 +82,12 @@ export const schemas: FormSchema[] = [
     field: 'is_hot',
     label: '热门',
     component: 'RadioGroup',
-    defaultValue: 0,
+    defaultValue: '0',
     required: true,
     componentProps: {
       options: [
-        { label: '是', value: 1 },
-        { label: '否', value: 0 },
+        { label: '是', value: '1' },
+        { label: '否', value: '0' },
       ],
     },
   },
