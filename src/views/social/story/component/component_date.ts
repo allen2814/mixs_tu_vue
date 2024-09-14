@@ -1,0 +1,144 @@
+import { FormSchema } from '@/components/Form';
+import { uploadImgApi } from '@/api/sys/upload';
+import { reactive } from 'vue';
+import { listUser } from '@/api/user/user';
+import { debounce } from 'lodash-es';
+
+export const schemas: FormSchema[] = [
+  {
+    field: 'title',
+    label: '标题',
+    component: 'Input',
+    required: true,
+    colProps: {
+      lg: 24,
+    },
+  },
+  {
+    field: 'user_id',
+    label: '发布用户',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: listUser,
+        resultField: 'items',
+        labelField: 'lable',
+        valueField: 'user_id',
+        showSearch: true,
+        params: search,
+        immediate: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'free_length',
+    label: '免费比',
+    component: 'InputNumber',
+    defaultValue: 20,
+    componentProps: {
+      addonAfter: '%',
+      max: 100,
+      min: 0,
+    },
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        { label: '发布', value: 1 },
+        { label: '下架', value: 0 },
+      ],
+    },
+  },
+  {
+    field: 'is_vip',
+    label: 'VIP',
+    required: true,
+    component: 'RadioGroup',
+    defaultValue: 0,
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
+      ],
+    },
+  },
+  {
+    field: 'is_hot',
+    label: '热门',
+    component: 'RadioGroup',
+    defaultValue: 0,
+    required: true,
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
+      ],
+    },
+  },
+  {
+    field: 'cover_image',
+    label: '封面',
+    component: 'ImageUpload',
+    componentProps: {
+      api: uploadImgApi,
+      uploadParams: {
+        storage_mode: 2,
+      },
+      name: 'image',
+      maxSize: 5,
+      maxNumber: 1,
+      multiple: false,
+      accept: ['jpg', 'png'],
+    },
+  },
+  {
+    field: 'summary',
+    label: '简介',
+    component: 'InputTextArea',
+    colProps: {
+      lg: 24,
+    },
+    componentProps: {
+      autosize: {
+        minRows: 3,
+        maxRows: 5,
+      },
+    },
+  },
+  {
+    field: 'content',
+    label: '内容',
+    component: 'Input',
+    show: false,
+    defaultValue: '',
+  },
+];
+
+export const contentSchema: FormSchema[] = [
+  {
+    field: 'content',
+    label: '内容',
+    component: 'InputTextArea',
+    required: true,
+    componentProps: {
+      showCount: true,
+      autosize: {
+        minRows: 20,
+        maxRows: 24,
+      },
+    },
+  },
+];
