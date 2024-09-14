@@ -18,13 +18,18 @@ export const columns: BasicColumn[] = [
     width: 80,
   },
   {
-    title: '接收人数',
+    title: '发送人数',
+    dataIndex: 'view_count',
+    width: 80,
+  },
+  {
+    title: '送达人数',
     dataIndex: 'receiver_count',
     width: 80,
   },
   {
-    title: '查看人数',
-    dataIndex: 'view_count',
+    title: '点击人数',
+    dataIndex: 'click_count',
     width: 80,
   },
   {
