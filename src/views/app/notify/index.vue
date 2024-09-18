@@ -8,12 +8,16 @@
         <template v-if="column.key === 'action'">
           <TableAction
             :actions="[
-              /*{
-                label: '编辑',
-                icon: 'ant-design:edit-outlined',
+              {
+                label: '更新数据',
+                icon: 'material-symbols:directory-sync',
                 onClick: handleEdit.bind(null, record),
                 auth: ['app:notify:update'],
-              },*/
+                ifShow: () => {
+                  const is_expired = dayjs().diff(record.created_at, 'day') > 5;
+                  return !is_expired;
+                },
+              },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
@@ -38,7 +42,8 @@
   import { columns } from '@/views/app/notify/data';
   import HandleModal from '@/views/app/notify/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
-  import { messageList } from '@/api/app/notify';
+  import { messageDetail, messageList } from '@/api/app/notify';
+  import dayjs from 'dayjs';
 
   const [registerTable, { reload }] = useTable({
     title: '通知列表',
@@ -46,6 +51,10 @@
     columns,
     rowKey: 'system_messages_id',
     api: messageList,
+    defSort: {
+      orderBy: 'system_messages_id',
+      orderType: 'desc',
+    },
     actionColumn: {
       title: '操作',
       width: 180,
@@ -59,11 +68,9 @@
       isUpdate: false,
     });
   }
-  function handleEdit(record: Recordable) {
-    openModal(true, {
-      isUpdate: true,
-      record,
-    });
+  async function handleEdit(record: Recordable) {
+    await messageDetail(record.system_messages_id);
+    await reload();
   }
   function handleDelete(record: Recordable) {}
 </script>
