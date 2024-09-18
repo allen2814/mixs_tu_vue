@@ -11,6 +11,9 @@
         >
           <a-button type="warning" v-auth="['promotion:code:import']">导入</a-button>
         </Upload>
+        <a-button type="success" v-auth="['promotion:code:export']" @click="handleExport"
+          >导出
+        </a-button>
       </template>
     </BasicTable>
   </div>
@@ -20,9 +23,12 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { Upload } from 'ant-design-vue';
   import { UploadRequestOption } from 'ant-design-vue/lib/vc-upload/interface';
-  import { codeImport, codeList } from '@/api/promotion/code';
-  import { columns } from '@/views/promotion/code/data';
+  import { codeExport, codeImport, codeList } from '@/api/promotion/code';
+  import { columns, searchSchemas } from '@/views/promotion/code/data';
+  import { downloadByData } from '@/utils/file/download';
+  import { ref } from 'vue';
 
+  const fetchParams = ref();
   const [registerTable, { reload }] = useTable({
     api: codeList,
     columns,
@@ -31,6 +37,16 @@
       orderBy: 'user_card_exchange_code_id',
       orderType: 'desc',
     },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 80,
+      baseColProps: {
+        span: 6,
+      },
+      schemas: searchSchemas,
+      autoSubmitOnEnter: true,
+    },
+    beforeFetch: handleSearchInfoFn,
   });
 
   async function customRequest(info: UploadRequestOption<any>) {
@@ -40,5 +56,14 @@
       name: 'file',
     });
     await reload();
+  }
+
+  function handleSearchInfoFn(e) {
+    fetchParams.value = e;
+  }
+
+  async function handleExport() {
+    const data = await codeExport(fetchParams.value);
+    downloadByData(data, '兑换码.xlsx');
   }
 </script>

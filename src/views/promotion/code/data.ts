@@ -1,7 +1,8 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import dayjs from 'dayjs';
 import { Badge, Tag } from 'ant-design-vue';
 import { h } from 'vue';
+import { isNumber } from '@/utils/is';
 
 export const columns: BasicColumn[] = [
   {
@@ -12,8 +13,8 @@ export const columns: BasicColumn[] = [
     dataIndex: 'money',
     title: '面值',
     width: 120,
-    customRender: ({ text }) => {
-      return text / 100 + '元';
+    customRender: ({ value }) => {
+      return value / 100 + '元';
     },
   },
   {
@@ -23,8 +24,11 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'end_time',
     title: '有效期',
-    customRender: ({ text }) => {
-      return dayjs.unix(text).format('YYYY-MM-DD HH:mm:ss');
+    customRender: ({ value }) => {
+      if (isNumber(value)) {
+        return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
+      }
+      return value;
     },
   },
   {
@@ -56,5 +60,46 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'created_at',
     title: '入库时间',
+  },
+];
+
+export const searchSchemas: FormSchema[] = [
+  {
+    field: 'card_type',
+    label: '卡类型',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: 'QQ音乐',
+          value: 1,
+        },
+        {
+          label: '网易云',
+          value: 2,
+        },
+        {
+          label: '腾讯视频',
+          value: 3,
+        },
+      ],
+    },
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '待发送',
+          value: 0,
+        },
+        {
+          label: '已发送',
+          value: 1,
+        },
+      ],
+    },
   },
 ];

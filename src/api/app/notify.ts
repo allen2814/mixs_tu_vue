@@ -21,3 +21,7 @@ export function pushMessage(params: any, is_dev: boolean) {
     { errorMessageMode: 'message' },
   );
 }
+
+export function messageDetail(id: number) {
+  return defHttp.get({ url: '/app/message/detail/' + id });
+}
