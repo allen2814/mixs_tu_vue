@@ -15,3 +15,13 @@ export function codeList(params: any) {
     params,
   });
 }
+export function codeExport(params = {}) {
+  return defHttp.post(
+    {
+      url: '/promotion/code/export',
+      params,
+      responseType: 'blob',
+    },
+    { isTransformResponse: false },
+  );
+}
