@@ -3,6 +3,7 @@ import { uploadImgApi } from '@/api/sys/upload';
 import { reactive } from 'vue';
 import { listUser } from '@/api/user/user';
 import { debounce } from 'lodash-es';
+import { listAlbums } from '@/api/album/album';
 
 export const schemas: FormSchema[] = [
   {
@@ -39,15 +40,40 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'album_id',
+    label: '关联剧集',
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        params: searchAdver,
+        showSearch: true,
+        filterOption: false,
+        onChange: () => {
+          formModel.album_sound_id = [];
+        },
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
+    },
+  },
+  {
     field: 'is_vip',
     label: 'VIP',
     required: true,
     component: 'RadioGroup',
-    defaultValue: '0',
+    defaultValue: 0,
     componentProps: {
       options: [
-        { label: '是', value: '1' },
-        { label: '否', value: '0' },
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
       ],
     },
   },
@@ -62,19 +88,19 @@ export const schemas: FormSchema[] = [
       min: 0,
     },
     ifShow: ({ model }) => {
-      return model.is_vip === '1';
+      return model.is_vip === 1;
     },
   },
   {
     field: 'status',
     label: '状态',
     component: 'RadioGroup',
-    defaultValue: '1',
+    defaultValue: 1,
     required: true,
     componentProps: {
       options: [
-        { label: '发布', value: '1' },
-        { label: '下架', value: '0' },
+        { label: '发布', value: 1 },
+        { label: '下架', value: 0 },
       ],
     },
   },
@@ -82,12 +108,12 @@ export const schemas: FormSchema[] = [
     field: 'is_hot',
     label: '热门',
     component: 'RadioGroup',
-    defaultValue: '0',
+    defaultValue: 0,
     required: true,
     componentProps: {
       options: [
-        { label: '是', value: '1' },
-        { label: '否', value: '0' },
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
       ],
     },
   },
