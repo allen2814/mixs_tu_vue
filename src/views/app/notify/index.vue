@@ -72,5 +72,4 @@
     await messageDetail(record.system_messages_id);
     await reload();
   }
-  function handleDelete(record: Recordable) {}
 </script>
