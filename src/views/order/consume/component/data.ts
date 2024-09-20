@@ -1,9 +1,10 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
-import { reactive } from 'vue';
+import { h, reactive } from 'vue';
 import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
 import { listProps } from '@/api/order/prop';
+import { Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
@@ -12,11 +13,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '用户',
-    dataIndex: ['user', 'nickname'],
-  },
-  {
-    title: '时间',
-    dataIndex: 'created_at',
+    dataIndex: 'user_info',
   },
   {
     title: '礼物',
@@ -29,6 +26,10 @@ export const columns: BasicColumn[] = [
       //取整
       return Math.floor(record.consume.egold);
     },
+  },
+  {
+    title: '时间',
+    dataIndex: ['created_at'],
   },
 ];
 
@@ -109,5 +110,33 @@ export const searchSchemas: FormSchema[] = [
         }),
       };
     },
+  },
+];
+
+export const userColumns: BasicColumn[] = [
+  {
+    dataIndex: 'user_info',
+    title: '用户',
+  },
+  {
+    dataIndex: 'consumption_type',
+    title: '消费类型',
+    customRender: ({ value }) => {
+      const color = value === 1 ? 'green' : 'red';
+      const text = value === 1 ? '购买剧集' : '打赏';
+      return h(Tag, { color }, () => text);
+    },
+  },
+  {
+    dataIndex: 'egold',
+    title: '消费币数',
+  },
+  {
+    dataIndex: 'remark',
+    title: '备注',
+  },
+  {
+    dataIndex: 'created_at',
+    title: '添加时间',
   },
 ];
