@@ -65,6 +65,17 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'author',
+    label: '作者',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'keywords',
+    label: '关键词',
+    slot: 'tags',
+  },
+  {
     field: 'is_vip',
     label: 'VIP',
     required: true,
@@ -141,7 +152,7 @@ export const schemas: FormSchema[] = [
       lg: 24,
     },
     componentProps: {
-      autosize: {
+      autoSize: {
         minRows: 3,
         maxRows: 5,
       },

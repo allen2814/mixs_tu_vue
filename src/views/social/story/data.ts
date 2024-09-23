@@ -9,6 +9,15 @@ export const columns: BasicColumn[] = [
     ellipsis: false,
   },
   {
+    title: '关键词',
+    dataIndex: 'keywords',
+  },
+  {
+    title: '作者',
+    dataIndex: 'author',
+    width: 150,
+  },
+  {
     title: '封面图',
     dataIndex: 'cover_image',
     width: 120,

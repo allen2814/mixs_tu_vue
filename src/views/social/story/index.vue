@@ -14,6 +14,18 @@
             v-if="record.cover_image"
           />
         </template>
+        <template v-else-if="column.key === 'keywords'">
+          <div v-if="record.keywords" class="whitespace-pre-wrap">
+            <Tag
+              v-for="(name, index) in record.keywords.split(',')"
+              :key="index"
+              color="#2db7f5"
+              class="!mr-2 mt-1"
+            >
+              {{ name }}
+            </Tag>
+          </div>
+        </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
@@ -57,6 +69,7 @@
   import { useModal } from '@/components/Modal';
   import { getStoryList, storyDelete, storyUpdate } from '@/api/social/story';
   import HandleContentModal from '@/views/social/story/component/HandleContentModal.vue';
+  import { Tag } from 'ant-design-vue';
 
   const [registerTable, { reload }] = useTable({
     columns,
