@@ -25,7 +25,6 @@ export const columns: BasicColumn[] = [
   {
     title: '简介',
     dataIndex: 'summary',
-    ellipsis: false,
   },
   {
     dataIndex: 'status',
