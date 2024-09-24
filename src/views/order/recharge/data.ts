@@ -194,7 +194,7 @@ export const searchFormSchema: FormSchema[] = [
     },
   },
   {
-    label: '支付时间',
+    label: '下单时间',
     field: 'pay_time',
     component: 'RangePicker',
     componentProps: {
