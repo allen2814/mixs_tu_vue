@@ -22,13 +22,14 @@
   import { reward } from '@/api/order/consume';
 
   //columns合并
-  columns.push({
+  const newColumns = columns.concat();
+  newColumns.push({
     title: '投喂角色',
     dataIndex: ['role', 'name'],
   });
   const [registerTable] = useTable({
     title: '角色投喂记录',
-    columns: columns,
+    columns: newColumns,
     api: reward,
     defSort: {
       orderBy: 'id',
