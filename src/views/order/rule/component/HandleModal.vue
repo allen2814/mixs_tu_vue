@@ -46,6 +46,7 @@
       if (value.type_id === 4) {
         value.month_time = value.year_day;
       }
+      value.is_vip = value.is_svip === 1 ? 0 : 1;
       changeOkLoading(true);
       if (unref(isUpdate)) {
         await ruleUpdate(rowId.value, value);

@@ -30,10 +30,24 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    label: 'SVIP',
+    field: 'is_svip',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 0,
+    componentProps: {
+      options: [
+        { label: '否', value: 0 },
+        { label: '是', value: 1 },
+      ],
+    },
+  },
+  {
     label: '名称',
     field: 'name',
     component: 'Input',
     required: true,
+    colProps: { span: 24 },
   },
   {
     label: '类型',
