@@ -11,6 +11,7 @@ export const columns: BasicColumn[] = [
       const color = value === 1 ? 'green' : 'blue';
       return h(Tag, { color: color }, () => text);
     },
+    width: 120,
   },
   {
     title: '类型',
@@ -48,6 +49,7 @@ export const columns: BasicColumn[] = [
       const color = value === 1 ? 'green' : 'red';
       return h(Badge, { color, text });
     },
+    width: 80,
   },
   {
     dataIndex: 'description',
@@ -62,7 +64,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'money',
     title: '价格',
-    width: 100,
+    width: 120,
     customRender: ({ value }) => {
       return value / 100 + '元';
     },
@@ -81,5 +83,17 @@ export const columns: BasicColumn[] = [
     dataIndex: 'desc_3',
     title: '描述3',
     width: 200,
+    defaultHidden: true,
+  },
+  {
+    dataIndex: 'is_svip',
+    title: '是否SVIP',
+    width: 100,
+    fixed: 'right',
+    customRender: ({ value }) => {
+      const color = value === 1 ? 'green' : 'red';
+      const texts = value === 1 ? '是' : '否';
+      return h(Tag, { color: color }, () => texts);
+    },
   },
 ];
