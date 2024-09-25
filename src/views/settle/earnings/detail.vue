@@ -1,0 +1,75 @@
+<template>
+  <div class="p-2">
+    <BasicTable @register="registerTable">
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'user'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+            </div>
+            <div>
+              <a>
+                <span class="text-gray-400">昵称: </span>
+                <span class="whitespace-pre-wrap">{{ record.user.nickname }} </span>
+              </a>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'album'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.album_id }}</span>
+            </div>
+            <div>
+              <a>
+                <span class="text-gray-400">名称: </span>
+                <span class="whitespace-pre-wrap">{{ record.album.name }} </span>
+              </a>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'sound'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.sound_id }}</span>
+            </div>
+            <div>
+              <a>
+                <span class="text-gray-400">名称: </span>
+                <span class="whitespace-pre-wrap">{{ record.sound.full_name }} </span>
+              </a>
+            </div>
+          </div>
+        </template>
+      </template>
+    </BasicTable>
+  </div>
+</template>
+<script setup lang="ts">
+  import { BasicTable, useTable } from '@/components/Table';
+  import { columns, searchSchemas } from '@/views/settle/earnings/data';
+  import { incomeDetail } from '@/api/settle/album';
+
+  const [registerTable] = useTable({
+    title: '收益分配列表',
+    showTableSetting: false,
+    columns: columns,
+    useSearchForm: true,
+    api: incomeDetail,
+    rowKey: 'statement_album_detail_id',
+    defSort: {
+      orderBy: 'statement_album_detail_id',
+      orderType: 'desc',
+    },
+    formConfig: {
+      labelWidth: 120,
+      schemas: searchSchemas,
+      baseColProps: {
+        span: 6,
+      },
+    },
+  });
+</script>
