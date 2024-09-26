@@ -65,7 +65,7 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'author',
+    field: 'author.nickname',
     label: '作者',
     component: 'Input',
     required: true,
