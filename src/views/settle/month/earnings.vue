@@ -8,11 +8,9 @@
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
             </div>
-            <div>
-              <a>
-                <span class="text-gray-400">昵称: </span>
-                <span class="whitespace-pre-wrap">{{ record.user.nickname }} </span>
-              </a>
+            <div v-if="record.user">
+              <span class="text-gray-400">昵称: </span>
+              <span class="whitespace-pre-wrap">{{ record.user.nickname }} </span>
             </div>
           </div>
         </template>
@@ -28,6 +26,16 @@
                 <span class="whitespace-pre-wrap">{{ payText[record.recharge.pay_type] }} </span>
               </a>
             </div>
+            <div>
+              <span class="text-gray-400">订单金额: </span>
+              <span class="whitespace-pre-wrap"
+                >{{ (record.recharge.money / 100).toFixed(2) }}元</span
+              >
+            </div>
+            <div>
+              <span class="text-gray-400">支付时间: </span>
+              <span class="whitespace-pre-wrap">{{ dateFormat(record.recharge.pay_time) }}</span>
+            </div>
           </div>
         </template>
       </template>
@@ -38,6 +46,7 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/settle/month/data';
   import { incomeList } from '@/api/settle/earnings';
+  import dayjs from 'dayjs';
 
   const payText = {
     1: '微信',
@@ -48,7 +57,7 @@
 
   const [registerTable] = useTable({
     title: '收益分配列表',
-    showTableSetting: false,
+    showTableSetting: true,
     columns,
     useSearchForm: true,
     api: incomeList,
@@ -65,4 +74,8 @@
       orderType: 'desc',
     },
   });
+
+  function dateFormat(date: number) {
+    return dayjs(date * 1000).format('YYYY-MM-DD HH:mm:ss');
+  }
 </script>
