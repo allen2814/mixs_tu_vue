@@ -16,6 +16,9 @@ export const columns: BasicColumn[] = [
     title: '作者',
     dataIndex: 'author',
     width: 150,
+    customRender: ({ record }) => {
+      return record.author?.nickname;
+    },
   },
   {
     title: '封面图',
