@@ -81,6 +81,12 @@
                 auth: ['album:role:index'],
                 onClick: handleRole.bind(null, record),
               },
+              {
+                label: '版权时间',
+                icon: 'icon-park-outline:copyright',
+                auth: ['album:copyight:info'],
+                onClick: handleCopyRight.bind(null, record),
+              },
             ]"
           />
         </template>
@@ -92,6 +98,7 @@
     <CvModal @register="registerCvModal" />
     <TeamModal @register="registerTeamModal" />
     <RoleDrawer @register="registerRoleDrawer" />
+    <CopyRightModal @register="registerCopyRightModal" @ok="handleSubmit" />
   </div>
 </template>
 <script setup lang="ts">
@@ -106,6 +113,7 @@
   import CvModal from '@/views/album/album/component/CvModal.vue';
   import TeamModal from '@/views/album/album/component/TeamModal.vue';
   import RoleDrawer from '@/views/album/album/component/RoleDrawer.vue';
+  import CopyRightModal from '@/views/album/album/component/CopyRightModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
@@ -139,12 +147,13 @@
   const [registerCvModal, { openModal: openCvModal }] = useModal();
   const [registerTeamModal, { openModal: openTeamModal }] = useModal();
   const [registerRoleDrawer, { openDrawer: openRoleDrawer }] = useDrawer();
+  const [registerCopyRightModal, { openModal: openCopyRightModal }] = useModal();
 
-  function handleEdit(record) {
+  function handleEdit(record: Recordable) {
     openModal(true, { isUpdate: true, record });
   }
 
-  function handleDelete(record) {
+  function handleDelete(record: Recordable) {
     deleteAlbum(record.album_id).then(() => {
       reload();
     });
@@ -158,17 +167,25 @@
     openModal(true, { isUpdate: false });
   }
 
-  function handleAudio(record) {
+  function handleAudio(record: Recordable) {
     openDrawer(true, { album_id: record.album_id });
   }
 
-  function handleCv(record) {
+  function handleCv(record: Recordable) {
     openCvModal(true, { album_id: record.album_id });
   }
-  function handleTeam(record) {
+  function handleTeam(record: Recordable) {
     openTeamModal(true, { album_id: record.album_id });
   }
-  function handleRole(record) {
+  function handleRole(record: Recordable) {
     openRoleDrawer(true, { album_id: record.album_id });
+  }
+
+  function handleCopyRight(record: Recordable) {
+    openCopyRightModal(true, {
+      album_id: record.album_id,
+      start_time: record.info.start_time,
+      end_time: record.info.end_time,
+    });
   }
 </script>
