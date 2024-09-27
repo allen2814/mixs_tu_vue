@@ -72,7 +72,7 @@
               {
                 label: '制作组管理',
                 icon: 'mdi:steam',
-                auth: ['album:team:index'],
+                auth: ['album:team:index', 'album:team:bind'],
                 onClick: handleTeam.bind(null, record),
               },
               {
