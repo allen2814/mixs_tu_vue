@@ -42,3 +42,7 @@ export function createCv(albumId: number, data: any) {
 export function updateCopyright(id: number, params: any) {
   return defHttp.put<any>({ url: `/album/album/copyright/${id}`, params });
 }
+
+export function updateAutoClick(id: number, status: number) {
+  return defHttp.put<any>({ url: `/album/album/click/${id}`, params: { status } });
+}

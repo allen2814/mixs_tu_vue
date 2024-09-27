@@ -7,22 +7,33 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'user',
     title: '用户',
+    width: 220,
   },
   {
     dataIndex: 'order',
     title: '订单',
+    width: 320,
   },
   {
     dataIndex: 'promotion_fee',
     title: '推广费',
+    customRender: ({ value }) => {
+      return value ? (value / 100).toFixed(2) : 0;
+    },
   },
   {
     dataIndex: 'channel_fee',
     title: '渠道费',
+    customRender: ({ value }) => {
+      return value ? (value / 100).toFixed(2) : 0;
+    },
   },
   {
     dataIndex: 'distributable_amount',
     title: '订单可分配金额',
+    customRender: ({ value }) => {
+      return value ? (value / 100).toFixed(2) : 0;
+    },
   },
   {
     dataIndex: 'month',
@@ -31,10 +42,16 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'day_ratio',
     title: '月天数比例',
+    customRender: ({ value }) => {
+      return value * 100 + '%';
+    },
   },
   {
     dataIndex: 'income',
     title: '月分配收益',
+    customRender: ({ value }) => {
+      return value ? (value / 100).toFixed(2) : 0;
+    },
   },
 ];
 

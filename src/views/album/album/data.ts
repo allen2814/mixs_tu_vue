@@ -2,7 +2,7 @@ import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
-import { changeStatus } from '@/api/album/album';
+import { changeStatus, updateAutoClick } from '@/api/album/album';
 import { listSort } from '@/api/album/sort';
 
 export const columns: BasicColumn[] = [
@@ -97,6 +97,40 @@ export const columns: BasicColumn[] = [
             })
             .finally(() => {
               record.pendingStatus = false;
+            });
+        },
+      });
+    },
+  },
+  {
+    dataIndex: ['auto_click'],
+    title: '跑量开关',
+    width: 120,
+    auth: ['album:album:auto_click'],
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingClick')) {
+        record.pendingClick = false;
+      }
+      return h(Switch, {
+        checked: record.auto_click,
+        checkedChildren: '开启',
+        unCheckedChildren: '关闭',
+        checkedValue: 1,
+        unCheckedValue: 2,
+        loading: record.pendingClick,
+        //@ts-ignore
+        onChange(checked: number) {
+          record.pendingClick = true;
+          const { createMessage } = useMessage();
+          updateAutoClick(record.album_id, checked)
+            .then(() => {
+              record.auto_click = checked;
+            })
+            .catch(() => {
+              createMessage.error('修改状态失败');
+            })
+            .finally(() => {
+              record.pendingClick = false;
             });
         },
       });
