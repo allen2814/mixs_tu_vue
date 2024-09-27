@@ -15,6 +15,9 @@ export const columns: BasicColumn[] = [
     dataIndex: ['info', 'name'],
     ellipsis: false,
     title: '剧集名',
+    customRender: ({ record, value }) => {
+      return value + ' ' + record.info.series_name;
+    },
   },
   {
     title: '主役',
