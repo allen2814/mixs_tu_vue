@@ -1,22 +1,24 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
-import { h } from 'vue';
+import { h, reactive } from 'vue';
 import { Tag } from 'ant-design-vue';
 import { uploadImgApi } from '@/api/sys/upload';
+import { debounce } from 'lodash-es';
+import { roleList } from '@/api/album/role';
 
 export const roleColumns: BasicColumn[] = [
   {
     title: '角色名称',
-    dataIndex: 'name',
+    dataIndex: ['role', 'name'],
   },
   {
     title: '角色头像',
-    dataIndex: 'avatar',
+    dataIndex: ['role', 'avatar'],
   },
   {
     title: '允许投喂',
-    dataIndex: 'is_feeding',
+    dataIndex: ['role', 'is_feeding'],
     width: 100,
-    customRender: ({ record }) => {
+    customRender: ({ value }) => {
       const color = {
         1: 'success',
         0: 'error',
@@ -25,24 +27,69 @@ export const roleColumns: BasicColumn[] = [
         1: '是',
         0: '否',
       };
-      return h(Tag, { color: color[record.is_feeding] }, () => text[record.is_feeding]);
+      return h(Tag, { color: color[value] }, () => text[value]);
     },
   },
   {
     title: '排序',
     width: 100,
-    dataIndex: 'sort_order',
+    dataIndex: ['sort_order'],
   },
   {
     title: '创建时间',
     width: 150,
-    dataIndex: 'created_at',
+    dataIndex: ['created_at'],
   },
 ];
 
 export const schemas: FormSchema[] = [
   {
-    field: 'avatar',
+    field: 'type',
+    label: '方式',
+    component: 'RadioGroup',
+    defaultValue: 1,
+    required: true,
+    componentProps: {
+      options: [
+        {
+          label: '新增',
+          value: 1,
+        },
+        {
+          label: '选择',
+          value: 2,
+        },
+      ],
+    },
+  },
+  {
+    field: 'role_id',
+    label: '角色',
+    component: 'ApiSelect',
+    ifShow: ({ model }) => {
+      return model.type === 2;
+    },
+    componentProps: () => {
+      const searchAdver = reactive({
+        search_key: '',
+      });
+      return {
+        api: roleList,
+        resultField: 'items',
+        labelField: 'name',
+        valueField: 'role_id',
+        immediate: true,
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.search_key = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'role.avatar',
     label: '角色头像',
     component: 'CropperAvatar',
     componentProps: {
@@ -58,12 +105,18 @@ export const schemas: FormSchema[] = [
       multiple: false,
       showBtn: false,
     },
+    ifShow: ({ model }) => {
+      return model.type === 1;
+    },
   },
   {
-    field: 'name',
+    field: 'role.name',
     label: '角色名称',
     component: 'Input',
     required: true,
+    ifShow: ({ model }) => {
+      return model.type === 1;
+    },
   },
   {
     field: 'sort_order',
@@ -73,10 +126,13 @@ export const schemas: FormSchema[] = [
     required: true,
   },
   {
-    field: 'is_feeding',
+    field: 'role.is_feeding',
     label: '允许投喂',
     component: 'RadioGroup',
     defaultValue: 1,
+    ifShow: ({ model }) => {
+      return model.type === 1;
+    },
     componentProps: {
       options: [
         {

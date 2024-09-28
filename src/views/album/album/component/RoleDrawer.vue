@@ -6,18 +6,18 @@
         <a-button type="warning" @click="handleCv" v-auth="['album:cv:index']">CV绑定</a-button>
       </template>
       <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'avatar'">
-          <TableImage :imgList="[record.avatar]" :simpleShow="true" />
+        <template v-if="column.key === 'role-avatar'">
+          <TableImage :imgList="[record.role.avatar]" :simpleShow="true" />
         </template>
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
-              {
+              /*{
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
                 auth: ['album:role:update'],
-              },
+              },*/
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
@@ -47,7 +47,7 @@
   import RoleModal from '@/views/album/album/component/RoleModal.vue';
   import { useDrawerInner } from '@/components/Drawer';
   import { useModal } from '@/components/Modal';
-  import { roleDelete, roleList } from '@/api/album/role';
+  import { AlbumRoleDelete, albumRoleList, roleDelete } from '@/api/album/role';
   import CvModal from '@/views/album/album/component/CvModal.vue';
 
   const albumId = ref();
@@ -68,10 +68,11 @@
       orderType: 'asc',
     },
     rowKey: 'role_id',
-    api: roleList,
+    api: albumRoleList,
     searchInfo: searchInfo,
     immediate: false,
     pagination: false,
+    showTableSetting: true,
     actionColumn: {
       title: '操作',
       width: 150,
@@ -88,7 +89,7 @@
     openModal(true, { isUpdate: true, record });
   }
   async function handleDelete(record) {
-    await roleDelete(record.role_id);
+    await AlbumRoleDelete(record.role_id, record.album_id);
     await reload();
   }
   function handleCv() {
