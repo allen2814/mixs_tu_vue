@@ -42,7 +42,7 @@
   import { columns } from '@/views/app/notify/data';
   import HandleModal from '@/views/app/notify/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
-  import { messageDetail, messageList } from '@/api/app/notify';
+  import { messageDelete, messageDetail, messageList } from '@/api/app/notify';
   import dayjs from 'dayjs';
 
   const [registerTable, { reload }] = useTable({
@@ -72,5 +72,8 @@
     await messageDetail(record.system_messages_id);
     await reload();
   }
-  function handleDelete(record: Recordable) {}
+  async function handleDelete(record: Recordable) {
+    await messageDelete(record.system_messages_id);
+    await reload();
+  }
 </script>

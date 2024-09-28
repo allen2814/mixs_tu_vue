@@ -2,6 +2,7 @@ import { FormSchema } from '@/components/Form';
 import { reactive } from 'vue';
 import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
+import dayjs from 'dayjs';
 
 export const schemas: FormSchema[] = [
   {
@@ -42,21 +43,28 @@ export const schemas: FormSchema[] = [
         {
           label: '定时发送',
           value: 8,
-          disabled: true,
         },
       ],
     },
   },
   {
-    field: 'rule',
+    field: 'cron_time',
     label: '发送时间',
     component: 'DatePicker',
     required: true,
-    componentProps: {
-      valueFormat: 'YYYY-MM-DD HH:mm',
-      showTime: {
-        format: 'HH:mm',
-      },
+    componentProps: () => {
+      const currentValue = dayjs().add(1, 'hour').format('HH:mm');
+      return {
+        valueFormat: 'YYYY-MM-DD HH:mm',
+        showNow: false,
+        showTime: {
+          format: 'HH:mm',
+          defaultValue: dayjs(currentValue, 'HH:mm'),
+        },
+        disabledDate: (current) => {
+          return current && current < dayjs().startOf('hour');
+        },
+      };
     },
     ifShow: ({ values }) => {
       return values.status === 8;

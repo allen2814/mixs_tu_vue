@@ -77,9 +77,10 @@
       const value = await validate();
       changeLoading(true);
       loadingTip.value = '正在效验推送信息';
-      await messageSave({ ...value, is_dev: true });
-      loadingTip.value = '效验完成,等待推送';
-      await messageSave({ ...value, is_dev: false });
+      //await messageSave({ ...value, is_dev: true });
+      await pushMessage({ ...value }, true);
+      loadingTip.value = '效验完成,等待处理';
+      await messageSave(value);
       openPopConfirm.value = false;
       closeModal();
       emit('success', value);
