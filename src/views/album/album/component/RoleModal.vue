@@ -18,6 +18,7 @@
   const emit = defineEmits(['success']);
   const title = computed(() => (isUpdate.value ? '编辑角色' : '新增角色'));
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
+    console.log(e);
     isUpdate.value = e.isUpdate;
     resetFields();
     if (unref(isUpdate)) {
@@ -37,8 +38,8 @@
   async function handleOk() {
     try {
       const value = await validate();
-      if (value.avatar) {
-        value.avatar = value.avatar.data;
+      if (value.role.avatar) {
+        value.role.avatar = value.role.avatar.data;
       }
       changeOkLoading(true);
       if (unref(isUpdate)) {

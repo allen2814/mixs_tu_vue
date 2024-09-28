@@ -22,7 +22,7 @@
   import { createCv, cvList } from '@/api/album/album';
   import { getInfoList } from '@/api/album/cv';
   import { debounce } from 'lodash-es';
-  import { roleList } from '@/api/album/role';
+  import { albumRoleList, roleList } from '@/api/album/role';
 
   const n = ref(0);
   const f = ref(1);
@@ -126,10 +126,10 @@
             });
             return {
               placeholder: '请选择角色',
-              api: roleList,
+              api: albumRoleList,
               showSearch: true,
               params: searchAdver,
-              labelField: 'name',
+              labelField: 'role.name',
               valueField: 'role_id',
               filterOption: false,
               onSearch: debounce((e) => {

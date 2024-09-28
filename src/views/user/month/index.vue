@@ -69,9 +69,9 @@
     searchInfo: searchInfo,
     useSearchForm: true,
     formConfig: {
-      labelWidth: 120,
+      labelWidth: 80,
       baseColProps: {
-        span: 6,
+        span: 4,
       },
       schemas: searchSchemas,
     },

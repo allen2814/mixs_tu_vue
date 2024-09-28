@@ -47,9 +47,9 @@ export const columns: BasicColumn[] = [
     dataIndex: 'type',
     title: '包月类型',
     customRender: ({ value }) => {
-      const color = value === 2 ? '#b8d200' : '#d3a243';
-      const text = value === 2 ? '连续包月' : '普通包月';
-      return h(Tag, { color }, () => text);
+      const color = { 1: '#d3a243', 2: '#b8d200', 3: '#00a497', 4: '#ee827c' };
+      const text = { 1: '普通包月', 2: '连续包月', 3: 'SVIP普通包月', 4: 'SVIP连续包月' };
+      return h(Tag, { color: color[value] }, () => text[value]);
     },
   },
   {
@@ -147,6 +147,33 @@ export const searchSchemas: FormSchema[] = [
           {
             label: '虚拟',
             value: 2,
+          },
+        ],
+      };
+    },
+  },
+  {
+    label: '包月类型',
+    field: 'month_type',
+    component: 'Select',
+    componentProps: () => {
+      return {
+        options: [
+          {
+            label: '普通包月',
+            value: 1,
+          },
+          {
+            label: '连续包月',
+            value: 2,
+          },
+          {
+            label: 'SVIP普通包月',
+            value: 3,
+          },
+          {
+            label: 'SVIP连续包月',
+            value: 4,
           },
         ],
       };
