@@ -66,6 +66,7 @@ export const schemas: FormSchema[] = [
     field: 'role_id',
     label: '角色',
     component: 'ApiSelect',
+    required: true,
     ifShow: ({ model }) => {
       return model.type === 2;
     },
