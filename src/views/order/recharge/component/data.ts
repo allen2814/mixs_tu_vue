@@ -80,4 +80,8 @@ export const columns: BasicColumn[] = [
       return (value / 100).toFixed(2) + '元';
     },
   },
+  {
+    title: '充值规则',
+    dataIndex: 'rule_description',
+  },
 ];

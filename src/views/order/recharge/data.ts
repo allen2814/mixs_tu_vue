@@ -135,8 +135,8 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '充值规则',
-    dataIndex: ['rule', 'description'],
-    ellipsis: false,
+    dataIndex: 'rule_description',
+    defaultHidden: true,
   },
 ];
 export const searchFormSchema: FormSchema[] = [

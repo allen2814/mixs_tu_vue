@@ -47,6 +47,18 @@
               </div>
             </div>
           </template>
+          <template v-else-if="column.key === 'rule_description'">
+            <div class="text-center">
+              <div>
+                <span class="text-gray-400">ID: </span>
+                <span class="whitespace-pre-wrap">{{ record.rule_id }}</span>
+              </div>
+              <div>
+                <span class="text-gray-400">描述: </span>
+                <span class="whitespace-pre-wrap">{{ record.rule.description }} </span>
+              </div>
+            </div>
+          </template>
           <template v-else-if="column.key === 'charge_info'">
             <div class="text-center">
               <div v-if="record.charge_type == 1">
@@ -91,7 +103,6 @@
   import { Card, Tag } from 'ant-design-vue';
   import ListDrawer from '@/views/order/recharge/component/ListDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
-  import Icon from '@/components/Icon/Icon.vue';
 
   const tabList = [
     {

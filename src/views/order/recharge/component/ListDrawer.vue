@@ -1,5 +1,5 @@
 <template>
-  <BasicDrawer @register="registerDrawer" width="50%" title="用户记录">
+  <BasicDrawer @register="registerDrawer" width="60%" title="用户记录">
     <Card :tab-list="tabList" :active-tab-key="activeKey" @tab-change="handleTabChange">
       <template #customTab="item">
         <span>
