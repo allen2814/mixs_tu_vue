@@ -17,6 +17,18 @@
           </div>
         </div>
       </template>
+      <template v-else-if="column.key === 'rule_description'">
+        <div class="text-center">
+          <div>
+            <span class="text-gray-400">ID: </span>
+            <span class="whitespace-pre-wrap">{{ record.rule_id }}</span>
+          </div>
+          <div>
+            <span class="text-gray-400">描述: </span>
+            <span class="whitespace-pre-wrap">{{ record.rule.description }} </span>
+          </div>
+        </div>
+      </template>
     </template>
   </BasicTable>
 </template>
