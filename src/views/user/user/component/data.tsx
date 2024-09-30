@@ -102,25 +102,33 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'mobile',
+    required: true,
+    field: 'month_svip',
+    defaultValue: 'add',
+    fields: ['svip_days'],
+    defaultValueObj: { svip_days: 0 },
     component: 'InputNumber',
-    label: '手机号',
-    colProps: {
-      span: 12,
+    label: 'SVIP天数',
+    render({ model, field }) {
+      return (
+        <Input.Group compact>
+          <Select style="width: 180px" allowClear v-model:value={model[field]}>
+            <Select.Option value="add">增加</Select.Option>
+            <Select.Option value="reduce">减少</Select.Option>
+          </Select>
+          <FormItem name="month" rules={[{ required: true }]}>
+            <FormItemRest style="width: 180px">
+              <InputNumber v-model:value={model['svip_days']} />
+            </FormItemRest>
+          </FormItem>
+        </Input.Group>
+      );
     },
   },
   {
-    field: 'info.avatar',
-    label: '头像',
-    component: 'CropperAvatar',
-    componentProps: {
-      uploadApi: uploadImgApi,
-      width: 100,
-      showBtn: false,
-      uploadParams: {
-        storage_mode: 2,
-      },
-    },
+    field: 'mobile',
+    component: 'InputNumber',
+    label: '手机号',
     colProps: {
       span: 12,
     },
@@ -143,6 +151,22 @@ export const schemas: FormSchema[] = [
           value: 0,
         },
       ],
+    },
+  },
+  {
+    field: 'info.avatar',
+    label: '头像',
+    component: 'CropperAvatar',
+    componentProps: {
+      uploadApi: uploadImgApi,
+      width: 100,
+      showBtn: false,
+      uploadParams: {
+        storage_mode: 2,
+      },
+    },
+    colProps: {
+      span: 12,
     },
   },
 ];
