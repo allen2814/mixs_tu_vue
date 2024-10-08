@@ -58,5 +58,6 @@ export const columns: BasicColumn[] = [
     title: '更新时间',
     dataIndex: 'updated_at',
     width: 150,
+    defaultHidden: true,
   },
 ];
