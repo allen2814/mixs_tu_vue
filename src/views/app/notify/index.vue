@@ -14,7 +14,7 @@
                 onClick: handleEdit.bind(null, record),
                 auth: ['app:notify:update'],
                 ifShow: () => {
-                  const is_expired = dayjs().diff(record.created_at, 'day') > 5;
+                  const is_expired = dayjs().diff(record.updated_at, 'day') > 5;
                   return !is_expired;
                 },
               },
@@ -52,8 +52,8 @@
     rowKey: 'system_messages_id',
     api: messageList,
     defSort: {
-      orderBy: 'system_messages_id',
-      orderType: 'desc',
+      orderBy: ['updated_at', 'system_messages_id'],
+      orderType: ['desc', 'desc'],
     },
     actionColumn: {
       title: '操作',
