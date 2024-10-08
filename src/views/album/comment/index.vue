@@ -66,6 +66,7 @@
       title: '操作',
       dataIndex: 'action',
       fixed: 'right',
+      width: 120,
     },
     useSearchForm: true,
     formConfig: {
