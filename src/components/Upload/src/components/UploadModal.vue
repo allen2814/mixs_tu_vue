@@ -216,7 +216,9 @@
         try {
           let filename = '';
           if (props.changeName) {
-            filename = item.uuid + '.' + item.file.name.split('.')[1];
+            const parts = item.file.name.split('.');
+            const ext = parts.length > 1 ? parts.pop() : '';
+            filename = item.uuid + '.' + ext;
           } else {
             filename = item.file.name;
           }
