@@ -164,6 +164,109 @@
         </Col>
       </Row>
     </CardGrid>
+
+    <CardGrid class="!w-1/5">
+      <Row>
+        <Col span="8">
+          <Icon icon="mingcute:vip-1-fill" color="#aacf53" :size="40" />
+        </Col>
+        <Col span="16">
+          <div class="flex flex-col items-start">
+            <div class="text-sm">SVIP包月用户数</div>
+            <div>
+              <div>
+                Android:
+                <span class="text-2xl font-semibold">{{ data.month_user.svip_android }}</span>
+              </div>
+              <div>
+                IOS: <span class="text-2xl font-semibold">{{ data.month_user.svip_ios }}</span>
+              </div>
+            </div>
+          </div>
+        </Col>
+      </Row>
+    </CardGrid>
+    <CardGrid class="!w-1/5">
+      <Row>
+        <Col span="8">
+          <Icon icon="mingcute:vip-2-fill" color="#aacf53" :size="40" />
+        </Col>
+        <Col span="16">
+          <div class="flex flex-col items-start justify-around">
+            <div class="text-sm">昨日新增SVIP包月</div>
+            <div>
+              <div>
+                Android:
+                <span class="text-2xl font-semibold">{{ data.month_user.svip_android_add }}</span>
+              </div>
+              <div>
+                IOS:
+                <span class="text-2xl font-semibold">{{ data.month_user.svip_ios_add }}</span>
+              </div>
+            </div>
+          </div>
+        </Col>
+      </Row>
+    </CardGrid>
+    <CardGrid class="!w-1/5">
+      <Row>
+        <Col span="8">
+          <Icon icon="mingcute:vip-4-line" color="#f0908d" :size="40" />
+        </Col>
+        <Col span="16">
+          <div class="flex flex-col items-start justify-around">
+            <div class="text-sm">昨日流失SVIP包月</div>
+            <div>
+              <div>
+                Android:
+                <span class="text-2xl font-semibold">{{ data.month_user.svip_android_lose }}</span>
+              </div>
+              <div>
+                IOS:
+                <span class="text-2xl font-semibold">{{ data.month_user.svip_ios_lose }}</span>
+              </div>
+            </div>
+          </div>
+        </Col>
+      </Row>
+    </CardGrid>
+    <CardGrid class="!w-1/5">
+      <Row>
+        <Col span="8">
+          <Icon icon="tdesign:user-vip" color="#e7609e" :size="40" />
+        </Col>
+        <Col span="16">
+          <div class="flex flex-col items-start justify-around">
+            <div class="text-sm">SVIP昨日流失率</div>
+            <div class="text-2xl font-semibold">{{ data.month_user.svip_lost_rate }}%</div>
+          </div>
+        </Col>
+      </Row>
+    </CardGrid>
+    <CardGrid class="!w-1/5">
+      <Row>
+        <Col span="8">
+          <Icon icon="material-symbols:person-add-outline" color="#f0908d" :size="40" />
+        </Col>
+        <Col span="16">
+          <div class="flex flex-col items-start justify-around">
+            <div class="text-sm">SVIP较上月新增</div>
+            <div>
+              <div>
+                Android:
+                <span class="text-2xl font-semibold">{{
+                  data.month_user.svip_android_month_add
+                }}</span>
+              </div>
+              <div>
+                IOS:
+                <span class="text-2xl font-semibold">{{ data.month_user.svip_ios_month_add }}</span>
+              </div>
+            </div>
+          </div>
+        </Col>
+      </Row>
+    </CardGrid>
   </Card>
 </template>
 <script setup lang="ts">

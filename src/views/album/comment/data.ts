@@ -14,17 +14,14 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: ['album', 'name'],
     title: '剧集',
+    width: 180,
+    ellipsis: false,
     fixed: 'left',
   },
   {
     dataIndex: 'user',
     title: '用户',
     width: 180,
-  },
-  {
-    dataIndex: 'created_at',
-    title: '时间',
-    width: 150,
   },
   {
     dataIndex: 'content',
@@ -45,6 +42,11 @@ export const columns: BasicColumn[] = [
       const texts = value === 1 ? '虚拟' : '真实';
       return h(Badge, { color: color, text: texts });
     },
+  },
+  {
+    dataIndex: 'created_at',
+    title: '时间',
+    width: 150,
   },
   {
     dataIndex: 'is_filter_content',

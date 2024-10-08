@@ -23,11 +23,13 @@ export const columns: BasicColumn[] = [
         0: '#cd5e3c',
         1: '#38b48b',
         8: '#dccb18',
+        3: '#e60033',
       };
       const text = {
         0: '草稿',
         1: '已发送',
         8: '定时发送',
+        3: '发送失败',
       };
       return h(Tag, { color: color[value] }, () => text[value]);
     },
@@ -51,5 +53,11 @@ export const columns: BasicColumn[] = [
     title: '创建时间',
     dataIndex: 'created_at',
     width: 150,
+  },
+  {
+    title: '更新时间',
+    dataIndex: 'updated_at',
+    width: 150,
+    defaultHidden: true,
   },
 ];

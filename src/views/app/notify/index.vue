@@ -14,7 +14,7 @@
                 onClick: handleEdit.bind(null, record),
                 auth: ['app:notify:update'],
                 ifShow: () => {
-                  const is_expired = dayjs().diff(record.created_at, 'day') > 5;
+                  const is_expired = dayjs().diff(record.updated_at, 'day') > 5;
                   return !is_expired;
                 },
               },
@@ -42,7 +42,7 @@
   import { columns } from '@/views/app/notify/data';
   import HandleModal from '@/views/app/notify/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
-  import { messageDetail, messageList } from '@/api/app/notify';
+  import { messageDelete, messageDetail, messageList } from '@/api/app/notify';
   import dayjs from 'dayjs';
 
   const [registerTable, { reload }] = useTable({
@@ -52,8 +52,8 @@
     rowKey: 'system_messages_id',
     api: messageList,
     defSort: {
-      orderBy: 'system_messages_id',
-      orderType: 'desc',
+      orderBy: ['updated_at', 'system_messages_id'],
+      orderType: ['desc', 'desc'],
     },
     actionColumn: {
       title: '操作',
@@ -70,6 +70,10 @@
   }
   async function handleEdit(record: Recordable) {
     await messageDetail(record.system_messages_id);
+    await reload();
+  }
+  async function handleDelete(record: Recordable) {
+    await messageDelete(record.system_messages_id);
     await reload();
   }
 </script>

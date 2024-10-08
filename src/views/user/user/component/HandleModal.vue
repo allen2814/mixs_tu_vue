@@ -1,11 +1,5 @@
 <template>
-  <BasicModal
-    @register="registerModal"
-    v-bind="$attrs"
-    @ok="handleSubmit"
-    width="40%"
-    title="用户编辑"
-  >
+  <BasicModal @register="registerModal" v-bind="$attrs" @ok="handleSubmit" title="用户编辑">
     <BasicForm @register="registerForm" />
   </BasicModal>
 </template>
