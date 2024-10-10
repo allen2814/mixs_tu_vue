@@ -64,7 +64,7 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, TableImg as TableImage, useTable } from '@/components/Table';
-  import { columns } from '@/views/social/story/data';
+  import { columns, searchFormSchema } from '@/views/social/story/data';
   import HandleModal from '@/views/social/story/component/HandleBaseModal.vue';
   import { useModal } from '@/components/Modal';
   import { getStoryList, storyDelete, storyUpdate } from '@/api/social/story';
@@ -84,6 +84,14 @@
       title: '操作',
       width: 230,
       dataIndex: 'action',
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 50,
+      schemas: searchFormSchema,
+      baseColProps: {
+        span: 4,
+      },
     },
   });
 
