@@ -6,7 +6,9 @@ import { changeComment } from '@/api/social/story_comment';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
 import { getStoryList } from '@/api/social/story';
+import { usePermission } from '@/hooks/web/usePermission';
 
+const { hasPermission } = usePermission();
 export const columns: BasicColumn[] = [
   {
     dataIndex: ['story', 'title'],
@@ -170,6 +172,7 @@ export const searchSchemas: FormSchema[] = [
     field: 'user_id',
     label: '用户',
     component: 'ApiSelect',
+    ifShow: hasPermission('user:user:index'),
     componentProps: () => {
       const search = reactive({
         search_key: '',

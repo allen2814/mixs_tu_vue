@@ -16,6 +16,14 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'recommend_title',
+    label: '推荐标语',
+    component: 'Input',
+    colProps: {
+      lg: 24,
+    },
+  },
+  {
     field: 'user_id',
     label: '发布用户',
     component: 'ApiSelect',
