@@ -175,6 +175,7 @@ export const contentSchema: FormSchema[] = [
     required: true,
     componentProps: {
       showCount: true,
+      allowClear: false,
       autosize: {
         minRows: 20,
         maxRows: 24,

@@ -1,11 +1,16 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Badge, Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
-    title: '标题',
+    title: '书名',
     dataIndex: 'title',
+    ellipsis: false,
+  },
+  {
+    title: '推荐标语',
+    dataIndex: 'recommend_title',
     ellipsis: false,
   },
   {
@@ -15,7 +20,7 @@ export const columns: BasicColumn[] = [
   {
     title: '作者',
     dataIndex: 'author',
-    width: 150,
+    width: 130,
     customRender: ({ record }) => {
       return record.author?.nickname;
     },
@@ -87,7 +92,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '排序',
-    width: 150,
+    width: 120,
     dataIndex: 'sort_order',
     edit: true,
     editComponent: 'InputNumber',
@@ -96,11 +101,58 @@ export const columns: BasicColumn[] = [
     title: '创建时间',
     dataIndex: 'created_at',
     width: 150,
+    defaultHidden: true,
   },
   {
     title: '更新时间',
     dataIndex: 'updated_at',
     defaultHidden: true,
     width: 150,
+  },
+];
+
+export const searchFormSchema: FormSchema[] = [
+  {
+    field: 'search_key',
+    label: '书名',
+    component: 'Input',
+  },
+  {
+    field: 'author_name',
+    label: '作者',
+    component: 'Input',
+  },
+  {
+    field: 'is_vip',
+    label: 'VIP',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
+      ],
+    },
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '发布', value: 1 },
+        { label: '下架', value: 0 },
+      ],
+    },
+  },
+  {
+    field: 'is_hot',
+    label: '热门',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
+      ],
+    },
   },
 ];
