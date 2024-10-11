@@ -4,7 +4,7 @@ import { Avatar, Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
-    dataIndex: 'user_id',
+    dataIndex: ['user_id'],
     title: 'ID',
     width: 80,
   },
@@ -13,8 +13,12 @@ export const columns: BasicColumn[] = [
     title: '昵称',
   },
   {
-    dataIndex: 'name',
+    dataIndex: ['name'],
     title: '用户名',
+  },
+  {
+    dataIndex: ['ip'],
+    title: 'ip',
   },
   {
     dataIndex: ['info', 'avatar'],
@@ -43,15 +47,16 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'coupon',
+    dataIndex: ['coupon'],
     title: '券',
     width: 100,
+    defaultHidden: true,
     customRender: ({ value }) => {
       return value;
     },
   },
   {
-    dataIndex: 'status',
+    dataIndex: ['status'],
     title: '状态',
     width: 120,
     customRender: ({ value }) => {
@@ -71,7 +76,7 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: 'created_at',
+    dataIndex: ['created_at'],
     title: '创建时间',
     width: 150,
   },
