@@ -16,6 +16,14 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'recommend_title',
+    label: '推荐标语',
+    component: 'Input',
+    colProps: {
+      lg: 24,
+    },
+  },
+  {
     field: 'user_id',
     label: '发布用户',
     component: 'ApiSelect',
@@ -175,6 +183,7 @@ export const contentSchema: FormSchema[] = [
     required: true,
     componentProps: {
       showCount: true,
+      allowClear: false,
       autosize: {
         minRows: 20,
         maxRows: 24,
