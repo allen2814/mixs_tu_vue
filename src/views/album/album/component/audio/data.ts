@@ -266,6 +266,74 @@ export const schemas: FormSchema[] = [
     show: false,
   },
   {
+    field: 'is_svip',
+    label: '是否SVIP',
+    required: true,
+    component: 'RadioGroup',
+    defaultValue: 0,
+    colProps: { span: 12 },
+    componentProps: ({ formModel }) => {
+      return {
+        options: [
+          {
+            label: '是',
+            value: 1,
+          },
+          {
+            label: '否',
+            value: 0,
+          },
+        ],
+        onChange(value) {
+          let d: number;
+          d = Number(value);
+          if (value.target) {
+            d = Number(value.target.value);
+          }
+          if (d === 1) {
+            formModel.is_free = 1;
+          }
+        },
+      };
+    },
+  },
+  {
+    field: 'svip_expiration',
+    label: 'SVIP截止时间',
+    component: 'DatePicker',
+    required: true,
+    helpMessage: '设置SVIP用户可听的截止时间,时间之后关闭svip可听',
+    colProps: { span: 12 },
+    componentProps: () => {
+      const currentValue = dayjs().add(1, 'hour').format('HH:mm');
+      return {
+        valueFormat: 'YYYY-MM-DD HH:mm',
+        showNow: false,
+        showTime: {
+          format: 'HH:mm',
+          defaultValue: dayjs(currentValue, 'HH:mm'),
+        },
+        disabledDate: (current) => {
+          return current && current < dayjs().startOf('day');
+        },
+      };
+    },
+    //添加规则,选择的时间必须大于当前时间
+    rules: [
+      {
+        validator: (_, value) => {
+          if (value && dayjs(value).isBefore(dayjs())) {
+            return Promise.reject('时间必须大于当前时间');
+          }
+          return Promise.resolve();
+        },
+      },
+    ],
+    ifShow: ({ values }) => {
+      return values.is_svip == 1;
+    },
+  },
+  {
     field: 'is_free',
     label: '是否VIP',
     required: true,
@@ -283,6 +351,9 @@ export const schemas: FormSchema[] = [
           value: 0,
         },
       ],
+    },
+    dynamicDisabled: ({ values }) => {
+      return values.is_svip == 1;
     },
   },
   {
@@ -345,6 +416,7 @@ export const schemas: FormSchema[] = [
     label: '发布时间',
     component: 'DatePicker',
     colProps: { span: 18 },
+    required: true,
     componentProps: () => {
       const currentValue = dayjs().add(1, 'hour').format('HH:mm');
       return {
