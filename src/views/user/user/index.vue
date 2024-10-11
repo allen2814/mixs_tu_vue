@@ -5,7 +5,17 @@
         <a-button type="primary" @click="handleCreate" v-auth="['user:user:save']">新增</a-button>
       </template>
       <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'action'">
+        <template v-if="column.key === 'ip'">
+          <div class="text-center">
+            <div>
+              <span class="whitespace-pre-wrap">{{ record.info.ip }}</span>
+            </div>
+            <div>
+              <span class="whitespace-pre-wrap">{{ record.ip_address }}</span>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
               {
