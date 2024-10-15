@@ -31,6 +31,13 @@
                   <span class="whitespace-pre-wrap">{{ record.nickname }} </span>
                 </a>
               </div>
+              <div>
+                <span class="text-gray-400">IP: </span>
+                <span class="whitespace-pre-wrap">{{ record.ip }} </span>
+              </div>
+              <div>
+                <span class="whitespace-pre-wrap">{{ record.ip_address }} </span>
+              </div>
             </div>
           </template>
           <template v-else-if="column.key === 'total'">
