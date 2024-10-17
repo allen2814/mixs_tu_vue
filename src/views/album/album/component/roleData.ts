@@ -56,7 +56,7 @@ export const schemas: FormSchema[] = [
           value: 1,
         },
         {
-          label: '选择',
+          label: '选择已有',
           value: 2,
         },
       ],
@@ -134,6 +134,58 @@ export const schemas: FormSchema[] = [
     ifShow: ({ model }) => {
       return model.type === 1;
     },
+    componentProps: {
+      options: [
+        {
+          label: '是',
+          value: 1,
+        },
+        {
+          label: '否',
+          value: 0,
+        },
+      ],
+    },
+  },
+];
+
+export const editSchemas: FormSchema[] = [
+  {
+    field: 'role.avatar',
+    label: '角色头像',
+    component: 'CropperAvatar',
+    componentProps: {
+      accept: ['png', 'jpg', 'jpeg'],
+      uploadParams: {
+        storage_mode: 2,
+      },
+      uploadApi: uploadImgApi,
+      name: 'image',
+      width: 100,
+      maxSize: 5,
+      maxNumber: 1,
+      multiple: false,
+      showBtn: false,
+    },
+  },
+  {
+    field: 'role.name',
+    label: '角色名称',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'sort_order',
+    label: '排序',
+    component: 'InputNumber',
+    helpMessage: '数值越小越靠前',
+    required: true,
+  },
+  {
+    field: 'role.is_feeding',
+    label: '允许投喂',
+    component: 'RadioGroup',
+    defaultValue: 1,
     componentProps: {
       options: [
         {

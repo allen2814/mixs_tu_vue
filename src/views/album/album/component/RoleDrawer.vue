@@ -12,12 +12,12 @@
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
-              /*{
+              {
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
                 auth: ['album:role:update'],
-              },*/
+              },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
@@ -37,6 +37,7 @@
   </BasicDrawer>
   <RoleModal @register="registerModal" @success="reload" />
   <CvModal @register="registerCvModal" />
+  <RoleEditModal @register="registerRoleEditModal" @success="reload" />
 </template>
 
 <script setup lang="ts">
@@ -47,8 +48,9 @@
   import RoleModal from '@/views/album/album/component/RoleModal.vue';
   import { useDrawerInner } from '@/components/Drawer';
   import { useModal } from '@/components/Modal';
-  import { AlbumRoleDelete, albumRoleList, roleDelete } from '@/api/album/role';
+  import { AlbumRoleDelete, albumRoleList } from '@/api/album/role';
   import CvModal from '@/views/album/album/component/CvModal.vue';
+  import RoleEditModal from '@/views/album/album/component/RoleEditModal.vue';
 
   const albumId = ref();
   const searchInfo = {
@@ -82,11 +84,13 @@
 
   const [registerModal, { openModal }] = useModal();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
+  const [registerRoleEditModal, { openModal: openRoleEditModal }] = useModal();
+
   function handleCreate() {
     openModal(true, { isUpdate: false, albumId: albumId.value });
   }
   function handleEdit(record) {
-    openModal(true, { isUpdate: true, record });
+    openRoleEditModal(true, { ...record });
   }
   async function handleDelete(record) {
     await AlbumRoleDelete(record.role_id, record.album_id);
