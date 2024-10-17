@@ -72,7 +72,12 @@
         </Col>
         <Col span="16">
           <div class="flex flex-col items-start">
-            <div class="text-sm">连续包月用户数</div>
+            <div class="text-sm"
+              >连续包月用户数
+              <span class="text-lg font-semibold">
+                [{{ data.month_user.android + data.month_user.ios }}]
+              </span>
+            </div>
             <div>
               <div>
                 Android: <span class="text-2xl font-semibold">{{ data.month_user.android }}</span>
@@ -172,7 +177,12 @@
         </Col>
         <Col span="16">
           <div class="flex flex-col items-start">
-            <div class="text-sm">SVIP包月用户数</div>
+            <div class="text-sm"
+              >SVIP包月用户数
+              <span class="text-lg font-semibold">
+                [{{ data.month_user.svip_android + data.month_user.svip_ios }}]
+              </span>
+            </div>
             <div>
               <div>
                 Android:
