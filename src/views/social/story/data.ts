@@ -91,6 +91,22 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    title: '抢先',
+    dataIndex: 'ahead',
+    width: 80,
+    customRender: ({ value }) => {
+      const color = {
+        '0': 'red',
+        '1': 'green',
+      };
+      const text = {
+        '0': '否',
+        '1': '是',
+      };
+      return h(Badge, { color: color[value], text: text[value] });
+    },
+  },
+  {
     title: '排序',
     width: 120,
     dataIndex: 'sort_order',
@@ -147,6 +163,17 @@ export const searchFormSchema: FormSchema[] = [
   {
     field: 'is_hot',
     label: '热门',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
+      ],
+    },
+  },
+  {
+    field: 'ahead',
+    label: '抢先',
     component: 'Select',
     componentProps: {
       options: [

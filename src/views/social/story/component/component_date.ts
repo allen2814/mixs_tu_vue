@@ -137,6 +137,19 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'ahead',
+    label: '抢先',
+    component: 'RadioGroup',
+    defaultValue: 0,
+    required: true,
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
+      ],
+    },
+  },
+  {
     field: 'cover_image',
     label: '封面',
     component: 'ImageUpload',
