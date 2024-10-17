@@ -3,13 +3,12 @@ import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/setting/crontab';
-import { schemas } from '@/views/ad/ks/app/data';
 
 export const columns: BasicColumn[] = [
   {
     dataIndex: 'name',
     title: '任务名称',
-    width: 180,
+    ellipsis: false,
   },
   {
     dataIndex: 'type',
@@ -54,6 +53,7 @@ export const columns: BasicColumn[] = [
         checkedValue: 1,
         unCheckedValue: 2,
         loading: record.pendingStatus,
+        // @ts-ignore
         onChange(checked: number) {
           record.pendingStatus = true;
           const { createMessage } = useMessage();

@@ -10,7 +10,7 @@
   import { BasicForm, useForm } from '@/components/Form';
   import { computed, ref, unref } from 'vue';
   import { schemas } from '@/views/album/album/component/roleData';
-  import { roleSave, roleUpdate } from '@/api/album/role';
+  import { roleSave } from '@/api/album/role';
 
   const albumId = ref<number>(0);
   const rowKey = ref<number>(0);
@@ -18,7 +18,6 @@
   const emit = defineEmits(['success']);
   const title = computed(() => (isUpdate.value ? '编辑角色' : '新增角色'));
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
-    console.log(e);
     isUpdate.value = e.isUpdate;
     resetFields();
     if (unref(isUpdate)) {
@@ -42,9 +41,7 @@
         value.role.avatar = value.role.avatar.data;
       }
       changeOkLoading(true);
-      if (unref(isUpdate)) {
-        await roleUpdate(rowKey.value, value);
-      } else {
+      if (!unref(isUpdate)) {
         await roleSave({ album_id: albumId.value, ...value });
       }
       emit('success');

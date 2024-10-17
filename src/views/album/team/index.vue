@@ -42,7 +42,11 @@
     title: '制作组列表',
     api: teamList,
     columns,
-    rowKey: 'id',
+    rowKey: 'user_product_team_id',
+    defSort: {
+      orderBy: 'user_product_team_id',
+      orderType: 'desc',
+    },
     actionColumn: {
       width: 150,
       title: '操作',
@@ -59,7 +63,7 @@
     });
   }
   async function handleDelete(record: Recordable) {
-    await teamDelete(record.id);
+    await teamDelete(record.user_product_team_id);
     reload();
   }
   function handleCreate() {
