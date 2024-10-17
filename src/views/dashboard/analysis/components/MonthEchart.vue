@@ -29,7 +29,7 @@
         valueFormatter: (value) => value,
       },
       legend: {
-        data: ['当日预计流水', '当日实际流水', '当日实际毛利'],
+        data: ['当日预计流水', '当日实际流水', '当日总流水', '当日总毛利'],
       },
       grid: {
         left: '3%',
@@ -82,11 +82,17 @@
         {
           name: '当日实际流水',
           smooth: true,
+          data: data.vip,
+          type: 'line',
+        },
+        {
+          name: '当日总流水',
+          smooth: true,
           data: data.actual,
           type: 'line',
         },
         {
-          name: '当日实际毛利',
+          name: '当日总毛利',
           smooth: true,
           data: data.earnings,
           type: 'line',

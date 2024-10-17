@@ -34,7 +34,7 @@
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
             <div class="text-sm">昨日实际扣费</div>
-            <div class="text-2xl font-semibold mt-2">{{ data.money.actual_money }}</div>
+            <div class="text-2xl font-semibold mt-2">{{ data.money.vip_money }}</div>
           </div>
         </Col>
       </Row>
