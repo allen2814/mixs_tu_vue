@@ -238,7 +238,6 @@
       label: '更新时间',
       field: 'cron_date',
       component: 'DatePicker',
-      required: true,
       colProps: { span: 12 },
       ifShow: ({ values }) => {
         return values['info.status'] === 2 && values['info.series_type'] === 2;
