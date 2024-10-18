@@ -77,7 +77,7 @@
         //判断是否为空或者为null,则改为数组类型
         info.lrc_url = info.lrc_url ? [info.lrc_url] : [];
       }
-
+      info.duration = e.record.duration;
       await setFieldsValue({ ...e.record });
     } else {
       const order = await counts(album_id);
