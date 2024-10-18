@@ -46,7 +46,7 @@
         </Col>
         <Col span="16">
           <div class="flex flex-col items-start justify-around">
-            <div class="text-sm">较昨日新增</div>
+            <div class="text-sm">昨日扣款成功率</div>
             <div class="text-2xl font-semibold mt-2">{{ data.money.rate }}%</div>
           </div>
         </Col>
