@@ -14,6 +14,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'content',
     title: '反馈内容',
+    ellipsis: false,
   },
   {
     dataIndex: 'img_url',
