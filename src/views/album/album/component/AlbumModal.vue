@@ -75,6 +75,7 @@
   import { createAlbum, seriesList, updateAlbum } from '@/api/album/album';
   import { listSort } from '@/api/album/sort';
   import { uploadImgApi } from '@/api/sys/upload';
+  import dayjs from 'dayjs';
 
   const inputRef = ref();
   const state = reactive({
@@ -198,32 +199,6 @@
       },
     },
     {
-      label: '更新时间',
-      field: 'cron_rule_date',
-      fields: ['cron_rule_time'],
-      component: 'Select',
-      required: true,
-      colSlot: 'cron_rule',
-      colProps: { span: 12 },
-      ifShow: ({ values }) => {
-        return values['info.status'] === 2;
-      },
-    },
-    {
-      field: 'info.origin',
-      label: '创作类型',
-      component: 'RadioGroup',
-      defaultValue: 1,
-      required: true,
-      colProps: { span: 12 },
-      componentProps: {
-        options: [
-          { label: '原创', value: 1 },
-          { label: '转载', value: 2 },
-        ],
-      },
-    },
-    {
       field: 'info.series_type',
       label: '系列类型',
       required: true,
@@ -244,6 +219,67 @@
             label: '多季',
             value: 3,
           },
+        ],
+      },
+    },
+    {
+      label: '更新时间',
+      field: 'cron_rule_date',
+      fields: ['cron_rule_time'],
+      component: 'Input',
+      required: true,
+      colSlot: 'cron_rule',
+      colProps: { span: 12 },
+      ifShow: ({ values }) => {
+        return values['info.status'] === 2 && values['info.series_type'] !== 2;
+      },
+    },
+    {
+      label: '更新时间',
+      field: 'cron_date',
+      component: 'DatePicker',
+      required: true,
+      colProps: { span: 12 },
+      ifShow: ({ values }) => {
+        return values['info.status'] === 2 && values['info.series_type'] === 2;
+      },
+      componentProps: () => {
+        const currentValue = dayjs().add(1, 'hour').format('HH:mm');
+        return {
+          valueFormat: 'YYYY-MM-DD HH:mm',
+          showNow: false,
+          showTime: {
+            format: 'HH:mm',
+            defaultValue: dayjs(currentValue, 'HH:mm'),
+          },
+          disabledDate: (current) => {
+            return current && current < dayjs().startOf('day');
+          },
+        };
+      },
+      //添加规则,选择的时间必须大于当前时间
+      rules: [
+        {
+          validator: (_, value) => {
+            if (value && dayjs(value).isBefore(dayjs())) {
+              return Promise.reject('更新时间必须大于当前时间');
+            }
+            return Promise.resolve();
+          },
+        },
+      ],
+    },
+    {
+      field: 'info.origin',
+      label: '创作类型',
+      component: 'RadioGroup',
+      defaultValue: 1,
+      required: true,
+      colProps: { span: 12 },
+      componentProps: {
+        options: [
+          { label: '原创', value: 1 },
+          { label: '转载', value: 2 },
         ],
       },
     },

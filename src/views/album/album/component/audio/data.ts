@@ -22,7 +22,7 @@ export const columns: BasicColumn[] = [
     width: 220,
   },
   {
-    dataIndex: ['info', 'duration'],
+    dataIndex: ['duration'],
     title: '时长',
     width: 120,
     customRender: ({ value }) => {
