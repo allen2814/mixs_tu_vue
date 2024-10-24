@@ -9,11 +9,11 @@
           </div>
           <div>
             <span class="text-gray-400">SVIP: </span>
-            <span class="whitespace-pre-wrap">{{ getListData(current).svip_money }}</span>
+            <span class="whitespace-pre-wrap">{{ getListData(current).svip_total }}</span>
           </div>
           <div>
             <span class="text-gray-400">VIP: </span>
-            <span class="whitespace-pre-wrap">{{ getListData(current).vip_money }}</span>
+            <span class="whitespace-pre-wrap">{{ getListData(current).vip_total }}</span>
           </div>
         </div>
       </template>
@@ -32,7 +32,6 @@
     data.value = await calendarData();
   });
   async function handlePanelChange(value: dayjs, mode) {
-    console.log('panelChange', value.year(), value.month(), mode);
     data.value = await calendarData({ month: value.month() + 1, year: value.year() });
   }
 
