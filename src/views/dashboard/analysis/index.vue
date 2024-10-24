@@ -17,7 +17,7 @@
   import Month from '@/views/dashboard/analysis/Month.vue';
   import Calendar from '@/views/dashboard/analysis/Calendar.vue';
 
-  const activeKey = ref('tab3');
+  const activeKey = ref('tab1');
   const components = { tab1: Base, tab2: Month, tab3: Calendar };
   const tabListTitle = [
     {
