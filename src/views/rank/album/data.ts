@@ -8,9 +8,17 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'total_click_sum',
     title: '总播放量',
-    defaultSortOrder: 'descend',
     sortDirections: ['descend'],
     sorter: true,
+  },
+  {
+    dataIndex: 'heat_value',
+    title: '热度值',
+    sortDirections: ['descend'],
+    sorter: false,
+    customRender: ({ value }) => {
+      return value.toFixed(2) + 'w';
+    },
   },
   {
     dataIndex: 'day_click_sum',
