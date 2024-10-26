@@ -347,7 +347,7 @@ export const searchSchemas: FormSchema[] = [
       return {
         api: listAlbums,
         resultField: 'items',
-        labelField: 'info.name',
+        labelField: 'album_name',
         valueField: 'album_id',
         immediate: true,
         showSearch: true,
@@ -356,6 +356,26 @@ export const searchSchemas: FormSchema[] = [
         onSearch: debounce((e) => {
           searchAdver.keyword = e;
         }, 500),
+      };
+    },
+  },
+  {
+    field: 'album_sound_id',
+    label: '评论章节',
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      if (!formModel.album_id) {
+        return {
+          options: [],
+        };
+      }
+      return {
+        immediate: false,
+        api: getAudioList,
+        params: { album_id: formModel.album_id },
+        resultField: 'items',
+        labelField: 'info.full_name',
+        valueField: 'album_sound_id',
       };
     },
   },
