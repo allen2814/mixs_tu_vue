@@ -14,6 +14,11 @@
             </div>
           </div>
         </template>
+        <template v-else-if="column.key === 'heat_value'">
+          <div class="text-center">
+            <div>{{ record.heat_value.toFixed(2) }}w</div>
+          </div>
+        </template>
       </template>
     </BasicTable>
   </div>
@@ -22,7 +27,7 @@
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
   import { rankAlbumList } from '@/api/rank/album';
-  import { columns } from '@/views/rank/album/data';
+  import { columns, searchSchemas } from '@/views/rank/album/data';
 
   const [registerTable] = useTable({
     title: '剧集播放数据',
@@ -32,6 +37,14 @@
       return {
         orderBy: sortInfo.field,
       };
+    },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 80,
+      baseColProps: {
+        span: 6,
+      },
+      schemas: searchSchemas,
     },
   });
 </script>
