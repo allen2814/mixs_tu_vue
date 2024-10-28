@@ -12,3 +12,13 @@ export function updateRecommend(id: number, params: any) {
 export function deleteRecommend(id: number) {
   return defHttp.delete({ url: '/featured/album/delete', params: { ids: id } });
 }
+
+export function saveRecCv(params: any) {
+  return defHttp.post({
+    url: '/featured/cv/save',
+    params,
+  });
+}
+export function recCvList(params: any) {
+  return defHttp.get({ url: '/featured/cv/index', params });
+}

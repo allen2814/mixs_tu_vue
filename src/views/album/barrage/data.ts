@@ -7,6 +7,7 @@ import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
 import { formatSecondsToHMS } from '@/views/user/history/component/componentData';
+import { getAudioList } from '@/api/album/audio';
 
 export const columns: BasicColumn[] = [
   {
@@ -164,6 +165,26 @@ export const searchSchemas: FormSchema[] = [
         onSearch: debounce((e) => {
           searchAdver.keyword = e;
         }, 500),
+      };
+    },
+  },
+  {
+    field: 'album_sound_id',
+    label: '评论章节',
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      if (!formModel.album_id) {
+        return {
+          options: [],
+        };
+      }
+      return {
+        immediate: false,
+        api: getAudioList,
+        params: { album_id: formModel.album_id },
+        resultField: 'items',
+        labelField: 'info.full_name',
+        valueField: 'album_sound_id',
       };
     },
   },
