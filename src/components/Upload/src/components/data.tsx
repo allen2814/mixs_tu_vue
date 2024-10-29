@@ -14,11 +14,23 @@ export function createTableColumns(): FileBasicColumn[] {
   return [
     {
       dataIndex: 'thumbUrl',
-      title: t('component.upload.legend'),
-      width: 100,
-      customRender: ({ record }) => {
-        const { thumbUrl } = (record as FileItem) || {};
-        return thumbUrl && <ThumbUrl fileUrl={thumbUrl} />;
+      title: t('component.upload.preview'),
+      width: 80,
+      customRender: ({ record, url }) => {
+        const { file, type } = (record as PreviewFileItem) || {};
+        if (type && ['wav', 'flac', 'mp3'].includes(type)) {
+          return <audio src={URL.createObjectURL(file)} controls="true"></audio>;
+        }
+        if (type && ['mp4'].includes(type)) {
+          return (
+            <video
+              style={{ width: '100px', height: '100px' }}
+              src={URL.createObjectURL(file)}
+              controls="true"
+            ></video>
+          );
+        }
+        return isImgTypeByName(url) && <ThumbUrl fileUrl={url} />;
       },
     },
     {
@@ -37,7 +49,7 @@ export function createTableColumns(): FileBasicColumn[] {
         }
         return (
           <div>
-            <p class="truncate mb-1 max-w-[280px]" title={text}>
+            <p class="truncate mb-1 max-w-[100px]" title={text}>
               {text}
             </p>
             <Progress percent={percent} size="small" status={status} />
@@ -98,10 +110,13 @@ export function createPreviewColumns(): BasicColumn[] {
   return [
     {
       dataIndex: 'url',
-      title: t('component.upload.legend'),
+      title: t('component.upload.preview'),
       width: 100,
       customRender: ({ record }) => {
-        const { url } = (record as PreviewFileItem) || {};
+        const { url, type } = (record as PreviewFileItem) || {};
+        if (type && ['wav', 'flac', 'mp3', 'mp4'].includes(type)) {
+          return <audio src={url} controls="true"></audio>;
+        }
         return isImgTypeByName(url) && <ThumbUrl fileUrl={url} />;
       },
     },
