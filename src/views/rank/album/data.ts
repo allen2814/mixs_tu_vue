@@ -71,18 +71,48 @@ export const searchSchemas: FormSchema[] = [
     componentProps: {
       options: [
         {
-          label: '全一季',
-          value: 1,
+          label: '连续季',
+          value: '1,3',
         },
         {
           label: '全一期',
-          value: 2,
+          value: '2',
         },
-        {
-          label: '多季',
-          value: 3,
-        },
+        // {
+        //   label: '多季',
+        //   value: 3,
+        // },
       ],
+    },
+  },
+];
+
+export const schemas: FormSchema[] = [
+  {
+    field: 'initial_value',
+    label: '初始值',
+    component: 'InputNumber',
+    required: true,
+    componentProps: {
+      disabled: true,
+    },
+  },
+  {
+    field: 'minimum_value',
+    label: '最低值',
+    component: 'InputNumber',
+    rules: [{ required: true, message: '请输入正确的最低值' }],
+    componentProps: {
+      maxlength: 6,
+    },
+  },
+  {
+    field: 'decay_coefficient',
+    label: '衰减系数',
+    component: 'InputNumber',
+    required: true,
+    componentProps: {
+      disabled: true,
     },
   },
 ];

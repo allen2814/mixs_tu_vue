@@ -138,6 +138,7 @@
         span: 4,
       },
       schemas: searchSchemas,
+      autoSubmitOnEnter: true,
     },
   });
 
