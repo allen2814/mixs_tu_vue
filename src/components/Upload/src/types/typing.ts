@@ -29,6 +29,7 @@ export interface PreviewFileItem {
   url: string;
   name: string;
   type: string;
+  file?: FileItem;
 }
 
 export interface FileBasicColumn extends Omit<BasicColumn, 'customRender'> {
