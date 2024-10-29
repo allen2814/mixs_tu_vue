@@ -18,7 +18,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'heat_value',
     title: '热度值',
     sortDirections: ['descend'],
-    sorter: false,
+    sorter: true,
   },
   {
     dataIndex: 'day_click_sum',
