@@ -2,7 +2,7 @@
   <div class="p-2">
     <Calendar @panel-change="handlePanelChange" @select="handleSelect">
       <template #dateCellRender="{ current }">
-        <div class="text-center" v-if="getListData(current)">
+        <div class="text-center" v-if="getListData(current)" :style="{ background: '' }">
           <div>
             <span class="text-gray-400">包月金额: </span>
             <span class="whitespace-pre-wrap">{{ getListData(current).actual_money }}</span>
