@@ -1,5 +1,5 @@
 <template>
-  <BasicModal v-bind="$attrs" @register="registerModal" @ok="handleSubmit" title="编辑热度值">
+  <BasicModal v-bind="$attrs" @register="registerModal" @ok="handleSubmit" :title="title">
     <BasicForm @register="registerForm" />
   </BasicModal>
 </template>
@@ -13,9 +13,11 @@
 
   const emit = defineEmits(['success']);
   const rowId = ref(0);
+  const title = ref('');
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
-    const { record: { album_id } = {}, record } = e ?? {};
+    const { record: { album_id, album_name } = {}, record } = e ?? {};
     rowId.value = album_id;
+    title.value = album_name;
     resetFields();
     setFieldsValue(record);
   });
