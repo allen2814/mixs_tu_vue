@@ -1,7 +1,7 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
-      <template #bodyCell="{ column, record }">
+      <template #bodyCell="{ column, record = {} }">
         <template v-if="column.key === 'album'">
           <div class="text-center">
             <div>
@@ -15,21 +15,30 @@
           </div>
         </template>
         <template v-else-if="column.key === 'heat_value'">
-          <div class="text-center">
-            <div>{{ record.heat_value.toFixed(2) }}w</div>
-          </div>
+          <Popover trigger="hover" @click="handleModel(record)">
+            <template #content>
+              <p>初始值：{{ record.initial_value ?? '--' }}</p>
+              <p>最低值：{{ record.minimum_value ?? '--' }}</p>
+              <p>衰减系数：{{ record.decay_coefficient?.toFixed?.(2) ?? '--' }}</p>
+            </template>
+            <a>{{ record.heat_value?.toFixed?.(2) }}w</a>
+          </Popover>
         </template>
       </template>
     </BasicTable>
+    <HandleModal @register="registerModal" @success="reload" />
   </div>
 </template>
 
 <script setup lang="ts">
+  import { Popover } from 'ant-design-vue';
   import { BasicTable, useTable } from '@/components/Table';
   import { rankAlbumList } from '@/api/rank/album';
   import { columns, searchSchemas } from '@/views/rank/album/data';
+  import { useModal } from '@/components/Modal';
+  import HandleModal from './HandleModal.vue';
 
-  const [registerTable] = useTable({
+  const [registerTable, { reload }] = useTable({
     title: '剧集播放数据',
     api: rankAlbumList,
     columns,
@@ -47,4 +56,9 @@
       schemas: searchSchemas,
     },
   });
+  const [registerModal, { openModal }] = useModal();
+
+  const handleModel = (record) => {
+    openModal(true, { isUpdate: true, record });
+  };
 </script>
