@@ -19,7 +19,7 @@
             <template #content>
               <p>初始值：{{ record.initial_value ?? '--' }}</p>
               <p>最低值：{{ record.minimum_value ?? '--' }}</p>
-              <p>衰减系数：{{ record.decay_coefficient?.toFixed?.(2) ?? '--' }}</p>
+              <p>衰减系数：{{ record.decay_coefficient?.toFixed?.(4) ?? '--' }}</p>
             </template>
             <a>{{ record.heat_value?.toFixed?.(2) }}w</a>
           </Popover>
