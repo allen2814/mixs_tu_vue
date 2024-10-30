@@ -1,8 +1,7 @@
 import { defHttp } from '@/utils/http/axios';
 
 //剧集播放排行-列表
-export function rankAlbumList(e: any) {
-  const params = { is_commercial: 1, ...e };
+export function rankAlbumList(params: any) {
   return defHttp.get({
     url: '/rank/album/index',
     params,

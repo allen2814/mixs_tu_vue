@@ -79,6 +79,7 @@
       orderBy: 'heat_value',
       orderType: 'descend',
     },
+    searchInfo: activeKey,
     useSearchForm: true,
     formConfig: {
       labelWidth: 80,
