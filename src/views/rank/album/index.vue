@@ -72,7 +72,12 @@
     sortFn: (sortInfo) => {
       return {
         orderBy: sortInfo.field,
+        orderType: sortInfo.order,
       };
+    },
+    defSort: {
+      orderBy: 'heat_value',
+      orderType: 'descend',
     },
     useSearchForm: true,
     formConfig: {
