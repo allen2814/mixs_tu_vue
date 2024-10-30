@@ -31,7 +31,7 @@
           </template>
         </template>
       </BasicTable>
-      <HandleModal @register="registerModal" @success="reload" />
+      <HandleModal @register="registerModal" @success="handleSuccess" />
     </Card>
   </div>
 </template>
@@ -61,7 +61,8 @@
   ];
 
   const title = computed(() => {
-    return `${tabList[activeKey.is_commercial].tab}播放数据`;
+    const key = tabList.filter((item) => item.key === activeKey.is_commercial)[0].tab;
+    return `${key}播放数据`;
   });
 
   const [registerTable, { reload }] = useTable({
@@ -89,6 +90,13 @@
   };
   const handleTabChange = (key) => {
     activeKey.is_commercial = key;
+    {
+      reload({
+        searchInfo: activeKey,
+      });
+    }
+  };
+  const handleSuccess = () => {
     {
       reload({
         searchInfo: activeKey,

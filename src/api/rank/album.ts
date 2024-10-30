@@ -11,7 +11,6 @@ export function rankAlbumList(e: any) {
 
 //剧集播放排行-热度值编辑
 export function rankAlbumUpdate(data) {
-  console.log(data, 'data');
   const { album_id } = data;
   return defHttp.put({
     url: `/rank/album/update/${album_id}`,
