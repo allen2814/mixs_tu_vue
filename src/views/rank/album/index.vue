@@ -46,17 +46,17 @@
   import HandleModal from './HandleModal.vue';
 
   const activeKey = reactive({
-    is_commercial: 0,
+    is_commercial: 1,
   });
 
   const tabList = [
     {
-      tab: '免费剧',
-      key: 0,
-    },
-    {
       tab: '商剧',
       key: 1,
+    },
+    {
+      tab: '免费剧',
+      key: 0,
     },
   ];
 
