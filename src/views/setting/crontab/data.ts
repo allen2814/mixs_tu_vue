@@ -3,6 +3,7 @@ import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeStatus } from '@/api/setting/crontab';
+import { taskNameColor } from '@/utils/const';
 
 export const columns: BasicColumn[] = [
   {
@@ -15,9 +16,7 @@ export const columns: BasicColumn[] = [
     title: '任务类型',
     width: 180,
     customRender: ({ value }) => {
-      const name = { 1: '命令任务', 2: '类任务', 3: 'URL任务', 4: 'PHP脚本任务' };
-      const color = { 1: '#b7d332', 2: '#108b96', 3: '#895b8a', 4: '#c7dc68' };
-      return h(Tag, { color: color[value] }, () => name[value]);
+      return h(Tag, { color: taskNameColor[value]?.color }, () => taskNameColor[value]?.name);
     },
   },
   {
