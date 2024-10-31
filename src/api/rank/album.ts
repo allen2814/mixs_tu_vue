@@ -16,3 +16,10 @@ export function rankAlbumUpdate(data) {
     data,
   });
 }
+
+export function rankAlbumChart(params: any) {
+  return defHttp.get({
+    url: '/rank/album/echarts',
+    params,
+  });
+}
