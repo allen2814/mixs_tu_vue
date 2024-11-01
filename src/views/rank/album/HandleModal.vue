@@ -19,7 +19,7 @@
   const emit = defineEmits(['success']);
   const rowId = ref(0);
   const title = ref('');
-  const echartData = ref(null);
+  const echartData = ref({});
   const type = ref('hour');
   const num = ref(24);
   const component = {

@@ -2,10 +2,10 @@
   <div>
     <GrowCard :loading="loading" class="enter-y" />
     <SiteAnalysis class="!my-4 enter-y" :loading="loading" />
-    <div class="md:flex enter-y">
-      <DetailTable class="md:w-2/3 h-full w-full" :loading="loading" />
-      <SalesProductPie class="md:w-1/3 w-full" />
-    </div>
+    <!-- <div class="md:flex enter-y"> -->
+    <DetailTable class="h-full w-full" :loading="loading" />
+    <SalesProductPie class="w-full" />
+    <!-- </div> -->
   </div>
 </template>
 <script lang="ts" setup>

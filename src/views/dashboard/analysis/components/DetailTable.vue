@@ -29,6 +29,30 @@
         dataIndex: 'new_users',
       },
       {
+        title: '新增付费用户数',
+        dataIndex: 'pay_users',
+      },
+      {
+        title: '24小时付费转化率',
+        dataIndex: 'rate_1',
+        customRender: ({ value }) => `${value}%`,
+      },
+      {
+        title: '72小时付费转化率',
+        dataIndex: 'rate_3',
+        customRender: ({ value }) => `${value}%`,
+      },
+      {
+        title: '7日付费转化率',
+        dataIndex: 'rate_7',
+        customRender: ({ value }) => `${value}%`,
+      },
+      {
+        title: '30日付费转化率',
+        dataIndex: 'rate_30',
+        customRender: ({ value }) => `${value}%`,
+      },
+      {
         title: '活跃用户数',
         dataIndex: 'active_users',
       },
