@@ -6,29 +6,27 @@
       @tab-change="handleTabChange"
     >
       <BasicTable @register="registerTable">
-        <template #bodyCell="{ column, record = {} }">
-          <template v-if="column.key === 'album'">
-            <div class="text-center">
-              <div>
-                <span class="text-gray-400">ID: </span>
-                <span class="whitespace-pre-wrap">{{ record.album_id }}</span>
-              </div>
-              <div>
-                <span class="text-gray-400">名称: </span>
-                <span class="whitespace-pre-wrap">{{ record.album_name }}</span>
-              </div>
+        <template #albumRender="{ record = {} }">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">ID: </span>
+              <span class="whitespace-pre-wrap">{{ record.album_id }}</span>
             </div>
-          </template>
-          <template v-else-if="column.key === 'heat_value'">
-            <Popover trigger="hover" @click="handleModel(record)">
-              <template #content>
-                <p>初始值：{{ record.initial_value ?? '--' }}</p>
-                <p>最低值：{{ record.minimum_value ?? '--' }}</p>
-                <p>衰减系数：{{ record.decay_coefficient?.toFixed?.(4) ?? '--' }}</p>
-              </template>
-              <a>{{ record.heat_value?.toFixed?.(2) }}w</a>
-            </Popover>
-          </template>
+            <div>
+              <span class="text-gray-400">名称: </span>
+              <span class="whitespace-pre-wrap">{{ record.album_name }}</span>
+            </div>
+          </div>
+        </template>
+        <template #heatValueRender="{ record = {} }">
+          <Popover trigger="hover" @click="handleModel(record)">
+            <template #content>
+              <p>初始值：{{ record.initial_value ?? '--' }}</p>
+              <p>最低值：{{ record.minimum_value ?? '--' }}</p>
+              <p>衰减系数：{{ record.decay_coefficient?.toFixed?.(4) ?? '--' }}</p>
+            </template>
+            <a>{{ record.heat_value?.toFixed?.(2) }}w</a>
+          </Popover>
         </template>
       </BasicTable>
       <HandleModal @register="registerModal" @success="handleSuccess" />

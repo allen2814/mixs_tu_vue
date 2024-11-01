@@ -17,6 +17,7 @@ export function rankAlbumUpdate(data) {
   });
 }
 
+//剧集播放排行-热度值编辑折线图
 export function rankAlbumChart(params: any) {
   return defHttp.get({
     url: '/rank/album/echarts',

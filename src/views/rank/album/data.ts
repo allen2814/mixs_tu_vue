@@ -7,6 +7,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'album',
     title: '剧集',
+    slots: { customRender: 'albumRender' },
   },
   {
     dataIndex: 'total_click_sum',
@@ -19,6 +20,7 @@ export const columns: BasicColumn[] = [
     title: '热度值',
     sortDirections: ['descend'],
     sorter: true,
+    slots: { customRender: 'heatValueRender' },
   },
   {
     dataIndex: 'day_click_sum',
