@@ -17,6 +17,11 @@ export const columns: BasicColumn[] = [
     ellipsis: false,
   },
   {
+    dataIndex: 'reply',
+    title: '回复内容',
+    ellipsis: false,
+  },
+  {
     dataIndex: 'img_url',
     title: '图片',
     width: 180,
