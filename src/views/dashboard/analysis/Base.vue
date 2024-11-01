@@ -1,11 +1,10 @@
 <template>
   <div>
     <GrowCard :loading="loading" class="enter-y" />
-    <SiteAnalysis class="!my-4 enter-y" :loading="loading" />
-    <!-- <div class="md:flex enter-y"> -->
-    <DetailTable class="h-full w-full" :loading="loading" />
-    <SalesProductPie class="w-full" />
-    <!-- </div> -->
+    <div class="md:flex enter-y">
+      <SiteAnalysis class="md:w-2/3 !my-15 enter-y" :loading="loading" />
+      <SalesProductPie class="md:w-1/3 !my-15 mx-10px w-full" />
+    </div>
   </div>
 </template>
 <script lang="ts" setup>
@@ -13,7 +12,6 @@
   import GrowCard from './components/GrowCard.vue';
   import SiteAnalysis from './components/SiteAnalysis.vue';
   import SalesProductPie from './components/SalesProductPie.vue';
-  import DetailTable from '@/views/dashboard/analysis/components/DetailTable.vue';
 
   const loading = ref(true);
 
