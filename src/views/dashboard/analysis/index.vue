@@ -15,10 +15,10 @@
   import Base from './Base.vue';
   import { ref } from 'vue';
   import Month from '@/views/dashboard/analysis/Month.vue';
-  import Calendar from '@/views/dashboard/analysis/Calendar.vue';
+  import AutoPayment from '@/views/dashboard/analysis/AutoPayment/index.vue';
 
   const activeKey = ref('tab1');
-  const components = { tab1: Base, tab2: Month, tab3: Calendar };
+  const components = { tab1: Base, tab2: Month, tab3: AutoPayment };
   const tabListTitle = [
     {
       key: 'tab1',
