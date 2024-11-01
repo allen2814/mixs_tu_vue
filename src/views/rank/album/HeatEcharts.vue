@@ -43,6 +43,7 @@
             name: '热度值',
             type: 'line',
             stack: '总量',
+            smooth: true,
             data: newData?.yAxis,
           },
         ],
