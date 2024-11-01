@@ -35,22 +35,22 @@
       {
         title: '24小时付费转化率',
         dataIndex: 'rate_1',
-        customRender: ({ value }) => `${value}%`,
+        customRender: ({ value }) => `${value ?? 0}%`,
       },
       {
         title: '72小时付费转化率',
         dataIndex: 'rate_3',
-        customRender: ({ value }) => `${value}%`,
+        customRender: ({ value }) => `${value ?? 0}%`,
       },
       {
         title: '7日付费转化率',
         dataIndex: 'rate_7',
-        customRender: ({ value }) => `${value}%`,
+        customRender: ({ value }) => `${value ?? 0}%`,
       },
       {
         title: '30日付费转化率',
         dataIndex: 'rate_30',
-        customRender: ({ value }) => `${value}%`,
+        customRender: ({ value }) => `${value ?? 0}%`,
       },
       {
         title: '活跃用户数',
