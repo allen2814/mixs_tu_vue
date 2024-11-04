@@ -1,6 +1,6 @@
 <template>
   <div class="p-2">
-    <Calendar @panel-change="handlePanelChange" @select="handleSelect" class="aaa">
+    <Calendar @panel-change="handlePanelChange" @select="handleSelect">
       <template #dateCellRender="{ current }">
         <div
           class="text-center paymentCalendar"
