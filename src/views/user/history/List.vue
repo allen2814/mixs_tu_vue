@@ -1,20 +1,26 @@
 <template>
   <BasicTable @register="registerTable">
-    <template #userInfoRender="{ record }">
+    <template #albumNameRender="{ record }">
       <div class="text-center">
         <div>
-          <span class="text-gray-400">ID: </span>
-          <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-          <span class="ml-2" v-show="record.user_is_vip.is_vip">
-            <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
-              record.user_is_vip.text
-            }}</Tag>
-            <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
-              record.user_is_vip.text
-            }}</Tag>
-            <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
-          </span>
+          <span class="whitespace-pre-wrap">{{ record.album_name }}</span>
+          <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.album_is_vip" />
         </div>
+      </div>
+    </template>
+    <template #userInfoRender="{ record }">
+      <div class="text-center" v-if="record.user">
+        <span class="text-gray-400">ID: </span>
+        <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+        <span class="ml-2" v-show="record.user_is_vip.is_vip">
+          <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
+            record.user_is_vip.text
+          }}</Tag>
+          <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
+            record.user_is_vip.text
+          }}</Tag>
+          <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
+        </span>
         <div>
           <span class="text-gray-400">手机号: </span>
           <span class="whitespace-pre-wrap">{{ record.user.name }} </span>
@@ -32,14 +38,6 @@
         <div>
           <span class="whitespace-pre-wrap">{{ record.sound.full_name }}</span>
           <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.sound_is_vip" />
-        </div>
-      </div>
-    </template>
-    <template #albumNameRender="{ record }">
-      <div class="text-center">
-        <div>
-          <span class="whitespace-pre-wrap">{{ record.album_name }}</span>
-          <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.album_is_vip" />
         </div>
       </div>
     </template>
