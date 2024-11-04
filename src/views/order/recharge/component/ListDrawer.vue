@@ -23,6 +23,7 @@
   import { Card } from 'ant-design-vue';
   import UserRechargeList from '@/views/order/recharge/component/UserRechargeList.vue';
   import AlbumListComponent from '@/views/user/history/component/AlbumListComponent.vue';
+  import StoryListComponent from '@/views/user/history/component/StoryListComponent.vue';
 
   const userId = ref<number>(0);
   const activeKey = ref('recharge');
@@ -34,6 +35,7 @@
   const component = {
     recharge: UserRechargeList,
     history: AlbumListComponent,
+    historyStory: StoryListComponent,
   };
   const [registerDrawer] = useDrawerInner((e) => {
     userInfo.user_id = e.user_id;
@@ -50,6 +52,10 @@
     {
       tab: '收听记录',
       key: 'history',
+    },
+    {
+      tab: '故事记录',
+      key: 'historyStory',
     },
   ];
 

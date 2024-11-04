@@ -89,6 +89,20 @@ export const userSchemas: BasicColumn[] = [
   },
 ];
 
+export const storyColumn: BasicColumn[] = [
+  {
+    title: '故事名称',
+    dataIndex: 'story_title',
+  },
+  {
+    title: '用户',
+    dataIndex: 'user_info',
+    slots: {
+      customRender: 'userInfoRender',
+    },
+  },
+];
+
 export const clickColumns: BasicColumn[] = [
   {
     title: '剧集',
