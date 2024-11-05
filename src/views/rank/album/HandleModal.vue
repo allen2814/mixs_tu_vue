@@ -1,8 +1,8 @@
 <template>
   <BasicModal v-bind="$attrs" @register="registerModal" @ok="handleSubmit" :title="title">
     <BasicForm @register="registerForm" />
-    <Card :tab-list="tabList" :active-tab-key="type" @tab-change="handleTabChange">
-      <component :is="component[type]" :echartData="echartData" :title="titleProp" />
+    <Card :tab-list="tabList" :active-tab-key="num" @tab-change="handleTabChange">
+      <component :is="component[num]" :title="titleProp" :echartData="echartData" />
     </Card>
   </BasicModal>
 </template>
@@ -20,30 +20,33 @@
   const rowId = ref(0);
   const title = ref('');
   const echartData = ref({});
-  const type = ref('hour');
-  const num = ref(24);
+  const num = ref('7');
   const component = {
-    hour: HeatEcharts,
-    day: HeatEcharts,
+    ['7']: HeatEcharts,
+    ['30']: HeatEcharts,
+    ['90']: HeatEcharts,
   };
   const tabList = [
     {
-      tab: '24小时',
-      key: 'hour',
+      tab: '7日',
+      key: '7',
     },
     {
-      tab: '7日',
-      key: 'day',
+      tab: '30日',
+      key: '30',
+    },
+    {
+      tab: '全部',
+      key: '90',
     },
   ];
 
-  const titleProp = computed(() => (type.value === 'hour' ? `${num.value}小时` : `${num.value}日`));
+  const titleProp = computed(() => (num.value === '90' ? '全部' : `${num.value}日`));
 
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     const { record: { album_id, album_name } = {}, record } = e ?? {};
     echartData.value = await rankAlbumChart({
       album_id,
-      type: type.value,
       num: num.value,
     });
     rowId.value = album_id;
@@ -59,22 +62,13 @@
   });
 
   const handleTabChange = async (e) => {
-    if (e === 'hour') {
-      num.value = 24;
-      updateChartData(e, 24);
-    } else {
-      num.value = 7;
-      updateChartData(e, 7);
-    }
-    type.value = e;
-  };
-
-  const updateChartData = async (type, num) => {
-    echartData.value = await rankAlbumChart({ album_id: rowId.value, type, num });
+    echartData.value = await rankAlbumChart({ album_id: rowId.value, num: e });
+    num.value = e;
   };
 
   async function handleSubmit() {
     try {
+      num.value = '7';
       const value = await validate();
       await rankAlbumUpdate({ album_id: rowId.value, ...value });
       emit('success');

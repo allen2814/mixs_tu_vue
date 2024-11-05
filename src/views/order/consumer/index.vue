@@ -4,7 +4,7 @@
       <template #rateRender="{ record = {}, column: { dataIndex } = {} }">
         <div class="tableRate">转化率：{{ record?.[dataIndex]?.rate ?? 0 }}%</div>
         <div class="tableRate">人数：{{ record?.[dataIndex]?.count ?? 0 }}</div>
-        <div class="tableRate">金额：{{ (record?.[dataIndex]?.sum / 100).toFixed(2) ?? 0 }}</div>
+        <div class="tableRate">金额：{{ (record?.[dataIndex]?.sum ?? 0 / 100).toFixed(2) }}</div>
       </template>
     </BasicTable>
   </PageWrapper>
