@@ -28,6 +28,9 @@
             />
             <template v-if="index === 0">
               <span>友盟：<CountTo :startVal="0" :endVal="item.umeng" class="text-2xl" /></span>
+              <span
+                >回归：<CountTo :startVal="0" :endVal="item.umeng - item.value" class="text-2xl"
+              /></span>
             </template>
             <Icon :icon="item.icon" :size="40" />
           </div>
