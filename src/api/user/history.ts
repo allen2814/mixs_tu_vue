@@ -24,6 +24,14 @@ export function usersAlbum(params = {}) {
     params,
   });
 }
+
+//用户管理-收听记录-故事记录
+export function usersStory(params = {}) {
+  return defHttp.get({
+    url: '/user/history/user/story',
+    params,
+  });
+}
 export function albumHistory(params = {}) {
   return defHttp.get({
     url: `/user/history/album/list`,

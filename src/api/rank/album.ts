@@ -10,10 +10,17 @@ export function rankAlbumList(params: any) {
 
 //剧集播放排行-热度值编辑
 export function rankAlbumUpdate(data) {
-  console.log(data, 'data');
   const { album_id } = data;
   return defHttp.put({
     url: `/rank/album/update/${album_id}`,
     data,
+  });
+}
+
+//剧集播放排行-热度值编辑折线图
+export function rankAlbumChart(params: any) {
+  return defHttp.get({
+    url: '/rank/album/echarts',
+    params,
   });
 }

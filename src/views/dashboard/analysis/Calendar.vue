@@ -2,18 +2,28 @@
   <div class="p-2">
     <Calendar @panel-change="handlePanelChange" @select="handleSelect">
       <template #dateCellRender="{ current }">
-        <div class="text-center" v-if="getListData(current)" :style="{ background: '' }">
+        <div
+          class="text-center paymentCalendar"
+          v-if="getListData(current)"
+          :class="{ changeRed: Number(getListData(current).is_change) > 0 }"
+        >
           <div>
-            <span class="text-gray-400">包月金额: </span>
+            <span class="text-gray-500">包月金额: </span>
             <span class="whitespace-pre-wrap">{{ getListData(current).actual_money }}</span>
           </div>
-          <div>
-            <span class="text-gray-400">SVIP: </span>
-            <span class="whitespace-pre-wrap">{{ getListData(current).svip_total }}</span>
+          <div class="paymentCalendar">
+            <div class="text-gray-500">SVIP: </div>
+            <div class="whitespace-pre-wrap">增：{{ getListData(current).svip_total }}</div>
+            <div class="whitespace-pre-wrap">失：{{ getListData(current).svip_cancel ?? 0 }}</div>
+            <div class="whitespace-pre-wrap"
+              >存：{{ getListData(current).svip_retention ?? 0 }}</div
+            >
           </div>
-          <div>
-            <span class="text-gray-400">VIP: </span>
-            <span class="whitespace-pre-wrap">{{ getListData(current).vip_total }}</span>
+          <div class="paymentCalendar">
+            <div class="text-gray-500">VIP: </div>
+            <div class="whitespace-pre-wrap">增：{{ getListData(current).vip_total }}</div>
+            <div class="whitespace-pre-wrap">失：{{ getListData(current).vip_cancel ?? 0 }}</div>
+            <div class="whitespace-pre-wrap">存：{{ getListData(current).vip_retention ?? 0 }}</div>
           </div>
         </div>
       </template>
@@ -48,3 +58,21 @@
     return d[dd];
   }
 </script>
+
+<style lang="less">
+  .ant-picker-calendar-date-content {
+    height: auto !important;
+  }
+
+  .changeRed {
+    background-color: rgb(255 0 0 / 35%);
+  }
+
+  .paymentCalendar {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    min-height: auto; // 允许自动调整高度
+    overflow: visible; // 确保内容溢出时可见
+  }
+</style>

@@ -7,6 +7,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'album',
     title: '剧集',
+    slots: { customRender: 'albumRender' },
   },
   {
     dataIndex: 'total_click_sum',
@@ -19,6 +20,7 @@ export const columns: BasicColumn[] = [
     title: '热度值',
     sortDirections: ['descend'],
     sorter: true,
+    slots: { customRender: 'heatValueRender' },
   },
   {
     dataIndex: 'day_click_sum',
@@ -78,16 +80,22 @@ export const searchSchemas: FormSchema[] = [
           label: '全一期',
           value: '2',
         },
-        // {
-        //   label: '多季',
-        //   value: 3,
-        // },
       ],
     },
   },
 ];
 
 export const schemas: FormSchema[] = [
+  {
+    field: 'heat_value',
+    label: '热度值',
+    component: 'InputNumber',
+    required: true,
+    componentProps: {
+      disabled: true,
+      formatter: (e) => `${e}w`,
+    },
+  },
   {
     field: 'initial_value',
     label: '初始值',
@@ -103,7 +111,7 @@ export const schemas: FormSchema[] = [
     component: 'InputNumber',
     rules: [{ required: true, message: '请输入正确的最低值' }],
     componentProps: {
-      maxlength: 6,
+      maxlength: 8,
     },
   },
   {
@@ -113,6 +121,7 @@ export const schemas: FormSchema[] = [
     required: true,
     componentProps: {
       disabled: true,
+      formatter: (e) => Number(e)?.toFixed?.(4),
     },
   },
 ];

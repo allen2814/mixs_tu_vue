@@ -60,6 +60,7 @@
     columns,
     api: rechargeList,
     immediate: false,
+    showTableSetting: true,
     searchInfo: searchParams,
     defSort: {
       orderBy: 'id',

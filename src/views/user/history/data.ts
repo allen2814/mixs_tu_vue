@@ -78,6 +78,25 @@ export const userColumns: BasicColumn[] = [
 
 export const albumSearchSchemas: FormSchema[] = [
   {
+    label: '剧集类型',
+    field: 'is_commercial',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '商剧',
+          value: '1',
+        },
+        {
+          label: '免费剧',
+          value: '0',
+        },
+      ],
+      defaultValue: '1',
+      allowClear: false,
+    },
+  },
+  {
     field: 'album_id',
     label: '剧集',
     component: 'ApiSelect',
