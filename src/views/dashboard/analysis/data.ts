@@ -62,7 +62,7 @@ export const columns: BasicColumn[] = [
     slots: { customRender: 'heatValueRender' },
   },
   {
-    dataIndex: 'vip_retention',
+    dataIndex: 'svip_retention',
     title: 'SVIP存',
     sortDirections: ['descend'],
   },
@@ -72,7 +72,7 @@ export const columns: BasicColumn[] = [
     sortDirections: ['descend'],
   },
   {
-    dataIndex: 'svip_cancel',
+    dataIndex: 'vip_cancel',
     title: 'VIP失',
     sortDirections: ['descend'],
     slots: { customRender: 'heatValueRender' },
