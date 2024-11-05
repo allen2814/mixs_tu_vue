@@ -96,7 +96,7 @@ export const columns: BasicColumn[] = [
   {
     title: '充值信息',
     dataIndex: 'charge_info',
-    width: 150,
+    width: 100,
   },
   {
     title: '支付时间',
@@ -120,7 +120,6 @@ export const columns: BasicColumn[] = [
   {
     title: '备注信息',
     dataIndex: 'remark',
-    defaultHidden: true,
   },
   {
     title: '下单时间',
