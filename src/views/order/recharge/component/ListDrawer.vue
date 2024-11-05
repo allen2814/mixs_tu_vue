@@ -40,7 +40,7 @@
   const [registerDrawer] = useDrawerInner((e) => {
     userInfo.user_id = e.user_id;
     userInfo.user_name = e.name;
-    userInfo.nickname = e.nickname;
+    userInfo.nickname = e.info?.nickname;
     userId.value = e.user_id;
   });
 

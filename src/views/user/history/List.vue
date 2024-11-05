@@ -26,7 +26,7 @@
           <span class="whitespace-pre-wrap">{{ record.user.name }} </span>
         </div>
         <div>
-          <a @click="handleRechargeDrawer(record.user_id)">
+          <a @click="handleRechargeDrawer(record)">
             <span class="text-gray-400">昵称: </span>
             <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
           </a>
@@ -90,7 +90,7 @@
 
   const [registerDrawer, { openDrawer }] = useDrawer();
 
-  function handleRechargeDrawer(userId: number) {
-    openDrawer(true, { user_id: userId });
+  function handleRechargeDrawer(record) {
+    openDrawer(true, record?.user);
   }
 </script>
