@@ -24,6 +24,7 @@
     searchInfo: {
       groupAlbum: true,
       series: '2',
+      is_commercial: '1',
     },
     api: albumStat,
     showTableSetting: true,

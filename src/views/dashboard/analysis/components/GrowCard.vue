@@ -10,12 +10,25 @@
           :class="{ '!md:mr-4': index + 1 < 4, '!mt-4': index > 0 }"
         >
           <div class="py-4 px-4 flex justify-between items-center">
+            <span v-if="index === 0"
+              >站点：
+              <CountTo
+                :startVal="0"
+                :endVal="item.value"
+                class="text-2xl"
+                :decimals="item.decimals"
+              />
+            </span>
             <CountTo
+              v-else
               :startVal="0"
               :endVal="item.value"
               class="text-2xl"
               :decimals="item.decimals"
             />
+            <template v-if="index === 0">
+              <span>友盟：<CountTo :startVal="0" :endVal="item.umeng" class="text-2xl" /></span>
+            </template>
             <Icon :icon="item.icon" :size="40" />
           </div>
         </Card>
@@ -65,6 +78,7 @@
       icon: 'visit-count|svg',
       value: 0,
       decimals: 0,
+      umeng: 0,
     },
     {
       title: '活跃用户',
@@ -90,6 +104,7 @@
     //循环替换growCardList的value值
     growCardList.forEach((item, index) => {
       item.value = growData[index];
+      item.umeng = growData[4];
     });
   }
 </script>

@@ -4,14 +4,23 @@ export const playSchemas: BasicColumn[] = [
   {
     title: '剧集',
     dataIndex: 'album_name',
+    slots: {
+      customRender: 'albumNameRender',
+    },
   },
   {
     title: '用户',
     dataIndex: 'user_info',
+    slots: {
+      customRender: 'userInfoRender',
+    },
   },
   {
     title: '音频',
     dataIndex: 'sound',
+    slots: {
+      customRender: 'soundRender',
+    },
   },
   {
     title: '播放时长',
@@ -85,6 +94,20 @@ export const userSchemas: BasicColumn[] = [
     customRender: ({ value }) => {
       //将秒数转为时分秒显示
       return formatSecondsToHMS(value);
+    },
+  },
+];
+
+export const storyColumn: BasicColumn[] = [
+  {
+    title: '故事名称',
+    dataIndex: 'story_title',
+  },
+  {
+    title: '用户',
+    dataIndex: 'user_info',
+    slots: {
+      customRender: 'userInfoRender',
     },
   },
 ];
