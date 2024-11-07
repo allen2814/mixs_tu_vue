@@ -97,18 +97,22 @@
     showIndexColumn: false,
     columns,
     dataSource: dataSource,
+    striped: false,
     customRow: (record) => {
       const style: {
         backgroundColor: string;
       } = { backgroundColor: '' };
+
       if (record.is_change > 0) {
         style.backgroundColor = '#eccfc9';
       }
-      return { style };
+      return {
+        style,
+      };
     },
   });
 </script>
-<style lang="less">
+<style lang="less" scoped>
   // 定义变量
   @svipCol: #e7d794;
   @vipCol: #fdefb8;
@@ -117,7 +121,7 @@
   @width: 35px;
   @height: 15px;
 
-  .ant-picker-calendar-date-content {
+  /deep/ .ant-picker-calendar-date-content {
     height: auto !important;
   }
 
