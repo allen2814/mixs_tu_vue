@@ -140,6 +140,7 @@
       orderBy: 'id',
       orderType: 'desc',
     },
+    canResize: false,
     useSearchForm: true,
     searchInfo,
     immediate: false,
