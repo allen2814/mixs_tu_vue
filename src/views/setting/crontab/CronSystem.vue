@@ -84,6 +84,9 @@
     ...useConfig.value,
     api: index,
     showTableSetting: true,
+    searchInfo: {
+      crontab_type: activeKey,
+    },
     defSort: {
       orderBy: ['id'],
       orderType: ['desc'],
