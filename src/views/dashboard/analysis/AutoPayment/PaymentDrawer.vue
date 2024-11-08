@@ -2,26 +2,12 @@
   import { useDrawerInner, BasicDrawer } from '@/components/Drawer';
   import { useTable, BasicTable } from '@/components/Table';
   import { Card } from 'ant-design-vue';
+  import { autoPaymentDetail } from '@/api/dashboard/autopayment';
   import { columns } from '../data';
 
-  const [registerDrawer] = useDrawerInner((e) => {
-    console.log(e, 'e');
-  });
-  const [registerTable, { reload }] = useTable({
-    // title,
-    // api: rankAlbumList,
+  const [registerTable] = useTable({
     showIndexColumn: false,
     columns,
-    sortFn: (sortInfo) => {
-      return {
-        orderBy: sortInfo.field,
-        orderType: sortInfo.order,
-      };
-    },
-    defSort: {
-      orderBy: 'heat_value',
-      orderType: 'descend',
-    },
     customRow: (record) => {
       const style: {
         backgroundColor: string;
@@ -31,15 +17,9 @@
       }
       return { style };
     },
-    // useSearchForm: true,
-    // formConfig: {
-    //   labelWidth: 80,
-    //   baseColProps: {
-    //     span: 6,
-    //   },
-    // schemas: searchSchemas,
-    // },
   });
+
+  const [registerDrawer] = useDrawerInner();
 </script>
 <template>
   <BasicDrawer @register="registerDrawer" width="60%" title="详情">

@@ -1,5 +1,5 @@
 <template>
-  <Card title="连续包月数据看板">
+  <Card :title="`连续包月数据看板（${all}）`">
     <CardGrid class="!w-1/5">
       <Row>
         <Col span="8">
@@ -282,8 +282,13 @@
 <script setup lang="ts">
   import { Card, CardGrid, Row, Col } from 'ant-design-vue';
   import Icon from '@/components/Icon/Icon.vue';
-  import { onMounted, ref } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
   import { total } from '@/api/dashboard/month';
+
+  const all = computed(() => {
+    const { value: { month_user: { android, ios, svip_android, svip_ios } = {} } = {} } = data;
+    return android + ios + svip_android + svip_ios;
+  });
 
   const data = ref([]);
   onMounted(async () => {

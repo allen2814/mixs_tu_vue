@@ -12,27 +12,30 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '用户信息',
+    width: 150,
     dataIndex: 'user_info',
-    fixed: 'left',
   },
   {
     title: '累计充值',
+    width: 130,
     dataIndex: 'total',
   },
   {
     title: '订单号',
     dataIndex: 'sn',
+    width: 130,
     ellipsis: false,
   },
   {
     title: '支付单号',
     dataIndex: 'paysn',
+    width: 130,
     ellipsis: false,
     defaultHidden: true,
   },
   {
     title: '订单状态',
-    width: 100,
+    width: 80,
     dataIndex: 'status',
     customRender: ({ value }) => {
       const text = value === 1 ? '已支付' : '未支付';
@@ -96,12 +99,12 @@ export const columns: BasicColumn[] = [
   {
     title: '充值信息',
     dataIndex: 'charge_info',
-    width: 150,
+    width: 100,
   },
   {
     title: '支付时间',
     dataIndex: 'pay_time',
-    width: 180,
+    width: 150,
     customRender: ({ value }) => {
       if (value) {
         return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss');
@@ -120,23 +123,24 @@ export const columns: BasicColumn[] = [
   {
     title: '备注信息',
     dataIndex: 'remark',
-    defaultHidden: true,
+    width: 100,
   },
   {
     title: '下单时间',
     dataIndex: 'created_at',
-    width: 180,
+    width: 150,
   },
   {
     title: '更新时间',
     dataIndex: 'updated_at',
-    width: 180,
+    width: 150,
     defaultHidden: true,
   },
   {
     title: '充值规则',
     dataIndex: 'rule_description',
     defaultHidden: true,
+    width: 120,
   },
 ];
 export const searchFormSchema: FormSchema[] = [
