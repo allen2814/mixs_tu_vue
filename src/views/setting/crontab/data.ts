@@ -202,7 +202,6 @@ export const customSchemas: FormSchema[] = [
       return {
         api: async (e) => {
           const { items, pageInfo } = await listAlbums(e);
-          console.log(JSON.parse('{"-i":123,"-m":4324,"-a":16}'));
 
           return {
             pageInfo,
