@@ -1,72 +1,117 @@
+<template>
+  <div class="p-2">
+    <Card hoverable>
+      <template #title>
+        <div class="titleContent">SVIP： <span class="SVIPColor"></span></div>
+        <div class="titleContent">VIP： <span class="VIPColor"></span></div>
+        <div class="titleContent">当日有取消：<span class="changeColor"></span></div>
+      </template>
+      <Calendar
+        @select="handleSelect"
+        mode="month"
+        :validRange="[
+          // 开始日期, 结束日期
+          dayjs().startOf('month'), // 本月第一天
+          dayjs().endOf('month'), // 本月最后一天
+        ]"
+      >
+        <template #dateCellRender="{ current }">
+          <Card
+            :class="{ backgroundColor: !!getListData(current)?.is_change }"
+            v-if="getListData(current)"
+          >
+            <template #title v-if="getListData(current)">
+              <span style="color: #9ca3af" class="payMentGridTitle">
+                包月金额：{{ (getListData(current)?.actual_money / 100).toFixed(2) }}
+              </span>
+            </template>
+            <Grid :hoverable="false" :class="['svip', 'itemConten']">
+              <span :class="['itemComment']">增</span>
+              <span class="payMentGridTitle">{{ getListData(current)?.svip_total ?? 0 }}</span>
+            </Grid>
+            <Grid :hoverable="false" :class="['svip', 'itemConten']">
+              <span :class="['itemComment']">失</span>
+              <span class="payMentGridTitle">{{ getListData(current)?.svip_cancel ?? 0 }}</span>
+            </Grid>
+            <Grid :hoverable="false" :class="['svip', 'itemConten']">
+              <span :class="['itemComment']">存</span>
+              <span style="font-weight: 700">{{ getListData(current)?.svip_retention ?? 0 }}</span>
+            </Grid>
+            <Grid :hoverable="false" :class="['vip', 'itemConten']">
+              <span :class="['itemComment']">增</span>
+              <span class="payMentGridTitle">{{ getListData(current)?.vip_total ?? 0 }}</span>
+            </Grid>
+            <Grid :hoverable="false" :class="['vip', 'itemConten']">
+              <span :class="['itemComment']">失</span>
+              <span class="payMentGridTitle">{{ getListData(current)?.vip_cancel ?? 0 }}</span>
+            </Grid>
+            <Grid :hoverable="false" :class="['vip', 'itemConten']">
+              <span :class="['itemComment']">存</span>
+              <span style="font-weight: 700">{{ getListData(current)?.vip_retention ?? 0 }}</span>
+            </Grid>
+          </Card>
+        </template>
+      </Calendar>
+    </Card>
+    <BasicDrawer @register="registerDrawer" width="60%" title="详情">
+      <Card>
+        <BasicTable @register="registerTable" />
+      </Card>
+    </BasicDrawer>
+  </div>
+</template>
+
 <script setup lang="ts">
-  import { Card } from 'ant-design-vue';
-  import PaymentDrawer from './PaymentDrawer.vue';
-  import { useDrawer } from '@/components/Drawer';
+  import { Calendar, Card } from 'ant-design-vue';
+  import dayjs, { Dayjs } from 'dayjs';
   import { onMounted, ref } from 'vue';
-  import { autoPayment } from '@/api/dashboard/autopayment';
+  import { autoPayment, autoPaymentDetail } from '@/api/dashboard/autopayment';
+  import { useTable, BasicTable } from '@/components/Table';
+  import { useDrawer, BasicDrawer } from '@/components/Drawer';
+  import { columns } from '../data';
 
   const { Grid } = Card;
 
-  const [registerDrawer, { openDrawer }] = useDrawer();
-
-  const handleDrawer = (e) => {
-    openDrawer(e);
-  };
-
   const data = ref([]) as any;
+  const dataSource = ref([]) as any;
   onMounted(async () => {
     data.value = await autoPayment();
   });
-  console.log(data, 'data');
+  const [registerDrawer, { openDrawer }] = useDrawer();
+  const handleSelect = async (e) => {
+    openDrawer();
+    dataSource.value = await autoPaymentDetail({
+      day: e.date(),
+    });
+  };
+  function getListData(e: Dayjs) {
+    const d = data.value;
+    const month = e.month() + 1;
+    const day = e.date();
+    //拼接month day
+    const date = String(month) + String(day);
+    const dd = Number(date);
+    return d[dd];
+  }
+  const [registerTable] = useTable({
+    showIndexColumn: false,
+    columns,
+    dataSource: dataSource,
+    striped: false,
+    customRow: (record) => {
+      const style: {
+        backgroundColor: string;
+      } = { backgroundColor: '' };
+
+      if (record.is_change > 0) {
+        style.backgroundColor = '#eccfc9';
+      }
+      return {
+        style,
+      };
+    },
+  });
 </script>
-
-<template>
-  <Card @click="handleDrawer" hoverable>
-    <template #title>
-      <div class="titleContent">SVIP： <span class="SVIPColor"></span></div>
-      <div class="titleContent">VIP： <span class="VIPColor"></span></div>
-      <div class="titleContent">当日有取消：<span class="changeColor"></span></div>
-    </template>
-    <Grid class="payMentGrid" v-for="(all, allindex) in data" :key="allindex">
-      <Card :class="{ backgroundColor: !!all?.is_change }">
-        <template #title
-          ><span style="color: #9ca3af" class="payMentGridTitle"
-            >包月金额：{{ (all?.actual_money / 100).toFixed(2) }}</span
-          ></template
-        >
-        <template #extra>
-          <span class="payMentGridTitle">{{ allindex + 1 }}</span>
-        </template>
-        <Grid :hoverable="false" :class="['svip', 'itemConten']">
-          <span :class="['itemComment', 'payMentGridTitle']">增</span>
-          <span class="payMentGridTitle">{{ all?.svip_total }}</span>
-        </Grid>
-        <Grid :hoverable="false" :class="['svip', 'itemConten']">
-          <span :class="['itemComment', 'payMentGridTitle']">失</span>
-          <span class="payMentGridTitle">{{ all?.svip_cancel }}</span>
-        </Grid>
-        <Grid :hoverable="false" :class="['svip', 'itemConten']">
-          <span :class="['itemComment', 'payMentGridTitle']">存</span>
-          <span class="payMentGridTitle">{{ all?.svip_retention }}</span>
-        </Grid>
-        <Grid :hoverable="false" :class="['vip', 'itemConten']">
-          <span :class="['itemComment', 'payMentGridTitle']">增</span>
-          <span class="payMentGridTitle">{{ all?.vip_total }}</span>
-        </Grid>
-        <Grid :hoverable="false" :class="['vip', 'itemConten']">
-          <span :class="['itemComment', 'payMentGridTitle']">失</span>
-          <span class="payMentGridTitle">{{ all?.vip_cancel }}</span>
-        </Grid>
-        <Grid :hoverable="false" :class="['vip', 'itemConten']">
-          <span :class="['itemComment', 'payMentGridTitle']">存</span>
-          <span class="payMentGridTitle">{{ all?.vip_retention }}</span>
-        </Grid>
-      </Card>
-    </Grid>
-  </Card>
-  <PaymentDrawer @register="registerDrawer" />
-</template>
-
 <style lang="less" scoped>
   // 定义变量
   @svipCol: #e7d794;
@@ -75,6 +120,22 @@
   @changeCol: rgba(199, 53, 27, 0.199);
   @width: 35px;
   @height: 15px;
+
+  /deep/ .ant-picker-calendar-date-content {
+    height: auto !important;
+  }
+
+  .changeRed {
+    background-color: rgb(255 0 0 / 35%);
+  }
+
+  .paymentCalendar {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    min-height: auto; // 允许自动调整高度
+    overflow: visible; // 确保内容溢出时可见
+  }
 
   .changeColor {
     width: @width;

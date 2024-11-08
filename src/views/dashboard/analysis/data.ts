@@ -46,46 +46,40 @@ export const growCardList: GrowCardItem[] = [
 
 export const columns: BasicColumn[] = [
   {
-    dataIndex: 'album',
+    dataIndex: 'date',
     title: '日期',
     slots: { customRender: 'albumRender' },
   },
   {
-    dataIndex: 'total_click_sum',
+    dataIndex: 'svip_total',
     title: 'SVIP增',
     sortDirections: ['descend'],
-    sorter: true,
   },
   {
-    dataIndex: 'heat_value',
+    dataIndex: 'svip_cancel',
     title: 'SVIP失',
     sortDirections: ['descend'],
-    sorter: true,
     slots: { customRender: 'heatValueRender' },
   },
   {
-    dataIndex: 'day_click_sum',
+    dataIndex: 'svip_retention',
     title: 'SVIP存',
     sortDirections: ['descend'],
-    sorter: true,
   },
   {
-    dataIndex: 'total_click_sum',
+    dataIndex: 'vip_total',
     title: 'VIP增',
     sortDirections: ['descend'],
-    sorter: true,
   },
   {
-    dataIndex: 'heat_value',
+    dataIndex: 'vip_cancel',
     title: 'VIP失',
     sortDirections: ['descend'],
-    sorter: true,
     slots: { customRender: 'heatValueRender' },
   },
   {
-    dataIndex: 'day_click_sum',
+    dataIndex: 'vip_retention',
     title: 'VIP存',
     sortDirections: ['descend'],
-    sorter: true,
   },
 ];
