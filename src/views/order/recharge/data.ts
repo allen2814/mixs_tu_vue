@@ -66,9 +66,9 @@ export const columns: BasicColumn[] = [
   {
     title: '充值类型',
     width: 100,
-    dataIndex: ['rule', 'type_id'],
-    customRender: ({ value }) => {
-      const values = value || 2;
+    dataIndex: 'rule_type_id',
+    customRender: ({ record: { rule: { type_id } = {} } = {} }) => {
+      const values = type_id ?? 2;
       const text = {
         1: '胡萝卜',
         2: '包月',
@@ -88,11 +88,11 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '支付平台',
-    dataIndex: ['rule', 'category_id'],
+    dataIndex: 'rule_category_id',
     width: 100,
-    customRender: ({ value }) => {
-      const text = value === 2 ? 'IOS' : 'Android';
-      const color = value === 2 ? '#bc64a4' : '#ffec47';
+    customRender: ({ record: { rule: { category_id } = {} } = {} }) => {
+      const text = category_id === 2 ? 'IOS' : 'Android';
+      const color = category_id === 2 ? '#bc64a4' : '#ffec47';
       return h(Badge, { text, color });
     },
   },
@@ -121,11 +121,6 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    title: '备注信息',
-    dataIndex: 'remark',
-    width: 100,
-  },
-  {
     title: '下单时间',
     dataIndex: 'created_at',
     width: 150,
@@ -141,6 +136,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'rule_description',
     defaultHidden: true,
     width: 120,
+  },
+  {
+    title: '备注信息',
+    dataIndex: 'remark',
+    width: 100,
   },
 ];
 export const searchFormSchema: FormSchema[] = [

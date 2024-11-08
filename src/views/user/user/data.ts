@@ -31,7 +31,7 @@ export const columns: BasicColumn[] = [
   },
   {
     dataIndex: ['info', 'egold'],
-    title: '币',
+    title: '胡萝卜',
     width: 100,
     customRender: ({ value }) => {
       //value取整
@@ -39,8 +39,16 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    dataIndex: ['yp', 'num'],
-    title: '月票数',
+    dataIndex: ['vip_days'],
+    title: 'vip天数',
+    width: 100,
+    customRender: ({ value }) => {
+      return value ? value : 0;
+    },
+  },
+  {
+    dataIndex: ['svip_days'],
+    title: 'svip天数',
     width: 100,
     customRender: ({ value }) => {
       return value ? value : 0;
