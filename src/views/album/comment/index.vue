@@ -86,7 +86,7 @@
   const handleRestore = async (record) => {
     const res = await putRestore(record.comment_id);
     if (res) {
-      message.success('恢复成功2');
+      message.success('恢复成功');
       reload();
     }
   };
