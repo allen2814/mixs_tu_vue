@@ -14,29 +14,33 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: ['album', 'name'],
     title: '剧集',
-    width: 180,
+    width: 150,
     ellipsis: false,
     fixed: 'left',
   },
   {
     dataIndex: 'user',
     title: '用户',
-    width: 180,
+    width: 150,
   },
   {
     dataIndex: 'content',
     title: '内容',
   },
   {
+    dataIndex: 'original_content',
+    title: '原文',
+  },
+  {
     dataIndex: 'sound_name',
     title: '章节',
-    width: 180,
+    width: 150,
     ellipsis: false,
   },
   {
     dataIndex: 'is_fake',
     title: '来源',
-    width: 100,
+    width: 80,
     customRender: ({ value }) => {
       const color = value === 1 ? 'red' : 'green';
       const texts = value === 1 ? '虚拟' : '真实';
@@ -47,6 +51,10 @@ export const columns: BasicColumn[] = [
     dataIndex: 'created_at',
     title: '时间',
     width: 150,
+  },
+  {
+    dataIndex: 'restore',
+    title: '恢复',
   },
   {
     dataIndex: 'is_filter_content',

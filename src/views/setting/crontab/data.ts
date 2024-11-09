@@ -231,6 +231,9 @@ export const customSchemas: FormSchema[] = [
     component: 'Input',
     required: true,
     defaultValue: '* * * * *',
+    componentProps: {
+      disabled: true,
+    },
   },
   {
     label: '最小值',

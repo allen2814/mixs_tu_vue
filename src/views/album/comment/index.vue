@@ -10,6 +10,9 @@
         >
       </template>
       <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'restore'">
+          <Button @click="handleRestore(record)" v-if="!!record.is_recover">恢复</Button>
+        </template>
         <template v-if="column.key === 'user'">
           <div class="flex flex-col items-center" v-if="record.user">
             <Avatar :src="record.user.info.avatar || 'avatar.png'" />
@@ -44,14 +47,15 @@
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/album/comment/data';
-  import { deleteComment, getCommentList } from '@/api/album/comment';
-  import { Avatar } from 'ant-design-vue';
+  import { deleteComment, getCommentList, putRestore } from '@/api/album/comment';
+  import { Avatar, Button, message } from 'ant-design-vue';
   import CommentModal from '@/views/album/comment/components/CommentModal.vue';
   import { useModal } from '@/components/Modal';
   import BatchModal from '@/views/album/comment/components/BatchModal.vue';
 
   const [registerTable, { reload }] = useTable({
     title: '评论列表',
+    rowKey: 'comment_id',
     columns,
     api: getCommentList,
     showTableSetting: true,
@@ -79,6 +83,13 @@
   });
   const [registerModal, { openModal }] = useModal();
   const [registerBatchModal, { openModal: openBatchModal }] = useModal();
+  const handleRestore = async (record) => {
+    const res = await putRestore(record.comment_id);
+    if (res) {
+      message.success('恢复成功2');
+      reload();
+    }
+  };
 
   function handleCreate() {
     openModal(true, { isUpdate: false });

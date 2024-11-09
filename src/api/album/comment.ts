@@ -66,3 +66,10 @@ export function libraryDelete(id: number) {
     url: '/album/comment/library/delete/' + id,
   });
 }
+
+//评论列表-恢复
+export function putRestore(id: number) {
+  return defHttp.put({
+    url: `album/comment/recover/${id}`,
+  });
+}
