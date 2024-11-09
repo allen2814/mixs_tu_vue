@@ -70,6 +70,6 @@ export function libraryDelete(id: number) {
 //评论列表-恢复
 export function putRestore(id: number) {
   return defHttp.put({
-    url: `album/comment/recover/${id}`,
+    url: `/album/comment/recover/${id}`,
   });
 }

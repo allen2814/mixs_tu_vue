@@ -26,10 +26,12 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'content',
     title: '内容',
+    ellipsis: false,
   },
   {
     dataIndex: 'original_content',
     title: '原文',
+    ellipsis: false,
   },
   {
     dataIndex: 'sound_name',
