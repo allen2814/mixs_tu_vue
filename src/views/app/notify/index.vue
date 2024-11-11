@@ -5,6 +5,12 @@
         <a-button type="primary" @click="handleCreate" v-auth="['app:notify:save']">新增</a-button>
       </template>
       <template #bodyCell="{ record, column }">
+        <template v-if="column.key === 'status'">
+          <Tag :color="colors[record.status]">{{ text[record.status] }}</Tag>
+          <div v-if="record.status === 8">{{
+            dayjs.unix(record.cron_time).format('YYYY-MM-DD HH:mm:ss')
+          }}</div>
+        </template>
         <template v-if="column.key === 'action'">
           <TableAction
             :actions="[
@@ -39,11 +45,25 @@
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
+  import { Tag } from 'ant-design-vue';
   import { columns } from '@/views/app/notify/data';
   import HandleModal from '@/views/app/notify/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
   import { messageDelete, messageDetail, messageList } from '@/api/app/notify';
   import dayjs from 'dayjs';
+
+  const colors = {
+    0: '#cd5e3c',
+    1: '#38b48b',
+    8: '#dccb18',
+    3: '#e60033',
+  };
+  const text = {
+    0: '草稿',
+    1: '已发送',
+    8: '定时发送',
+    3: '发送失败',
+  };
 
   const [registerTable, { reload }] = useTable({
     title: '通知列表',

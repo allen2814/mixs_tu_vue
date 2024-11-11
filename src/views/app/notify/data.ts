@@ -1,12 +1,10 @@
 import { BasicColumn } from '@/components/Table';
-import { h } from 'vue';
-import { Tag } from 'ant-design-vue';
 
 export const columns: BasicColumn[] = [
   {
     title: '标题',
     dataIndex: 'title',
-    width: 250,
+    width: 150,
     ellipsis: false,
   },
   {
@@ -17,22 +15,7 @@ export const columns: BasicColumn[] = [
   {
     title: '状态',
     dataIndex: 'status',
-    width: 80,
-    customRender: ({ value }) => {
-      const color = {
-        0: '#cd5e3c',
-        1: '#38b48b',
-        8: '#dccb18',
-        3: '#e60033',
-      };
-      const text = {
-        0: '草稿',
-        1: '已发送',
-        8: '定时发送',
-        3: '发送失败',
-      };
-      return h(Tag, { color: color[value] }, () => text[value]);
-    },
+    width: 150,
   },
   {
     title: '发送人数',
