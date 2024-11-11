@@ -21,7 +21,7 @@
                 auth: ['app:notify:update'],
                 ifShow: () => {
                   const is_expired = dayjs().diff(record.updated_at, 'day') > 5;
-                  return !is_expired;
+                  return !is_expired && record.status === 1;
                 },
               },
               {
