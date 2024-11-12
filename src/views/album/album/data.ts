@@ -12,12 +12,9 @@ export const columns: BasicColumn[] = [
     width: 80,
   },
   {
-    dataIndex: ['info', 'name'],
+    dataIndex: 'name',
     ellipsis: false,
     title: '剧集名',
-    customRender: ({ record, value }) => {
-      return value + ' ' + record.info.series_name;
-    },
   },
   {
     title: '主役',

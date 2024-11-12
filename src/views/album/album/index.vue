@@ -5,6 +5,16 @@
         <a-button type="primary" @click="handleCreate" v-auth="['album:album:save']">新增</a-button>
       </template>
       <template #bodyCell="{ column, record }">
+        <template v-if="column.dataIndex === 'name'">
+          <div class="text-center">
+            <div>
+              <span class="whitespace-pre-wrap">
+                {{ record.info.name }}{{ record.info.series_name }}
+              </span>
+              <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.info.is_vip" />
+            </div>
+          </div>
+        </template>
         <template v-if="column.key === 'info-cover'">
           <TableImg :imgList="[record.info.cover]" />
         </template>
@@ -106,6 +116,7 @@
   import { columns, searchSchemas } from '@/views/album/album/data';
   import { deleteAlbum, pageAlbums } from '@/api/album/album';
   import { Tag } from 'ant-design-vue';
+  import Icon from '@/components/Icon/Icon.vue';
   import { useModal } from '@/components/Modal';
   import AlbumModal from '@/views/album/album/component/AlbumModal.vue';
   import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
