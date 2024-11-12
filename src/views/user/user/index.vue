@@ -5,6 +5,9 @@
         <a-button type="primary" @click="handleCreate" v-auth="['user:user:save']">新增</a-button>
       </template>
       <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'restoreNickname'">
+          <Button @click="handleRestore(record)" v-if="record.is_recover">恢复</Button>
+        </template>
         <template v-if="column.key === 'ip'">
           <div class="text-center">
             <div>
@@ -47,10 +50,11 @@
 <script setup lang="ts">
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns, searchFormSchema } from '@/views/user/user/data';
-  import { deleteUser, listUser } from '@/api/user/user';
+  import { deleteUser, listUser, restoreNickname } from '@/api/user/user';
   import HandleModal from '@/views/user/user/component/HandleModal.vue';
   import { useModal } from '@/components/Modal';
   import SaveModal from '@/views/user/user/component/SaveModal.vue';
+  import { message, Button } from 'ant-design-vue';
 
   const [registerTable, { reload }] = useTable({
     title: '用户列表',
@@ -99,4 +103,11 @@
     await deleteUser(record.user_id);
     reload();
   }
+  const handleRestore = async (record) => {
+    const res = await restoreNickname(record.user_id);
+    if (res) {
+      message.success('恢复成功');
+      reload();
+    }
+  };
 </script>
