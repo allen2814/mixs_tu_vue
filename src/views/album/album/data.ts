@@ -159,6 +159,23 @@ export const searchSchemas: FormSchema[] = [
     component: 'Input',
   },
   {
+    field: 'is_vip',
+    label: '是否付费',
+    component: 'Select',
+    componentProps: {
+      options: [
+        {
+          label: '付费',
+          value: 1,
+        },
+        {
+          label: '免费',
+          value: 0,
+        },
+      ],
+    },
+  },
+  {
     field: 'album_sort_id',
     label: '剧集分类',
     component: 'ApiTreeSelect',
