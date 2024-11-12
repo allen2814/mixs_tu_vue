@@ -130,7 +130,6 @@
   });
   const sumTotal = ref(0);
   const [registerTable, { getRawDataSource, reload }] = useTable({
-    showIndexColumn: false,
     title: '充值列表',
     columns,
     showTableSetting: true,

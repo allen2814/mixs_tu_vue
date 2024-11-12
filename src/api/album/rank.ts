@@ -25,3 +25,16 @@ export function cvEdit(id: number, params = {}) {
 export function cvDel(id: number) {
   return defHttp.post({ url: '/album/rank/cv/delete/' + id });
 }
+
+export function hotList(params = {}) {
+  return defHttp.get({ url: '/app/tag/index', params });
+}
+export function hotAdd(params = {}) {
+  return defHttp.post({ url: '/app/tag/save', params });
+}
+export function hotEdit(id: number, params = {}) {
+  return defHttp.put({ url: '/app/tag/update/' + id, params });
+}
+export function hotDel(id: number) {
+  return defHttp.delete({ url: '/app/tag/delete/' + id });
+}
