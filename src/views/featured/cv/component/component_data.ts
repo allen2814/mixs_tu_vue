@@ -96,6 +96,7 @@ export const schemas: FormSchema[] = [
     required: true,
     componentProps: {
       showTime: true,
+      format: 'YYYY-MM-DD HH:mm',
       disabledDate: (current: Dayjs) => {
         return current && current < dayjs();
       },

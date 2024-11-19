@@ -32,8 +32,9 @@ export const columns: BasicColumn[] = [
     title: '充值类型',
     width: 100,
     dataIndex: 'rule_type_id',
-    customRender: ({ record: { rule: { type_id } = {} } = {} }) => {
-      const values = type_id ?? 2;
+    customRender: ({ record }) => {
+      const { rule } = record;
+      const values = rule?.type_id ?? 2;
       const text = {
         1: '胡萝卜',
         2: '包月',
@@ -55,10 +56,12 @@ export const columns: BasicColumn[] = [
     title: '支付平台',
     dataIndex: 'rule_category_id',
     width: 100,
-    customRender: ({ record: { rule: { category_id } = {} } = {} }) => {
-      const text = category_id === 2 ? 'IOS' : 'Android';
-      const color = category_id === 2 ? '#bc64a4' : '#ffec47';
-      return h(Badge, { text, color });
+    customRender: ({ record }) => {
+      const { rule } = record;
+      const values = rule?.category_id ?? 2;
+      const text = values === 2 ? 'IOS' : 'Android';
+      const color = values === 2 ? '#bc64a4' : '#ffec47';
+      return h(Badge, { text: text, color: color });
     },
   },
   {

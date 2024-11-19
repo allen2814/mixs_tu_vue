@@ -1,40 +1,38 @@
 <template>
   <BasicDrawer v-bind="$attrs" @register="registerDrawer" title="剧集播放列表" width="60%">
     <BasicTable @register="registerTable">
-      <template #bodyCell="{ record, column }">
-        <template v-if="column.key === 'user_info'">
-          <div class="text-center">
-            <div>
-              <span class="text-gray-400">ID: </span>
-              <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-              <span class="ml-2" v-show="record.user_is_vip.is_vip">
-                <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
-                  record.user_is_vip.text
-                }}</Tag>
-                <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
-                  record.user_is_vip.text
-                }}</Tag>
-                <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
-              </span>
-            </div>
-            <div>
-              <span class="text-gray-400">手机号: </span>
-              <span class="whitespace-pre-wrap">{{ record.user.name }} </span>
-            </div>
-            <div>
-              <span class="text-gray-400">昵称: </span>
-              <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
-            </div>
+      <template #userInfoRender="{ record }">
+        <div class="text-center">
+          <div>
+            <span class="text-gray-400">ID: </span>
+            <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+            <span class="ml-2" v-show="record.user_is_vip.is_vip">
+              <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
+                record.user_is_vip.text
+              }}</Tag>
+              <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
+                record.user_is_vip.text
+              }}</Tag>
+              <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
+            </span>
           </div>
-        </template>
-        <template v-else-if="column.key === 'sound'">
-          <div class="text-center">
-            <div>
-              <span class="whitespace-pre-wrap">{{ record.sound.full_name }}</span>
-              <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.sound_is_vip" />
-            </div>
+          <div>
+            <span class="text-gray-400">手机号: </span>
+            <span class="whitespace-pre-wrap">{{ record.user.name }} </span>
           </div>
-        </template>
+          <div>
+            <span class="text-gray-400">昵称: </span>
+            <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
+          </div>
+        </div>
+      </template>
+      <template #soundRender="{ record }">
+        <div class="text-center">
+          <div>
+            <span class="whitespace-pre-wrap">{{ record.sound.full_name }}</span>
+            <Icon icon="quill:vip" color="#ea5506" size="25" v-show="record.sound_is_vip" />
+          </div>
+        </div>
       </template>
     </BasicTable>
   </BasicDrawer>

@@ -29,3 +29,10 @@ export function changeBan(id: number, status: number) {
     params: { status },
   });
 }
+
+// 恢复昵称
+export function restoreNickname(id: number) {
+  return defHttp.put({
+    url: '/user/user/recover/' + id,
+  });
+}
