@@ -20,15 +20,18 @@ export const cvColumns: BasicColumn[] = [
 ];
 export const albumColumns: BasicColumn[] = [
   {
-    title: '剧名',
-    dataIndex: ['album', 'name'],
-  },
-  {
     title: '排序',
     dataIndex: 'sort_order',
     width: 120,
     edit: true,
     editComponent: 'InputNumber',
+  },
+  {
+    title: '剧名',
+    dataIndex: 'album_name',
+    customRender: ({ record }) => {
+      return record.album.name + ' ' + record.album.series_name;
+    },
   },
   {
     title: '添加时间',
