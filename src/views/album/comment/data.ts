@@ -475,7 +475,6 @@ export const BatchSchemas: FormSchema[] = [
     field: 'album_sound_id',
     label: '评论章节',
     component: 'ApiSelect',
-    required: true,
     componentProps: ({ formModel }) => {
       if (!formModel.album_id) {
         return {
