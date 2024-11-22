@@ -9,7 +9,7 @@
           <Button @click="handleRestore(record)" v-if="record.is_recover">恢复</Button>
         </template>
         <template v-if="column.key === 'ip'">
-          <div class="text-center">
+          <div class="text-center" v-if="record.info">
             <div>
               <span class="whitespace-pre-wrap">{{ record.info.ip }}</span>
             </div>
