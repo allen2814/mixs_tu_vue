@@ -12,10 +12,16 @@ export const columns: BasicColumn[] = [
     dataIndex: 'cv_id',
     title: '关联CV',
     width: 180,
+    customRender: ({ record }) => {
+      return record.cv_name;
+    },
   },
   {
     dataIndex: 'album_ids',
     title: '关联剧集',
+    customRender: ({ record }) => {
+      return record.album_name.join('，');
+    },
   },
   {
     dataIndex: 'status',

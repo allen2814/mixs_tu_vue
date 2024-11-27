@@ -13,6 +13,14 @@ export const columns: BasicColumn[] = [
     title: '昵称',
   },
   {
+    dataIndex: ['info', 'original_nickname'],
+    title: '原昵称',
+  },
+  {
+    dataIndex: ['restoreNickname'],
+    title: '恢复',
+  },
+  {
     dataIndex: ['name'],
     title: '用户名',
   },

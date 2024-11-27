@@ -22,3 +22,11 @@ export function saveRecCv(params: any) {
 export function recCvList(params: any) {
   return defHttp.get({ url: '/featured/cv/index', params });
 }
+
+export function updateCv(id: number, params: any) {
+  return defHttp.put({ url: '/featured/cv/update/' + id, params });
+}
+
+export function deleteCv(id: number) {
+  return defHttp.delete({ url: '/featured/cv/delete/' + id });
+}
