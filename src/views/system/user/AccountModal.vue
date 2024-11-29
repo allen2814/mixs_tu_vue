@@ -72,7 +72,7 @@
     updateSchema([
       {
         field: 'password',
-        show: !unref(isUpdate),
+        ifShow: !unref(isUpdate),
       },
       {
         field: 'username',

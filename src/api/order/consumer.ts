@@ -7,3 +7,15 @@ export function consumerList(params: any) {
     params,
   });
 }
+
+//导出消费行为列表数据
+export function consumerExport(params: any) {
+  return defHttp.post(
+    {
+      url: '/dashboard/analysis/export',
+      params,
+      responseType: 'blob',
+    },
+    { isTransformResponse: false },
+  );
+}
