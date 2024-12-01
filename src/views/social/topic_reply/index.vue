@@ -8,7 +8,6 @@
     columns,
     api: getTopicReplyList,
     canResize: false,
-    pagination: false,
     ellipsis: false,
     showIndexColumn: false,
     showTableSetting: true,

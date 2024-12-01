@@ -7,6 +7,11 @@ export const columns: BasicColumn[] = [
     title: '标题',
   },
   {
+    title: '封面图',
+    dataIndex: 'photo',
+    width: 60,
+  },
+  {
     dataIndex: 'content',
     title: '内容',
   },
@@ -39,6 +44,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'sort_order',
     title: '排序',
+    width: 60,
   },
   {
     dataIndex: 'created_at',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { BasicTable, useTable } from '@/components/Table';
+  import { BasicTable, useTable, TableImg } from '@/components/Table';
   import { getTopicList } from '@/api/social/topic';
   import { Tag } from 'ant-design-vue';
   import { columns } from './data';
@@ -8,7 +8,6 @@
     columns,
     api: getTopicList,
     canResize: false,
-    pagination: false,
     showIndexColumn: false,
     showTableSetting: true,
     ellipsis: false,
@@ -28,6 +27,11 @@
             <Tag v-for="name in record.tags?.split?.(',')" :key="name">
               {{ name }}
             </Tag>
+          </template>
+          <template v-if="column.dataIndex === 'photo'">
+            <div class="my-6">
+              <TableImg :imgList="[record.photo]" :simpleShow="true" />
+            </div>
           </template>
         </template>
       </BasicTable>
