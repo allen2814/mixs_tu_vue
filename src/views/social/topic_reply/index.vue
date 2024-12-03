@@ -1,23 +1,30 @@
 <script setup lang="ts">
-  import { BasicTable, useTable } from '@/components/Table';
+  import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns } from './data';
   import { getTopicReplyList, putRestoreReply } from '@/api/social/topic';
-  import { message, Button } from 'ant-design-vue';
+  import { message } from 'ant-design-vue';
 
   const [registerTable, { reload }] = useTable({
+    title: '评论列表',
     columns,
     api: getTopicReplyList,
-    canResize: false,
+    canResize: true,
     ellipsis: false,
-    showIndexColumn: false,
+    showIndexColumn: true,
     showTableSetting: true,
     tableSetting: {
       redo: true,
       size: false,
     },
+    actionColumn: {
+      title: '操作',
+      width: 180,
+      dataIndex: 'action',
+      fixed: 'right',
+    },
   });
 
-  const handleRestore = async (record) => {
+  const handleRestore = async (record: Recordable) => {
     const res = await putRestoreReply(record.id);
     if (res) {
       message.success('恢复成功');
@@ -27,15 +34,23 @@
 </script>
 
 <template>
-  <div>
-    <PageWrapper :contentFullHeight="true" title="飙升榜">
-      <BasicTable @register="registerTable">
-        <template #bodyCell="{ column, record }">
-          <template v-if="column.dataIndex === 'restore'">
-            <Button @click="handleRestore(record)" v-if="!!record.is_recover">恢复</Button>
-          </template>
+  <div class="p-2">
+    <BasicTable @register="registerTable">
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.dataIndex === 'action'">
+          <TableAction
+            :actions="[
+              {
+                label: '内容恢复',
+                icon: 'mdi:restore',
+                onClick: handleRestore.bind(null, record),
+                color: 'warning',
+                ifShow: record.is_recover === 1,
+              },
+            ]"
+          />
         </template>
-      </BasicTable>
-    </PageWrapper>
+      </template>
+    </BasicTable>
   </div>
 </template>

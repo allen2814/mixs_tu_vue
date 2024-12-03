@@ -5,6 +5,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'title',
     title: '标题',
+    defaultHidden: true,
   },
   {
     dataIndex: 'content',
@@ -13,10 +14,6 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'original_content',
     title: '原文',
-  },
-  {
-    dataIndex: 'restore',
-    title: '恢复',
   },
   {
     dataIndex: 'ip',
