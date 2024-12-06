@@ -78,7 +78,7 @@
 
   async function handleDelete(record) {
     const res = await attachmentDelete({ ids: [record.id] });
-    if (res?.data) {
+    if (res) {
       message.success('删除成功');
       reload();
     }
