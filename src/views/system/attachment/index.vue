@@ -80,7 +80,7 @@
     const res = await attachmentDelete({ ids: [record.id] });
     if (res?.data) {
       message.success('删除成功');
-      reload;
+      reload();
     }
   }
 </script>
