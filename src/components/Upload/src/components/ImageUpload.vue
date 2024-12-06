@@ -38,9 +38,12 @@
   import { uploadContainerProps } from '../props';
   import { checkFileType } from '../helper';
   import { UploadResultStatus } from '@/components/Upload/src/types/typing';
-  import { attachUrl } from '@/utils/helper/uploadHelper';
-  import { storageModeEnum } from '@/enums/uploadEnum';
-  import { get, omit } from 'lodash-es';
+  import { attachUrl, computeFileMD5 } from '@/utils/helper/uploadHelper';
+  import { StorageEnum, storageModeEnum } from '@/enums/uploadEnum';
+  import { get, isEmpty, omit } from 'lodash-es';
+  import { useBeforeUpload } from '@/hooks/event/useBeforeUpload';
+  import { addNetworkFile, getFileInfoByHash, storageConfig } from '@/api/sys/upload';
+  import OSS from 'ali-oss';
 
   defineOptions({ name: 'ImageUpload' });
 
@@ -146,7 +149,7 @@
     previewTitle.value = '';
   };
 
-  const beforeUpload = (file: File) => {
+  const beforeUpload = async (file: File) => {
     const { maxSize, accept } = props;
     const isAct = checkFileType(file, accept);
     if (!isAct) {
@@ -162,11 +165,90 @@
       // 防止弹出多个错误提示
       setTimeout(() => (isLtMsg.value = true), 1000);
     }
+    if (props.whSize) {
+      const { width, height } = props.whSize as { width: number; height: number };
+      await useBeforeUpload(file, { height, width });
+    }
     return (isAct && !isLt) || Upload.LIST_IGNORE;
   };
 
-  async function customRequest(info: UploadRequestOption<any>) {
-    const { api, uploadParams = {}, name, filename, resultField } = props;
+  async function customRequest(info) {
+    const { api, uploadParams = {}, name, filename, resultField, direct, path } = props;
+    if (direct) {
+      let directFilename = '';
+      if (props.changeName) {
+        const parts = info.file.name.split('.');
+        const ext = parts.length > 1 ? parts.pop() : '';
+        directFilename = info.file.uid + '.' + ext;
+      } else {
+        directFilename = info.file.name;
+      }
+
+      //判断文件是否上传存在
+      const hash = await computeFileMD5(info.file);
+      const exist = await getFileInfoByHash(hash);
+
+      if (!isEmpty(exist)) {
+        info.percent = 100;
+        info.status = UploadResultStatus.SUCCESS;
+        info.response = exist;
+        if (exist?.url) {
+          const url = `${StorageEnum['OSS']}${exist?.url}`;
+          emit('change', url);
+          info.onSuccess!(url);
+        } else {
+          info.error!('网络错误');
+        }
+        return;
+      }
+
+      const config = await storageConfig();
+      const options = {
+        accessKeyId: config.AccessKeyId,
+        accessKeySecret: config.AccessKeySecret,
+        bucket: config.bucket,
+        stsToken: config.SecurityToken,
+        endpoint: config.endpoint,
+        secure: true,
+        cname: false,
+      };
+      const progress = (p, _checkpoint) => {
+        info.percent = Math.floor(p * 100);
+      };
+      const client = new OSS(options);
+      try {
+        const result = await client.multipartUpload(path + directFilename, info.file, {
+          progress,
+        });
+        info.status = UploadResultStatus.SUCCESS;
+        info.response = { url: result.name, storage_mode: '2' };
+        const fileinfo = {
+          url: result.name,
+          storage_mode: '2',
+          origin_name: info.file.name,
+          object_name: directFilename,
+          mime_type: info.file.type,
+          storage_path: path,
+          suffix: info.file.type,
+          hash: hash,
+          size_byte: info.file.size,
+        };
+        const res = addNetworkFile(fileinfo) as any;
+        if (res) {
+          const url = `${StorageEnum['OSS']}${res?.url}`;
+          emit('change', url);
+          info.onSuccess!(url);
+        } else {
+          info.error!('网络错误');
+        }
+      } catch (e) {
+        info.status = UploadResultStatus.ERROR;
+        return {
+          success: false,
+          error: e,
+        };
+      }
+    }
     if (!api || !isFunction(api)) {
       return warn('upload api must exist and be a function');
     }

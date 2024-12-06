@@ -37,14 +37,15 @@
 <script setup lang="ts">
   import { BasicTable, TableImg as TableImage, useTable, TableAction } from '@/components/Table';
   import { columns } from '@/views/system/attachment/data';
-  import { list } from '@/api/sys/attachment';
+  import { attachmentDelete, list } from '@/api/sys/attachment';
   import { attachUrl } from '@/utils/helper/uploadHelper';
   import { storageModeEnum } from '@/enums/uploadEnum';
   import { useMessage } from '@/hooks/web/useMessage';
   import { downloadByData, downloadByOnlineUrl } from '@/utils/file/download';
   import { download } from '@/api/sys/upload';
+  import { message } from 'ant-design-vue';
 
-  const [registerTable] = useTable({
+  const [registerTable, { reload }] = useTable({
     columns,
     api: list,
     defSort: {
@@ -75,7 +76,11 @@
     }
   }
 
-  function handleDelete(record) {
-    console.log('handleDelete', record);
+  async function handleDelete(record) {
+    const res = await attachmentDelete({ ids: [record.id] });
+    if (res) {
+      message.success('删除成功');
+      reload();
+    }
   }
 </script>

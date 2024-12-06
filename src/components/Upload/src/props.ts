@@ -108,6 +108,10 @@ export const basicProps = {
   },
   // support xxx.xxx.xx
   resultField: propTypes.string.def(''),
+  // 限制尺寸
+  whSize: {
+    required: false,
+  },
 };
 
 export const uploadContainerProps = {
