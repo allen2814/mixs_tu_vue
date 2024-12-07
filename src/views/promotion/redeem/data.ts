@@ -28,7 +28,7 @@ export const columns: BasicColumn[] = [
   },
   {
     dataIndex: 'status',
-    title: '兑换码状态',
+    title: '兑换状态',
     customRender: ({ value }) => {
       const color = value === '1' ? 'green' : 'red';
       const text = value === '1' ? '未兑换' : '已兑换';
