@@ -49,7 +49,7 @@
         const id = data.record.id;
         await editRedeem(id, value);
       } else {
-        await createRedeem(value);
+        await createRedeem({ ...value, card_type: data.activeKey });
       }
       closeModal();
       emit('success', value);

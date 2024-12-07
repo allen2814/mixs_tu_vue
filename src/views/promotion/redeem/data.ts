@@ -4,6 +4,10 @@ import { h } from 'vue';
 
 export const columns: BasicColumn[] = [
   {
+    dataIndex: 'card_no',
+    title: '卡号',
+  },
+  {
     dataIndex: 'name',
     title: '兑换码名称',
   },
