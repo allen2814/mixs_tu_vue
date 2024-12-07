@@ -2,7 +2,7 @@
   <div class="p-2">
     <BasicTable @register="registerTable" @edit-end="sortChange">
       <template #toolbar>
-        <Button type="primary" @click="handleCreate" v-auth="['album:rank:save']"> 新增 </Button>
+        <Button type="primary" @click="handleCreate" v-auth="['music:audio:save']"> 新增 </Button>
       </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'action'">
@@ -10,7 +10,7 @@
             :actions="[
               {
                 label: '编辑',
-                auth: 'album:rank:update',
+                auth: 'music:audio:update',
                 onClick: handleEdit.bind(null, record),
                 icon: 'clarity:note-edit-line',
               },
@@ -19,7 +19,7 @@
                 color: 'error',
                 onClick: handleDelete.bind(null, record),
                 icon: 'ant-design:delete-outlined',
-                auth: 'album:rank:delete',
+                auth: 'music:audio:delete',
               },
             ]"
           />
