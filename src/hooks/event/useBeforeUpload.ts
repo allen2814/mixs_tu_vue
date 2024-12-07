@@ -10,7 +10,7 @@ export const useBeforeUpload = (
     img.addEventListener('load', () => {
       const { height: hei, width: wid } = img;
       if (hei !== height && wid !== width) {
-        message.error(`封面图片尺寸为${height}x${width}!`);
+        message.error(`封面图片尺寸宽X高为：${width}x${height}!`);
         return;
       }
       resolve(true);
