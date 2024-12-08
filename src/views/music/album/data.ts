@@ -67,7 +67,8 @@ export const schemas: FormSchema[] = [
     label: '发布日期',
     component: 'DatePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM-DD HH:mm:ss',
+      showTime: true,
     },
     required: true,
   },

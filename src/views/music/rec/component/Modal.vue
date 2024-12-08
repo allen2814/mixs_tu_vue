@@ -140,6 +140,7 @@
         component: 'DatePicker',
         componentProps: {
           valueFormat: 'YYYY-MM-DD HH:mm:ss',
+          showTime: true,
         },
         required: true,
       },
@@ -149,6 +150,7 @@
         component: 'DatePicker',
         componentProps: {
           valueFormat: 'YYYY-MM-DD HH:mm:ss',
+          showTime: true,
         },
         required: true,
       },
