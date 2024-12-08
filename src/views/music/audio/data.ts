@@ -83,22 +83,14 @@ export const schemas: FormSchema[] = [
     label: '关联歌手',
     component: 'ApiSelect',
     componentProps: () => {
-      // const searchAdver = reactive({
-      //   search_key: '',
-      // });
       return {
         api: getMusicSingerList,
         resultField: 'items',
         labelField: 'name',
         valueField: 'id',
-        immediate: false,
-        // showSearch: true,
-        // params: searchAdver,
+        immediate: true,
         filterOption: false,
         mode: 'multiple',
-        // onSearch: debounce((e) => {
-        //   searchAdver.search_key = e;
-        // }, 500),
       };
     },
   },
