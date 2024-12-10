@@ -137,6 +137,11 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    dataIndex: ['publish_at'],
+    title: '发布时间',
+    width: 150,
+  },
+  {
     dataIndex: ['info', 'created_at'],
     title: '创建时间',
     width: 150,
