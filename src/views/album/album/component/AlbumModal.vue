@@ -100,6 +100,7 @@
   const rowId = ref(0);
   const emit = defineEmits(['ok']);
   const title = computed(() => (isUpdate.value ? '编辑' : '新增'));
+  const showPublishAt = computed(() => isUpdate.value);
   const custom_typeKey2typeValueRules = (model) => {
     return [
       {
@@ -169,6 +170,17 @@
       field: 'info.author',
       label: '原著作者',
       component: 'Input',
+      colProps: { span: 12 },
+    },
+    {
+      field: 'publish_at',
+      label: '发布时间',
+      component: 'DatePicker',
+      ifShow: () => unref(showPublishAt),
+      componentProps: {
+        valueFormat: 'YYYY-MM-DD HH:mm:ss',
+        showTime: true,
+      },
       colProps: { span: 12 },
     },
     {
