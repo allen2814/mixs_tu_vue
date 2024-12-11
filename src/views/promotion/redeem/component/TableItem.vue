@@ -79,7 +79,7 @@
   });
 
   async function handleExport() {
-    const data = await postRedeemExport(getForm()?.getFieldsValue());
+    const data = await postRedeemExport({ ...getForm()?.getFieldsValue(), card_type: activeKey });
     downloadByData(data, '兑换码.xlsx');
   }
 </script>
