@@ -116,11 +116,11 @@ export const indexColumns: BasicColumn[] = [
     title: '剧集',
   },
   {
-    dataIndex: 'date',
+    dataIndex: 'statement_date',
     title: '日期',
   },
   {
-    dataIndex: 'money',
+    dataIndex: 'statement_income',
     title: '结算金额',
   },
   {
