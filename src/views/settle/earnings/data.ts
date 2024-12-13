@@ -30,10 +30,18 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'distributable_income',
     title: '用户当月可分配收益',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'total_income',
     title: '剧集分成前收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'ratio',
@@ -42,10 +50,18 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'album_income',
     title: '剧集收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'platform_income',
     title: '平台收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'created_at',
@@ -122,6 +138,10 @@ export const indexColumns: BasicColumn[] = [
   {
     dataIndex: 'statement_income',
     title: '结算金额',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'created_at',

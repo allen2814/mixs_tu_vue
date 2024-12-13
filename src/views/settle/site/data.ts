@@ -16,6 +16,10 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'statement_income',
     title: '金额',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'created_at',
@@ -69,22 +73,42 @@ export const surplusColumns: BasicColumn[] = [
   {
     dataIndex: 'distributable_income',
     title: '用户月可分配收益',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'distributed_income',
     title: '用户月已分配收益',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'balance',
     title: '平台结余',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'total_income',
     title: '平台分成收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'balance_income',
     title: '平台总收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
 ];
 
@@ -130,6 +154,10 @@ export const earningsColumns: BasicColumn[] = [
   {
     dataIndex: 'income',
     title: '当月总收益',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
   },
   {
     dataIndex: 'created_at',
