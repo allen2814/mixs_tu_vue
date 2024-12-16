@@ -87,6 +87,43 @@ export const searchSchemas: FormSchema[] = [
 
 export const schemas: FormSchema[] = [
   {
+    field: 'type',
+    label: '类型',
+    required: true,
+    component: 'RadioGroup',
+    defaultValue: 1,
+    componentProps: ({ formActionType: { updateSchema } }) => {
+      return {
+        options: [
+          {
+            label: '自动控制',
+            value: 1,
+          },
+          {
+            label: '范围控制',
+            value: 2,
+          },
+        ],
+        onChange: (e) => {
+          const values = e.target.value;
+          updateSchema([
+            {
+              field: 'initial_value',
+              label: values === 1 ? '初始值' : '基础值',
+              componentProps: {
+                disabled: values === 1,
+              },
+            },
+            {
+              field: 'minimum_value',
+              label: values === 1 ? '最低值' : '最低倍数',
+            },
+          ]);
+        },
+      };
+    },
+  },
+  {
     field: 'heat_value',
     label: '热度值',
     component: 'InputNumber',
@@ -95,6 +132,7 @@ export const schemas: FormSchema[] = [
       disabled: true,
       formatter: (e) => `${e}w`,
     },
+    ifShow: (schema) => schema.values.type === 1,
   },
   {
     field: 'initial_value',
@@ -123,5 +161,16 @@ export const schemas: FormSchema[] = [
       disabled: true,
       formatter: (e) => Number(e)?.toFixed?.(4),
     },
+    ifShow: (schema) => schema.values.type === 1,
+  },
+  {
+    field: 'max_value',
+    label: '最高倍数',
+    component: 'InputNumber',
+    required: true,
+    componentProps: {
+      precision: 2,
+    },
+    ifShow: (schema) => schema.values.type === 2,
   },
 ];
