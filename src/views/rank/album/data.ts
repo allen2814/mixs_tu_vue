@@ -116,7 +116,7 @@ export const schemas: FormSchema[] = [
             },
             {
               field: 'minimum_value',
-              label: values === 1 ? '最低值' : '最低倍数',
+              label: '最低值',
             },
           ]);
         },
@@ -151,6 +151,7 @@ export const schemas: FormSchema[] = [
     componentProps: {
       maxlength: 8,
     },
+    ifShow: (schema) => schema.values.type === 1,
   },
   {
     field: 'decay_coefficient',
@@ -169,6 +170,18 @@ export const schemas: FormSchema[] = [
     component: 'InputNumber',
     required: true,
     componentProps: {
+      disabled: true,
+      precision: 2,
+    },
+    ifShow: (schema) => schema.values.type === 2,
+  },
+  {
+    field: 'min_value',
+    label: '最低倍数',
+    component: 'InputNumber',
+    required: true,
+    componentProps: {
+      disabled: true,
       precision: 2,
     },
     ifShow: (schema) => schema.values.type === 2,
