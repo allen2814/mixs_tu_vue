@@ -91,7 +91,7 @@ export const schemas: FormSchema[] = [
     label: '类型',
     required: true,
     component: 'RadioGroup',
-    defaultValue: 1,
+    defaultValue: 2,
     componentProps: ({ formActionType: { updateSchema } }) => {
       return {
         options: [
