@@ -151,6 +151,7 @@ export const schemas: FormSchema[] = [
     componentProps: {
       maxlength: 8,
     },
+    ifShow: (schema) => schema.values.type === 1,
   },
   {
     field: 'decay_coefficient',
