@@ -44,7 +44,7 @@
   const titleProp = computed(() => (num.value === '90' ? '全部' : `${num.value}日`));
 
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
-    const { record: { album_id, album_name } = {}, record } = e ?? {};
+    const { record: { album_id, album_name, series_type } = {}, record } = e ?? {};
     echartData.value = await rankAlbumChart({
       album_id,
       num: num.value,
@@ -53,9 +53,13 @@
     title.value = album_name;
     resetFields();
     setFieldsValue(record);
+    setFieldsValue({
+      max_value: series_type === 2 ? 6 : 5.5,
+      min_value: series_type === 2 ? 3 : 2.5,
+    });
   });
   const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
-    labelWidth: 80,
+    labelWidth: 100,
     schemas,
     showActionButtonGroup: false,
     baseColProps: { span: 24 },
@@ -70,7 +74,9 @@
     try {
       num.value = '7';
       const value = await validate();
-      await rankAlbumUpdate({ album_id: rowId.value, ...value });
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { min_value, max_value, ...res } = value;
+      await rankAlbumUpdate({ album_id: rowId.value, ...res });
       emit('success');
       closeModal();
     } finally {
