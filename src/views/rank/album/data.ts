@@ -105,7 +105,7 @@ export const schemas: FormSchema[] = [
           },
         ],
         onChange: (e) => {
-          const values = e.target.value;
+          const values = e.target?.value;
           updateSchema([
             {
               field: 'initial_value',
