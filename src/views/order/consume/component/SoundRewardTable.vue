@@ -1,5 +1,10 @@
 <template>
   <BasicTable @register="registerTable">
+    <template #toolbar>
+      <a-button type="warning" @click="openModal" v-auth="['order:consume:save']"
+        >批量新增投喂</a-button
+      >
+    </template>
     <template #bodyCell="{ column, record }">
       <template v-if="column.key === 'user_info'">
         <div class="text-center">
@@ -15,13 +20,18 @@
       </template>
     </template>
   </BasicTable>
+  <BatchModal @register="registerBatchModal" @success="reload" />
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
-  import { columns, searchSchemas } from '@/views/order/consume/component/data';
+  import { columns, searchSchemas } from './data';
   import { reward } from '@/api/order/consume';
+  import { useModal } from '@/components/Modal';
+  import BatchModal from './BatchModal.vue';
 
-  const [registerTable] = useTable({
+  const [registerBatchModal, { openModal }] = useModal();
+
+  const [registerTable, { reload }] = useTable({
     title: '音频投喂记录',
     columns,
     api: reward,

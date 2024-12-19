@@ -122,8 +122,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
     height: 15px;
+    padding: 3px;
     border: 2px solid #ea5506;
     border-radius: 3px;
     color: #ea5506;

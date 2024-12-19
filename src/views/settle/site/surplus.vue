@@ -39,7 +39,7 @@
   import { surplusColumns, surplusSearchSchemas } from '@/views/settle/site/data';
   import { siteSurplusList } from '@/api/settle/site';
 
-  const [registerTable] = useTable({
+  const [registerTable, { getRawDataSource }] = useTable({
     title: '用户结余详情列表',
     showTableSetting: false,
     columns: surplusColumns,
@@ -48,6 +48,24 @@
     defSort: {
       orderBy: 'statement_album_platform_balance_id',
       orderType: 'desc',
+    },
+    beforeFetch: (params) => {
+      const { field, order, ...res } = params;
+      if (field && order) {
+        res.orderBy = field;
+        res.orderType = order === 'ascend' ? 'asc' : 'desc';
+      }
+      return res;
+    },
+    showSummary: true,
+    summaryFunc: () => {
+      const res = getRawDataSource();
+      return [
+        {
+          _index: '合计',
+          ...(res.sum ?? {}),
+        },
+      ];
     },
     useSearchForm: true,
     formConfig: {

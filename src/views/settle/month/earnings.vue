@@ -14,6 +14,11 @@
             </div>
           </div>
         </template>
+        <template v-if="column.key === 'day_ratio'">
+          <div class="text-center">
+            {{ record.day_ratio * 100 + '%' }}
+          </div>
+        </template>
         <template v-if="column.key === 'order'">
           <div class="text-center">
             <div>
@@ -55,7 +60,7 @@
     4: '苹果内购',
   };
 
-  const [registerTable] = useTable({
+  const [registerTable, { getRawDataSource }] = useTable({
     title: '收益分配列表',
     showTableSetting: true,
     columns,
@@ -68,6 +73,24 @@
       baseColProps: {
         span: 6,
       },
+    },
+    beforeFetch: (params) => {
+      const { field, order, ...res } = params;
+      if (field && order) {
+        res.orderBy = field;
+        res.orderType = order === 'ascend' ? 'asc' : 'desc';
+      }
+      return res;
+    },
+    showSummary: true,
+    summaryFunc: () => {
+      const res = getRawDataSource();
+      return [
+        {
+          _index: '合计',
+          ...(res.sum ?? {}),
+        },
+      ];
     },
     defSort: {
       orderBy: 'statement_month_income_id',

@@ -8,7 +8,7 @@
   import { earningsColumns, earningsSearchSchemas } from '@/views/settle/site/data';
   import { siteIncomeList } from '@/api/settle/site';
 
-  const [registerTable] = useTable({
+  const [registerTable, { getRawDataSource }] = useTable({
     title: '平台月总收入列表',
     showTableSetting: false,
     columns: earningsColumns,
@@ -17,6 +17,24 @@
     defSort: {
       orderBy: 'statement_platform_income_id',
       orderType: 'desc',
+    },
+    beforeFetch: (params) => {
+      const { field, order, ...res } = params;
+      if (field && order) {
+        res.orderBy = field;
+        res.orderType = order === 'ascend' ? 'asc' : 'desc';
+      }
+      return res;
+    },
+    showSummary: true,
+    summaryFunc: () => {
+      const res = getRawDataSource();
+      return [
+        {
+          _index: '合计',
+          ...(res.sum ?? {}),
+        },
+      ];
     },
     useSearchForm: true,
     formConfig: {

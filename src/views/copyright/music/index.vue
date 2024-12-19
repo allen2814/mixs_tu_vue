@@ -34,7 +34,7 @@
             :actions="[
               {
                 label: '编辑',
-                auth: 'music:album:update',
+                auth: 'copyright:music:update',
                 onClick: handleEdit.bind(null, record),
                 icon: 'clarity:note-edit-line',
               },

@@ -20,6 +20,7 @@ export const columns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'created_at',
@@ -52,11 +53,12 @@ export const searchSchemas: FormSchema[] = [
     },
   },
   {
-    field: 'statement_date',
+    field: 'date',
     label: '日期',
     component: 'RangePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];
@@ -77,6 +79,7 @@ export const surplusColumns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'distributed_income',
@@ -85,6 +88,7 @@ export const surplusColumns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'balance',
@@ -93,6 +97,7 @@ export const surplusColumns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'total_income',
@@ -101,6 +106,7 @@ export const surplusColumns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'balance_income',
@@ -109,6 +115,7 @@ export const surplusColumns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
 ];
 
@@ -137,11 +144,12 @@ export const surplusSearchSchemas: FormSchema[] = [
     },
   },
   {
-    field: 'statement_date',
+    field: 'date',
     label: '日期',
     component: 'RangePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];
@@ -158,6 +166,7 @@ export const earningsColumns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'created_at',
@@ -167,11 +176,12 @@ export const earningsColumns: BasicColumn[] = [
 
 export const earningsSearchSchemas: FormSchema[] = [
   {
-    field: 'statement_date',
+    field: 'date',
     label: '日期',
     component: 'RangePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];

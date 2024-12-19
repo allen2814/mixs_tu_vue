@@ -79,7 +79,8 @@ export const searchSchemas: FormSchema[] = [
     label: '日期',
     component: 'RangePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];

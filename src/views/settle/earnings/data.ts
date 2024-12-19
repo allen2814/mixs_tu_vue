@@ -34,6 +34,7 @@ export const columns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'total_income',
@@ -42,6 +43,7 @@ export const columns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'ratio',
@@ -54,6 +56,7 @@ export const columns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'platform_income',
@@ -62,6 +65,7 @@ export const columns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'created_at',
@@ -121,7 +125,8 @@ export const searchSchemas: FormSchema[] = [
     label: '日期',
     component: 'RangePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];
@@ -142,6 +147,7 @@ export const indexColumns: BasicColumn[] = [
       if (!value) return 0;
       return (value / 10000).toFixed(4);
     },
+    sorter: true,
   },
   {
     dataIndex: 'created_at',

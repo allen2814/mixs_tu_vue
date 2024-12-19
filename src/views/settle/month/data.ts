@@ -20,6 +20,7 @@ export const columns: BasicColumn[] = [
     customRender: ({ value }) => {
       return value ? (value / 100).toFixed(2) : 0;
     },
+    sorter: true,
   },
   {
     dataIndex: 'channel_fee',
@@ -27,6 +28,7 @@ export const columns: BasicColumn[] = [
     customRender: ({ value }) => {
       return value ? (value / 100).toFixed(2) : 0;
     },
+    sorter: true,
   },
   {
     dataIndex: 'distributable_amount',
@@ -34,6 +36,7 @@ export const columns: BasicColumn[] = [
     customRender: ({ value }) => {
       return value ? (value / 100).toFixed(2) : 0;
     },
+    sorter: true,
   },
   {
     dataIndex: 'month',
@@ -42,9 +45,6 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'day_ratio',
     title: '月天数比例',
-    customRender: ({ value }) => {
-      return value * 100 + '%';
-    },
   },
   {
     dataIndex: 'income',
@@ -52,6 +52,7 @@ export const columns: BasicColumn[] = [
     customRender: ({ value }) => {
       return value ? (value / 100).toFixed(2) : 0;
     },
+    sorter: true,
   },
 ];
 
@@ -85,11 +86,12 @@ export const searchSchemas: FormSchema[] = [
     },
   },
   {
-    field: 'month',
+    field: 'date',
     label: '日期',
     component: 'RangePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];
