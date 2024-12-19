@@ -12,7 +12,7 @@ import { uploadApi } from '@/api/sys/upload';
 
 export const columns: BasicColumn[] = [
   {
-    dataIndex: ['album', 'name'],
+    dataIndex: 'name',
     title: '剧集',
     width: 150,
     ellipsis: false,

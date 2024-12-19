@@ -10,13 +10,27 @@
         >
       </template>
       <template #bodyCell="{ column, record }">
+        <template v-if="column.dataIndex === 'name'">
+          <div class="text-center">
+            <div>
+              <span class="whitespace-pre-wrap">
+                {{ record.album.name }}{{ record.album.series_name }}
+              </span>
+            </div>
+          </div>
+        </template>
         <template v-if="column.key === 'restore'">
           <Button @click="handleRestore(record)" v-if="!!record.is_recover">恢复</Button>
         </template>
         <template v-if="column.key === 'user'">
           <div class="flex flex-col items-center" v-if="record.user">
             <Avatar :src="record.user.info.avatar || 'avatar.png'" />
-            <span>{{ record.user?.info?.nickname }}</span>
+            <span>
+              {{ record.user?.info?.nickname }}
+            </span>
+            <span class="vipTag" v-if="record.user_type">
+              <span>{{ [1, 2].includes(record.user_type) ? 'VIP' : 'SVIP' }}</span>
+            </span>
           </div>
         </template>
 
@@ -102,3 +116,18 @@
     reload();
   }
 </script>
+
+<style lang="less" scoped>
+  .vipTag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 15px;
+    border: 2px solid #ea5506;
+    border-radius: 3px;
+    color: #ea5506;
+    font-size: 10px;
+    font-weight: 600;
+  }
+</style>
