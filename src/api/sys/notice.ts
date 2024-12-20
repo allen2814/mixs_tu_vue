@@ -30,3 +30,11 @@ export function del(id) {
     params: { ids: id },
   });
 }
+
+// 平台用户列表
+export function platformUserList(params) {
+  return defHttp.get({
+    url: '/system/notice/platform/user',
+    params,
+  });
+}
