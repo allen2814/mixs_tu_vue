@@ -20,3 +20,11 @@ export function feed(params: any) {
     params,
   });
 }
+
+// 批量投喂
+export function batchSaveConsume(params: any) {
+  return defHttp.post({
+    url: '/order/consume/batch',
+    params,
+  });
+}

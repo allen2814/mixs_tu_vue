@@ -59,14 +59,23 @@ export const schemas: FormSchema[] = [
           options: [],
         };
       }
+      const searchAdver = reactive({
+        keyword: '',
+        cv_id: formModel.cv_id,
+      });
       return {
         immediate: false,
         api: listAlbums,
-        params: { cv_id: formModel.cv_id },
+        params: searchAdver,
         resultField: 'items',
         labelField: 'album_name',
         valueField: 'album_id',
         mode: 'multiple',
+        showSearch: true,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
       };
     },
   },

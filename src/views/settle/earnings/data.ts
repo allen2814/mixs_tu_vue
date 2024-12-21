@@ -30,10 +30,20 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'distributable_income',
     title: '用户当月可分配收益',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
+    sorter: true,
   },
   {
     dataIndex: 'total_income',
     title: '剧集分成前收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
+    sorter: true,
   },
   {
     dataIndex: 'ratio',
@@ -42,10 +52,20 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'album_income',
     title: '剧集收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
+    sorter: true,
   },
   {
     dataIndex: 'platform_income',
     title: '平台收入',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
+    sorter: true,
   },
   {
     dataIndex: 'created_at',
@@ -105,7 +125,8 @@ export const searchSchemas: FormSchema[] = [
     label: '日期',
     component: 'RangePicker',
     componentProps: {
-      valueFormat: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];
@@ -116,12 +137,17 @@ export const indexColumns: BasicColumn[] = [
     title: '剧集',
   },
   {
-    dataIndex: 'date',
+    dataIndex: 'statement_date',
     title: '日期',
   },
   {
-    dataIndex: 'money',
+    dataIndex: 'statement_income',
     title: '结算金额',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return (value / 10000).toFixed(4);
+    },
+    sorter: true,
   },
   {
     dataIndex: 'created_at',

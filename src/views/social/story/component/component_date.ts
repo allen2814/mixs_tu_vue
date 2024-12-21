@@ -4,6 +4,7 @@ import { reactive } from 'vue';
 import { listUser } from '@/api/user/user';
 import { debounce } from 'lodash-es';
 import { listAlbums } from '@/api/album/album';
+import { getStorySortList } from '@/api/social/story_sort';
 
 export const schemas: FormSchema[] = [
   {
@@ -77,6 +78,17 @@ export const schemas: FormSchema[] = [
     label: '作者',
     component: 'Input',
     required: true,
+  },
+  {
+    field: 'user_story_sort_id',
+    label: '上级分类',
+    component: 'ApiTreeSelect',
+    componentProps: {
+      resultField: 'items',
+      api: getStorySortList,
+      labelField: 'name',
+      valueField: 'parent_id',
+    },
   },
   {
     field: 'keywords',

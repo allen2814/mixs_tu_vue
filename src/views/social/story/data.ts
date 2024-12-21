@@ -31,6 +31,14 @@ export const columns: BasicColumn[] = [
     width: 120,
   },
   {
+    title: '来源',
+    dataIndex: 'source',
+    customRender: ({ record }) => {
+      if (!record.source) return '';
+      return record.source?.name;
+    },
+  },
+  {
     title: '简介',
     dataIndex: 'summary',
   },

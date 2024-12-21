@@ -84,7 +84,7 @@ export const customColumns: BasicColumn[] = [
 ];
 export const searchSchemas: FormSchema[] = [
   {
-    field: 'task_name',
+    field: 'name',
     label: '剧集',
     component: 'Input',
   },

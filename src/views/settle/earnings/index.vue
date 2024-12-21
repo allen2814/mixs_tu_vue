@@ -25,7 +25,7 @@
   import { indexColumns, indexSearchSchemas } from '@/views/settle/earnings/data';
   import { incomeList } from '@/api/settle/album';
 
-  const [registerTable] = useTable({
+  const [registerTable, { getRawDataSource }] = useTable({
     title: '剧集月结算列表',
     showTableSetting: false,
     columns: indexColumns,
@@ -38,6 +38,24 @@
       baseColProps: {
         span: 8,
       },
+    },
+    beforeFetch: (params) => {
+      const { field, order, ...res } = params;
+      if (field && order) {
+        res.orderBy = field;
+        res.orderType = order === 'ascend' ? 'asc' : 'desc';
+      }
+      return res;
+    },
+    showSummary: true,
+    summaryFunc: () => {
+      const res = getRawDataSource();
+      return [
+        {
+          _index: '合计',
+          ...(res.sum ?? {}),
+        },
+      ];
     },
     defSort: {
       orderBy: 'statement_album_id',

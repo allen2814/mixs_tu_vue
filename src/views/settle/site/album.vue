@@ -25,7 +25,7 @@
   import { columns, searchSchemas } from '@/views/settle/site/data';
   import { siteAlbumIncomeList } from '@/api/settle/site';
 
-  const [registerTable] = useTable({
+  const [registerTable, { getRawDataSource }] = useTable({
     title: '剧集平台月收益列表',
     showTableSetting: false,
     columns,
@@ -38,6 +38,24 @@
       baseColProps: {
         span: 6,
       },
+    },
+    beforeFetch: (params) => {
+      const { field, order, ...res } = params;
+      if (field && order) {
+        res.orderBy = field;
+        res.orderType = order === 'ascend' ? 'asc' : 'desc';
+      }
+      return res;
+    },
+    showSummary: true,
+    summaryFunc: () => {
+      const res = getRawDataSource();
+      return [
+        {
+          _index: '合计',
+          ...(res.sum ?? {}),
+        },
+      ];
     },
     defSort: {
       orderBy: 'statement_album_platform_income_id',

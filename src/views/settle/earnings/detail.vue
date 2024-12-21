@@ -53,7 +53,7 @@
   import { columns, searchSchemas } from '@/views/settle/earnings/data';
   import { incomeDetail } from '@/api/settle/album';
 
-  const [registerTable] = useTable({
+  const [registerTable, { getRawDataSource }] = useTable({
     title: '收益分配列表',
     showTableSetting: false,
     columns: columns,
@@ -63,6 +63,24 @@
     defSort: {
       orderBy: 'statement_album_detail_id',
       orderType: 'desc',
+    },
+    beforeFetch: (params) => {
+      const { field, order, ...res } = params;
+      if (field && order) {
+        res.orderBy = field;
+        res.orderType = order === 'ascend' ? 'asc' : 'desc';
+      }
+      return res;
+    },
+    showSummary: true,
+    summaryFunc: () => {
+      const res = getRawDataSource();
+      return [
+        {
+          _index: '合计',
+          ...(res.sum ?? {}),
+        },
+      ];
     },
     formConfig: {
       labelWidth: 120,
