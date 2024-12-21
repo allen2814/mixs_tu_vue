@@ -1,142 +1,28 @@
+<script setup lang="ts">
+  import { ref } from 'vue';
+  import { Card } from 'ant-design-vue';
+  import Table from './table.vue';
+
+  function handleTabChange(e) {
+    activeKey.value = e;
+  }
+  const activeKey = ref('1');
+  const tabList = [
+    {
+      tab: '兔U后台系统',
+      key: '1',
+    },
+    {
+      tab: '创作者',
+      key: '2',
+    },
+  ];
+</script>
+
 <template>
   <div class="p-2">
-    <BasicTable @register="registerTable" @edit-end="handleEditEnd">
-      <template #toolbar>
-        <a-button type="primary" @click="handleCreate" v-auth="['social:story:save']"
-          >新增</a-button
-        >
-      </template>
-      <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'cover_image'">
-          <TableImage
-            :imgList="[record.cover_image]"
-            :simpleShow="true"
-            v-if="record.cover_image"
-          />
-        </template>
-        <template v-else-if="column.key === 'keywords'">
-          <div v-if="record.keywords" class="whitespace-pre-wrap">
-            <Tag
-              v-for="(name, index) in record.keywords.split(',')"
-              :key="index"
-              color="#2db7f5"
-              class="!mr-2 mt-1"
-            >
-              {{ name }}
-            </Tag>
-          </div>
-        </template>
-        <template v-else-if="column.key === 'action'">
-          <TableAction
-            :actions="[
-              {
-                label: '发送消息',
-                onClick: noticeCreate.bind(null, record),
-                auth: ['social:story:update'],
-                color: 'success',
-              },
-              {
-                label: '内容',
-                icon: 'streamline:interface-content-book-page-pages-content-books-book-open',
-                onClick: handleContent.bind(null, record),
-                auth: ['social:story:update'],
-                color: 'warning',
-              },
-              {
-                label: '编辑',
-                icon: 'ant-design:edit-outlined',
-                onClick: handleEdit.bind(null, record),
-                auth: ['social:story:update'],
-              },
-              {
-                label: '删除',
-                icon: 'ant-design:delete-outlined',
-                color: 'error',
-                auth: ['social:story:delete'],
-                popConfirm: {
-                  title: '是否确认删除',
-                  placement: 'left',
-                  confirm: handleDelete.bind(null, record),
-                },
-              },
-            ]"
-          />
-        </template>
-      </template>
-    </BasicTable>
-    <HandleModal @register="registerModal" @success="reload" />
-    <NoticeModal @register="noticeModal" @success="reload" />
-    <HandleContentModal @register="registerContentModal" @success="reload" />
+    <Card :tab-list="tabList" :active-tab-key="activeKey" @tab-change="handleTabChange">
+      <component :is="Table" :key="activeKey" :platformType="activeKey" />
+    </Card>
   </div>
 </template>
-<script setup lang="ts">
-  import { BasicTable, TableAction, TableImg as TableImage, useTable } from '@/components/Table';
-  import { columns, searchFormSchema } from '@/views/social/story/data';
-  import HandleModal from '@/views/social/story/component/HandleBaseModal.vue';
-  import { useModal } from '@/components/Modal';
-  import { getStoryList, storyDelete, storyUpdate } from '@/api/social/story';
-  import HandleContentModal from '@/views/social/story/component/HandleContentModal.vue';
-  import { Tag } from 'ant-design-vue';
-  import NoticeModal from './component/NoticeModal.vue';
-
-  const [noticeModal, { openModal: noticeOpenModal }] = useModal();
-
-  function noticeCreate(record) {
-    noticeOpenModal(true, { isUpdate: false, ...record });
-  }
-
-  const [registerTable, { reload }] = useTable({
-    columns,
-    showTableSetting: true,
-    api: getStoryList,
-    rowKey: 'user_story_id',
-    defSort: {
-      orderBy: ['sort_order', 'user_story_id'],
-      orderType: ['asc', 'desc'],
-    },
-    actionColumn: {
-      title: '操作',
-      width: 300,
-      dataIndex: 'action',
-    },
-    useSearchForm: true,
-    formConfig: {
-      labelWidth: 50,
-      schemas: searchFormSchema,
-      baseColProps: {
-        span: 4,
-      },
-    },
-  });
-
-  const [registerModal, { openModal }] = useModal();
-  const [registerContentModal, { openModal: openContentModal }] = useModal();
-  function handleCreate() {
-    openModal(true, {
-      isUpdate: false,
-    });
-  }
-  function handleEdit(record: Recordable) {
-    openModal(true, {
-      isUpdate: true,
-      record,
-    });
-  }
-
-  function handleContent(record: Recordable) {
-    openContentModal(true, {
-      isUpdate: true,
-      record,
-    });
-  }
-  function handleDelete(record: Recordable) {
-    storyDelete(record.user_story_id);
-    reload();
-  }
-
-  async function handleEditEnd(e) {
-    const story_id = e.record.user_story_id;
-    await storyUpdate(story_id, { sort_order: e.value });
-    await reload();
-  }
-</script>
