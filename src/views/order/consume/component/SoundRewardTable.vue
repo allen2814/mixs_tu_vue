@@ -28,12 +28,25 @@
   import { reward } from '@/api/order/consume';
   import { useModal } from '@/components/Modal';
   import BatchModal from './BatchModal.vue';
+  import { Badge } from 'ant-design-vue';
+  import { h } from 'vue';
 
   const [registerBatchModal, { openModal }] = useModal();
 
   const [registerTable, { reload }] = useTable({
     title: '音频投喂记录',
-    columns,
+    columns: [
+      ...columns,
+      {
+        dataIndex: 'is_fake',
+        title: '来源',
+        customRender: ({ value }) => {
+          const color = value === '1' ? 'red' : 'green';
+          const texts = value === '1' ? '虚拟' : '真实';
+          return h(Badge, { color: color, text: texts });
+        },
+      },
+    ],
     api: reward,
     defSort: {
       orderBy: 'id',
@@ -49,7 +62,28 @@
       baseColProps: {
         span: 6,
       },
-      schemas: searchSchemas,
+      schemas: [
+        ...searchSchemas,
+        {
+          field: 'is_fake',
+          label: '来源',
+          component: 'Select',
+          componentProps: () => {
+            return {
+              options: [
+                {
+                  label: '真实',
+                  value: '0',
+                },
+                {
+                  label: '虚拟',
+                  value: '1',
+                },
+              ],
+            };
+          },
+        },
+      ],
     },
   });
 </script>
