@@ -45,12 +45,14 @@
     try {
       const values = await validate();
       changeOkLoading(true);
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { all_user, ...res } = values;
+      const params = {
+        ...values,
+        users: !values.all_user ? [] : values.users,
+      };
       if (unref(isUpdate)) {
-        await update(rowId.value, res);
+        await update(rowId.value, params);
       } else {
-        await save(values);
+        await save(params);
       }
       emit('success');
       message.success('操作成功');

@@ -5,6 +5,7 @@ import { listUser } from '@/api/user/user';
 import { debounce } from 'lodash-es';
 import { listAlbums } from '@/api/album/album';
 import { getStorySortList } from '@/api/social/story_sort';
+import { copyrightStoryOriginGet } from '@/api/copyright/story';
 
 export const schemas: FormSchema[] = [
   {
@@ -88,6 +89,29 @@ export const schemas: FormSchema[] = [
       api: getStorySortList,
       labelField: 'name',
       valueField: 'parent_id',
+    },
+  },
+  {
+    field: 'source_id',
+    label: '小说来源',
+    component: 'ApiSelect',
+    componentProps: () => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: copyrightStoryOriginGet,
+        resultField: 'items',
+        labelField: 'name',
+        valueField: 'id',
+        immediate: true,
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
     },
   },
   {
@@ -214,5 +238,40 @@ export const contentSchema: FormSchema[] = [
         maxRows: 24,
       },
     },
+  },
+];
+
+export const noticeSchemas: FormSchema[] = [
+  {
+    field: 'type',
+    label: '类型',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        {
+          label: '通知',
+          value: 1,
+        },
+      ],
+    },
+  },
+  {
+    field: 'title',
+    label: '标题',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'content',
+    label: '内容',
+    required: true,
+    slot: 'content',
+  },
+  {
+    field: 'remark',
+    label: '备注',
+    component: 'InputTextArea',
   },
 ];
