@@ -30,6 +30,12 @@
           <TableAction
             :actions="[
               {
+                label: '发送消息',
+                onClick: noticeCreate.bind(null, record),
+                auth: ['social:story:update'],
+                color: 'success',
+              },
+              {
                 label: '内容',
                 icon: 'streamline:interface-content-book-page-pages-content-books-book-open',
                 onClick: handleContent.bind(null, record),
@@ -59,6 +65,7 @@
       </template>
     </BasicTable>
     <HandleModal @register="registerModal" @success="reload" />
+    <NoticeModal @register="noticeModal" @success="reload" />
     <HandleContentModal @register="registerContentModal" @success="reload" />
   </div>
 </template>
@@ -70,6 +77,13 @@
   import { getStoryList, storyDelete, storyUpdate } from '@/api/social/story';
   import HandleContentModal from '@/views/social/story/component/HandleContentModal.vue';
   import { Tag } from 'ant-design-vue';
+  import NoticeModal from './component/NoticeModal.vue';
+
+  const [noticeModal, { openModal: noticeOpenModal }] = useModal();
+
+  function noticeCreate(record) {
+    noticeOpenModal(true, { isUpdate: false, ...record });
+  }
 
   const [registerTable, { reload }] = useTable({
     columns,
@@ -82,7 +96,7 @@
     },
     actionColumn: {
       title: '操作',
-      width: 230,
+      width: 300,
       dataIndex: 'action',
     },
     useSearchForm: true,
