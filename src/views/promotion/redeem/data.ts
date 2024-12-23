@@ -40,6 +40,10 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    dataIndex: 'price',
+    title: '实际销售金额',
+  },
+  {
     dataIndex: 'channel',
     title: '兑换渠道',
   },
@@ -181,6 +185,15 @@ export const schemas: FormSchema[] = [
     componentProps: {
       min: 1,
       max: 1000,
+    },
+    required: true,
+  },
+  {
+    field: 'price',
+    label: '实际销售金额',
+    component: 'InputNumber',
+    componentProps: {
+      min: 0,
     },
     required: true,
   },

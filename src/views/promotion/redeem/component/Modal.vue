@@ -34,7 +34,7 @@
       : schemas;
   });
   const [registerForm, { validate, setFieldsValue, resetFields }] = useForm({
-    labelWidth: 80,
+    labelWidth: 100,
     showActionButtonGroup: false,
     baseColProps: {
       span: 24,
