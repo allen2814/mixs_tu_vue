@@ -35,6 +35,7 @@
   import PageWrapper from '@/components/Page/src/PageWrapper.vue';
   import { Tabs } from 'ant-design-vue';
   import { ref } from 'vue';
+  import { getMonth } from '@/utils/month';
 
   const TabPane = Tabs.TabPane;
   const activeKey = ref(0);
@@ -47,9 +48,14 @@
       tab: '失效',
       key: 1,
     },
+    {
+      tab: '当月',
+      key: 2,
+    },
   ];
   const searchInfo = {
-    flag: 0,
+    flag: 0 as number | undefined,
+    date: null as string[] | null,
   };
   const [registerTable, { reload, setColumns }] = useTable({
     title: '用户列表',
@@ -84,6 +90,10 @@
       columns[4].title = '过期天数';
     } else {
       columns[4].title = '剩余天数';
+    }
+    if (key === 2) {
+      searchInfo.flag = undefined;
+      searchInfo.date = getMonth();
     }
     setColumns(columns);
     reload();
