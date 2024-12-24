@@ -13,7 +13,7 @@
               {
                 label: '推荐位管理',
                 icon: 'ic:outline-featured-play-list',
-                auth: ['featured:rec:index'],
+                // auth: ['featured:rec:index'],
                 onClick: handleRec.bind(null, record),
                 color: 'success',
                 ifShow: () => {
