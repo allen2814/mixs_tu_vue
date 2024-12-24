@@ -34,7 +34,7 @@
       baseColProps: {
         span: 8,
       },
-      schemas: albumSearchSchemas,
+      schemas: albumSearchSchemas.filter((item) => item.field !== 'date'),
     },
   });
 </script>
