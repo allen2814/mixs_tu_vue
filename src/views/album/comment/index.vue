@@ -12,15 +12,15 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.dataIndex === 'name'">
           <div class="text-center">
-            <div>
+            <div class="flex flex-col items-center">
               <span class="whitespace-pre-wrap">
                 {{ record.album.name }}{{ record.album.series_name }}
               </span>
+              <span class="vipTag" v-if="record.album.is_commercial">
+                <span>{{ record?.album.is_commercial ? '商剧' : '免费剧' }}</span>
+              </span>
             </div>
           </div>
-        </template>
-        <template v-if="column.key === 'restore'">
-          <Button @click="handleRestore(record)" v-if="!!record.is_recover">恢复</Button>
         </template>
         <template v-if="column.key === 'user'">
           <div class="flex flex-col items-center" v-if="record.user">
@@ -37,6 +37,13 @@
         <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
+              {
+                label: '内容恢复',
+                icon: 'mdi:restore',
+                onClick: handleRestore.bind(null, record),
+                color: 'warning',
+                ifShow: record.is_recover === 1,
+              },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
@@ -62,7 +69,7 @@
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/album/comment/data';
   import { deleteComment, getCommentList, putRestore } from '@/api/album/comment';
-  import { Avatar, Button, message } from 'ant-design-vue';
+  import { Avatar, message } from 'ant-design-vue';
   import CommentModal from '@/views/album/comment/components/CommentModal.vue';
   import { useModal } from '@/components/Modal';
   import BatchModal from '@/views/album/comment/components/BatchModal.vue';
@@ -84,7 +91,6 @@
       title: '操作',
       dataIndex: 'action',
       fixed: 'right',
-      width: 120,
     },
     useSearchForm: true,
     formConfig: {
@@ -129,5 +135,9 @@
     color: #ea5506;
     font-size: 10px;
     font-weight: 600;
+  }
+
+  .noCommercial {
+    color: #000;
   }
 </style>

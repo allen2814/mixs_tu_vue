@@ -30,6 +30,14 @@
               ifShow: platformType === '2',
             },
             {
+              label: '审核',
+              icon: 'ant-design:meh-outlined',
+              onClick: handleReview.bind(null, record),
+              auth: ['social:story:review', 'social:story:update'],
+              color: 'warning',
+              ifShow: platformType === '2',
+            },
+            {
               label: '内容',
               icon: 'streamline:interface-content-book-page-pages-content-books-book-open',
               onClick: handleContent.bind(null, record),
@@ -61,6 +69,7 @@
   <HandleModal @register="registerModal" @success="reload" />
   <NoticeModal @register="noticeModal" @success="reload" />
   <HandleContentModal @register="registerContentModal" @success="reload" />
+  <ReviewModal @register="registerReviewModal" @success="reload" />
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, TableImg as TableImage, useTable } from '@/components/Table';
@@ -70,20 +79,25 @@
   import { getStoryList, storyDelete, storyUpdate } from '@/api/social/story';
   import HandleContentModal from '@/views/social/story/component/HandleContentModal.vue';
   import { Tag } from 'ant-design-vue';
-  import NoticeModal from './component/NoticeModal.vue';
+  import NoticeModal from '@/views/social/story/component/NoticeModal.vue';
+  import ReviewModal from '@/views/social/story/component/ReviewModal.vue';
 
   const { platformType } = defineProps<{
     platformType: string;
   }>();
 
   const [noticeModal, { openModal: noticeOpenModal }] = useModal();
+  const [registerReviewModal, { openModal: openReviewModal }] = useModal();
 
   function noticeCreate(record) {
     noticeOpenModal(true, { isUpdate: false, ...record });
   }
+  function handleReview(record: Recordable) {
+    openReviewModal(true, { isUpdate: true, record });
+  }
 
   const [registerTable, { reload }] = useTable({
-    columns,
+    columns: columns.filter((it) => (platformType === '2' ? it : it.key !== 'review')),
     showTableSetting: true,
     api: getStoryList,
     rowKey: 'user_story_id',
@@ -93,7 +107,7 @@
     },
     actionColumn: {
       title: '操作',
-      width: platformType === '1' ? 260 : 320,
+      width: platformType === '1' ? 260 : 360,
       dataIndex: 'action',
     },
     searchInfo: {

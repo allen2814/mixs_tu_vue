@@ -68,6 +68,19 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    dataIndex: ['review'],
+    key: 'review',
+    title: '审核状态',
+    customRender: ({ value }) => {
+      const textMap = {
+        1: { title: '通过', color: 'success' },
+        2: { title: '未通过', color: 'error' },
+        3: { title: '审核中', color: 'warning' },
+      };
+      return h(Tag, { color: textMap?.[value]?.color }, () => textMap?.[value]?.title);
+    },
+  },
+  {
     dataIndex: ['status'],
     title: '上架状态',
     width: 120,

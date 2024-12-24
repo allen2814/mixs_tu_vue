@@ -136,6 +136,15 @@ export const albumSearchSchemas: FormSchema[] = [
       ],
     },
   },
+  {
+    field: 'date',
+    label: '日期',
+    component: 'RangePicker',
+    componentProps: {
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
+    },
+  },
 ];
 
 export const userSearchSchemas: FormSchema[] = [
