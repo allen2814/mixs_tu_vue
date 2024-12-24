@@ -27,9 +27,8 @@ export const schemas: FormSchema[] = [
   },
   {
     field: 'user_id',
-    label: '发布用户',
+    label: '关联创作者',
     component: 'ApiSelect',
-    required: true,
     componentProps: () => {
       const search = reactive({
         search_key: '',
@@ -41,7 +40,7 @@ export const schemas: FormSchema[] = [
         valueField: 'user_id',
         showSearch: true,
         params: search,
-        immediate: false,
+        immediate: true,
         filterOption: false,
         onSearch: debounce((e) => {
           search.search_key = e;

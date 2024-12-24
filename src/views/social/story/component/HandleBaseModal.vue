@@ -69,6 +69,10 @@
     }
   });
 
+  const schema = computed(() =>
+    schemas.filter((it) => (isUpdate.value ? it : it.field !== 'user_id')),
+  );
+
   const [registerForm, { setFieldsValue, resetFields, validate }] = useForm({
     baseColProps: {
       md: 24,
@@ -76,7 +80,7 @@
     },
     labelWidth: 70,
     showActionButtonGroup: false,
-    schemas,
+    schemas: schema,
   });
 
   async function handleSubmit() {
