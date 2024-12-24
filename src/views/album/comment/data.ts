@@ -55,10 +55,6 @@ export const columns: BasicColumn[] = [
     width: 150,
   },
   {
-    dataIndex: 'restore',
-    title: '恢复',
-  },
-  {
     dataIndex: 'is_filter_content',
     title: '过滤',
     width: 80,
