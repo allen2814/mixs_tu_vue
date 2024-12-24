@@ -51,7 +51,14 @@
               onClick: handleAudio.bind(null, record),
               color: 'success',
             },
-
+            {
+              label: '审核',
+              icon: 'ant-design:meh-outlined',
+              onClick: handleReview.bind(null, record),
+              auth: ['album:album:review', 'album:album:update'],
+              color: 'warning',
+              ifShow: platformType === '2',
+            },
             {
               label: '编辑',
               icon: 'ant-design:edit-outlined',
@@ -103,6 +110,7 @@
   </BasicTable>
 
   <AlbumModal @register="registerModal" @ok="handleSubmit" />
+  <ReviewModal @register="registerReviewModal" @ok="handleSubmit" />
   <AudioDrawer @register="registerDrawer" />
   <CvModal @register="registerCvModal" />
   <TeamModal @register="registerTeamModal" />
@@ -117,6 +125,7 @@
   import Icon from '@/components/Icon/Icon.vue';
   import { useModal } from '@/components/Modal';
   import AlbumModal from '@/views/album/album/component/AlbumModal.vue';
+  import ReviewModal from '@/views/album/album/component/ReviewModal.vue';
   import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
   import CvModal from '@/views/album/album/component/CvModal.vue';
@@ -130,7 +139,7 @@
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
-    columns,
+    columns: columns.filter((it) => (platformType === '2' ? it : it.key !== 'review')),
     api: pageAlbums,
     showTableSetting: true,
     rowKey: 'album_id',
@@ -142,7 +151,7 @@
       dataIndex: 'action',
       title: '操作',
       fixed: 'right',
-      width: 280,
+      width: platformType === '2' ? 340 : 300,
     },
     searchInfo: {
       platformType,
@@ -159,6 +168,7 @@
   });
 
   const [registerModal, { openModal }] = useModal();
+  const [registerReviewModal, { openModal: openReviewModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
   const [registerTeamModal, { openModal: openTeamModal }] = useModal();
@@ -167,6 +177,10 @@
 
   function handleEdit(record: Recordable) {
     openModal(true, { isUpdate: true, record });
+  }
+
+  function handleReview(record: Recordable) {
+    openReviewModal(true, { isUpdate: true, record });
   }
 
   function handleDelete(record: Recordable) {

@@ -24,3 +24,14 @@ export function storyDelete(id: number) {
     url: '/social/story/delete/' + id,
   });
 }
+
+export function changeStatus(id: number, status: number) {
+  return defHttp.put<any>({
+    url: '/social/story/change/status',
+    params: { id: id, status: status },
+  });
+}
+
+export function storyReview(id: number, params: any) {
+  return defHttp.put<any>({ url: `/social/story/review/${id}`, params });
+}

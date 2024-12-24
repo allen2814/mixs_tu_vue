@@ -39,6 +39,10 @@ export function createCv(albumId: number, data: any) {
   });
 }
 
+export function albumReview(id: number, params: any) {
+  return defHttp.put<any>({ url: `/album/album/review/${id}`, params });
+}
+
 export function updateCopyright(id: number, params: any) {
   return defHttp.put<any>({ url: `/album/album/copyright/${id}`, params });
 }

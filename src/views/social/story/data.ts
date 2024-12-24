@@ -1,6 +1,7 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Badge, Tag } from 'ant-design-vue';
+import { Badge, message, Switch, Tag } from 'ant-design-vue';
+import { changeStatus } from '@/api/social/story';
 
 export const columns: BasicColumn[] = [
   {
@@ -39,24 +40,52 @@ export const columns: BasicColumn[] = [
     },
   },
   {
-    title: '简介',
-    dataIndex: 'summary',
+    dataIndex: 'review',
+    key: 'review',
+    title: '审核状态',
+    customRender: ({ value }) => {
+      const textMap = {
+        1: { title: '通过', color: 'success' },
+        2: { title: '未通过', color: 'error' },
+        3: { title: '审核中', color: 'warning' },
+      };
+      return h(Tag, { color: textMap?.[value]?.color }, () => textMap?.[value]?.title);
+    },
   },
   {
     dataIndex: 'status',
     title: '状态',
     width: 80,
-    customRender: ({ value }) => {
-      const color = {
-        '0': 'red',
-        '1': 'green',
-      };
-      const text = {
-        '0': '下架',
-        '1': '发布',
-      };
-      return h(Tag, { color: color[value] }, () => text[value]);
+    auth: ['social:story:change_status'],
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.status === 1,
+        checkedChildren: '上架',
+        unCheckedChildren: '下架',
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingStatus,
+        //@ts-ignore
+        onChange: async (checked: boolean) => {
+          record.pendingStatus = true;
+          try {
+            await changeStatus(record.user_story_id, checked ? 1 : 0);
+            message.success(`已成功修改状态`);
+          } catch (e) {
+            message.error('修改状态失败');
+          } finally {
+            record.pendingStatus = false;
+          }
+        },
+      });
     },
+  },
+  {
+    title: '简介',
+    dataIndex: 'summary',
   },
   {
     title: 'VIP',
