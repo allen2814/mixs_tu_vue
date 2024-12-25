@@ -24,13 +24,11 @@
       field: 'review',
       label: '审核状态',
       component: 'RadioGroup',
-      defaultValue: 3,
       required: true,
       componentProps: {
         options: [
           { label: '通过', value: 1 },
           { label: '不通过', value: 2 },
-          { label: '审核中', value: 3 },
         ],
       },
     },
