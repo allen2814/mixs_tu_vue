@@ -54,7 +54,7 @@
   import { incomeDetail } from '@/api/settle/album';
 
   const [registerTable, { getRawDataSource }] = useTable({
-    title: '收益分配列表',
+    title: '结算详情列表',
     showTableSetting: false,
     columns: columns,
     useSearchForm: true,

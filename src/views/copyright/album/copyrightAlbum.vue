@@ -1,9 +1,12 @@
 <script setup lang="ts">
-  import { BasicTable, useTable, TableAction } from '@/components/Table';
-  import { columns } from './data';
+  import { BasicTable, useTable, TableAction, FormSchema } from '@/components/Table';
+  import { columns, searchSchemas } from './data';
   import Modal from '../conponent/Modal.vue';
   import { useModal } from '@/components/Modal';
   import { copyrightAlbumGet } from '@/api/copyright/album';
+  import { reactive } from 'vue';
+  import { debounce } from 'lodash-es';
+  import { getGroupList } from '@/api/album/group';
 
   const handleEdit = (record: Recordable) => {
     openModal(true, {
@@ -20,7 +23,43 @@
       dataIndex: 'action',
     },
     showTableSetting: true,
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 80,
+      baseColProps: {
+        span: 6,
+      },
+      schemas: searchSchemas,
+      autoSubmitOnEnter: true,
+    },
   });
+
+  const schema: FormSchema[] = [
+    {
+      field: 'source_id',
+      label: '剧集来源',
+      component: 'ApiSelect',
+      required: true,
+      componentProps: () => {
+        const searchAdver = reactive({
+          keyword: '',
+        });
+        return {
+          api: getGroupList,
+          resultField: 'items',
+          labelField: 'name',
+          valueField: 'id',
+          immediate: true,
+          showSearch: true,
+          params: searchAdver,
+          filterOption: false,
+          onSearch: debounce((e) => {
+            searchAdver.keyword = e;
+          }, 500),
+        };
+      },
+    },
+  ];
 
   const [registerModal, { openModal }] = useModal();
 </script>
@@ -48,6 +87,7 @@
       @success="reload"
       type="album_id"
       path="/album/album/copyright"
+      :schema="schema"
     />
   </div>
 </template>
