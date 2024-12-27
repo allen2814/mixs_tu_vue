@@ -146,19 +146,6 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'status',
-    label: '状态',
-    component: 'RadioGroup',
-    defaultValue: 1,
-    required: true,
-    componentProps: {
-      options: [
-        { label: '发布', value: 1 },
-        { label: '下架', value: 0 },
-      ],
-    },
-  },
-  {
     field: 'is_hot',
     label: '热门',
     component: 'RadioGroup',

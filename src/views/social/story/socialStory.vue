@@ -22,7 +22,9 @@
 <template>
   <div class="p-2">
     <Card :tab-list="tabList" :active-tab-key="activeKey" @tab-change="handleTabChange">
-      <component :is="Table" :key="activeKey" :platformType="activeKey" />
+      <keep-alive>
+        <component :is="Table" :key="activeKey" :platformType="activeKey" />
+      </keep-alive>
     </Card>
   </div>
 </template>
