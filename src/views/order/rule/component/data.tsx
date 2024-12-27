@@ -217,6 +217,49 @@ export const schemas: FormSchema[] = [
     },
   },
   {
+    field: 'is_activity',
+    label: '开启活动',
+    component: 'RadioGroup',
+    colProps: { span: 24 },
+    required: true,
+    defaultValue: 0,
+    componentProps: {
+      options: [
+        { label: '否', value: 0 },
+        { label: '是', value: 1 },
+      ],
+    },
+  },
+  {
+    field: 'activity_money',
+    label: '价格',
+    component: 'InputNumber',
+    required: true,
+    defaultValue: 1,
+    componentProps: {
+      addonAfter: '元',
+      min: 1,
+      max: 5000,
+      precision: 2,
+    },
+    ifShow: ({ values }) => {
+      return values.is_activity === 1;
+    },
+  },
+  {
+    field: 'validity',
+    label: '有效期',
+    component: 'RangePicker',
+    componentProps: {
+      showTime: true,
+      format: 'YYYY-MM-DD HH:mm',
+    },
+    required: true,
+    ifShow: ({ values }) => {
+      return values.is_activity === 1;
+    },
+  },
+  {
     field: 'description',
     label: '介绍',
     component: 'InputTextArea',

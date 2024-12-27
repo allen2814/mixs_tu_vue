@@ -64,9 +64,12 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'money',
     title: '价格',
-    width: 120,
-    customRender: ({ value }) => {
-      return value / 100 + '元';
+    width: 140,
+    customRender: ({ value, record }) => {
+      return h('div', {}, [
+        h('div', {}, `原价:${value / 100}元`),
+        record.is_activity ? h('div', {}, `活动价:${record.activity_money / 100}元`) : null,
+      ]);
     },
   },
   {

@@ -16,6 +16,7 @@
   import { schemas } from '@/views/order/rule/component/data';
   import { computed, ref, unref } from 'vue';
   import { ruleCreate, ruleUpdate } from '@/api/order/rule';
+  import dayjs from 'dayjs';
 
   const isUpdate = ref(false);
   const rowId = ref(0);
@@ -29,6 +30,9 @@
       const data = { ...e.record };
       data.month_time = data.month_time / 86400;
       data.money = data.money / 100;
+      data.activity_money = data.activity_money / 100;
+      const validity = [dayjs(data.activity_start_time), dayjs(data.activity_end_time)];
+      data.validity = validity;
       setFieldsValue(data);
     }
   });
@@ -37,12 +41,16 @@
     schemas,
     showActionButtonGroup: false,
     baseColProps: { span: 12 },
+    fieldMapToTime: [
+      ['validity', ['activity_start_time', 'activity_end_time'], 'YYYY-MM-DD HH:mm'],
+    ],
   });
   async function handleSubmit() {
     try {
       const value = await validate();
 
       value.money = value.money * 100;
+      value.activity_money = value.activity_money * 100;
       if (value.type_id === 4) {
         value.month_time = value.year_day;
       }
