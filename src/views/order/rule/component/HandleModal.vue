@@ -32,7 +32,7 @@
       data.money = data.money / 100;
       data.activity_money = data.activity_money / 100;
       const validity = [dayjs(data.activity_start_time), dayjs(data.activity_end_time)];
-      data.validity = validity;
+      data.validity = data.validity ? validity : undefined;
       setFieldsValue(data);
     }
   });
