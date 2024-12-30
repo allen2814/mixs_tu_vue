@@ -16,7 +16,7 @@
         </template>
         <template v-if="column.key === 'day_ratio'">
           <div class="text-center">
-            {{ record.day_ratio * 100 + '%' }}
+            {{ parseInt(record.day_ratio * 100) + '%' }}
           </div>
         </template>
         <template v-if="column.key === 'order'">
