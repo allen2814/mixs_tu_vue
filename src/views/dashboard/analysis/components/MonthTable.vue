@@ -29,6 +29,13 @@
         dataIndex: 'close_user',
       },
       {
+        title: '开通-流失',
+        dataIndex: 'net',
+        customRender: ({ record }) => {
+          return record.agreement_user - record.close_user;
+        },
+      },
+      {
         title: '毛利',
         dataIndex: 'earnings_money',
         customRender: ({ value }) => {

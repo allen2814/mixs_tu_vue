@@ -85,13 +85,13 @@
               onClick: handleCv.bind(null, record),
               color: 'warning',
             },
-            {
-              label: '创作者分配',
-              icon: 'fluent:calendar-play-28-filled',
-              auth: ['album:creator:update'],
-              onClick: handleCreator.bind(null, record),
-              color: 'warning',
-            },
+            // {
+            //   label: '创作者分配',
+            //   icon: 'fluent:calendar-play-28-filled',
+            //   auth: ['album:creator:update'],
+            //   onClick: handleCreator.bind(null, record),
+            //   color: 'warning',
+            // },
             {
               label: '制作组管理',
               icon: 'mdi:steam',

@@ -226,38 +226,3 @@ export const contentSchema: FormSchema[] = [
     },
   },
 ];
-
-export const noticeSchemas: FormSchema[] = [
-  {
-    field: 'type',
-    label: '类型',
-    component: 'RadioGroup',
-    required: true,
-    defaultValue: 1,
-    componentProps: {
-      options: [
-        {
-          label: '通知',
-          value: 1,
-        },
-      ],
-    },
-  },
-  {
-    field: 'title',
-    label: '标题',
-    component: 'Input',
-    required: true,
-  },
-  {
-    field: 'content',
-    label: '内容',
-    required: true,
-    slot: 'content',
-  },
-  {
-    field: 'remark',
-    label: '备注',
-    component: 'InputTextArea',
-  },
-];

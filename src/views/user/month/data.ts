@@ -61,12 +61,14 @@ export const columns: BasicColumn[] = [
         3: '支付宝',
         4: '苹果内购',
         5: '虚拟赠送',
+        6: '兑换',
       };
       const color = {
         1: 'green',
         3: 'blue',
         4: 'purple',
         5: 'orange',
+        6: 'black',
       };
       return h(Tag, { color: color[value] }, () => text[value]);
     },
@@ -147,6 +149,10 @@ export const searchSchemas: FormSchema[] = [
           {
             label: '虚拟',
             value: 2,
+          },
+          {
+            label: '兑换',
+            value: 3,
           },
         ],
       };

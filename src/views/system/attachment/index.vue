@@ -58,6 +58,25 @@
       title: '操作',
       dataIndex: 'action',
     },
+    useSearchForm: true,
+    formConfig: {
+      labelWidth: 80,
+      baseColProps: {
+        span: 6,
+      },
+      schemas: [
+        {
+          field: 'object_name',
+          label: '文件名',
+          component: 'Input',
+        },
+        {
+          field: 'origin_name',
+          label: '原文件名',
+          component: 'Input',
+        },
+      ],
+    },
   });
   const { createMessage } = useMessage();
   function handleDownload(record) {

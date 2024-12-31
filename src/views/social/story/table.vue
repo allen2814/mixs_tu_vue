@@ -1,6 +1,9 @@
 <template>
   <BasicTable @register="registerTable" @edit-end="handleEditEnd">
     <template #toolbar>
+      <a-button type="success" @click="noticeCreate({}, false)" v-if="platformType === '2'">
+        多用户发送
+      </a-button>
       <a-button type="primary" @click="handleCreate" v-auth="['social:story:save']">新增</a-button>
     </template>
     <template #bodyCell="{ column, record }">
@@ -24,7 +27,7 @@
           :actions="[
             {
               label: '发送消息',
-              onClick: noticeCreate.bind(null, record),
+              onClick: noticeCreate.bind(null, record, true),
               auth: ['social:story:update'],
               color: 'success',
               ifShow: platformType === '2',
@@ -89,8 +92,8 @@
   const [noticeModal, { openModal: noticeOpenModal }] = useModal();
   const [registerReviewModal, { openModal: openReviewModal }] = useModal();
 
-  function noticeCreate(record) {
-    noticeOpenModal(true, { isUpdate: false, ...record });
+  function noticeCreate(record = {}, isUpdate: boolean) {
+    noticeOpenModal(true, { isUpdate, ...record });
   }
   function handleReview(record: Recordable) {
     openReviewModal(true, { isUpdate: true, record });

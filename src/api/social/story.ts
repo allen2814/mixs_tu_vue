@@ -35,3 +35,10 @@ export function changeStatus(id: number, status: number) {
 export function storyReview(id: number, params: any) {
   return defHttp.put<any>({ url: `/social/story/review/${id}`, params });
 }
+
+export function storyNoticeSave(data: any) {
+  return defHttp.post({
+    url: '/platform/notice/save',
+    params: data,
+  });
+}
