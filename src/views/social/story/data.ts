@@ -1,7 +1,8 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Badge, message, Switch, Tag } from 'ant-design-vue';
-import { changeStatus } from '@/api/social/story';
+import { changeStatus, changeSpread } from '@/api/social/story';
+import { useMessage } from '@/hooks/web/useMessage';
 
 export const columns: BasicColumn[] = [
   {
@@ -62,7 +63,7 @@ export const columns: BasicColumn[] = [
         record.pendingStatus = false;
       }
       return h(Switch, {
-        checked: record.status === 1,
+        checked: record.status,
         checkedChildren: '上架',
         unCheckedChildren: '下架',
         checkedValue: 1,
@@ -79,6 +80,41 @@ export const columns: BasicColumn[] = [
           } finally {
             record.pendingStatus = false;
           }
+        },
+      });
+    },
+  },
+  {
+    dataIndex: 'spread_status',
+    title: '是否推广',
+    width: 120,
+    auth: ['album:album:review', 'album:album:spread'],
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.spread_status,
+        checkedChildren: '是',
+        unCheckedChildren: '否',
+        checkedValue: 1,
+        unCheckedValue: 2,
+        loading: record.pendingStatus,
+        //@ts-ignore
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          const { createMessage } = useMessage();
+          changeSpread(record.user_story_id, checked)
+            .then(() => {
+              record.spread_status = checked;
+              createMessage.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              createMessage.error('修改状态失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
         },
       });
     },

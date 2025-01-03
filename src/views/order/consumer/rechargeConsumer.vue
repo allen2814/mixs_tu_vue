@@ -1,51 +1,34 @@
-<template>
-  <PageWrapper :fixedHeight="true">
-    <BasicTable @register="registerTable">
-      <template #toolbar>
-        <Button v-auth="['promotion:code:export']" type="primary" @click="handleExport"
-          >导出
-        </Button>
-      </template>
-      <template #rateRender="{ record = {}, column: { dataIndex } = {} }">
-        <div class="tableRate">转化率：{{ record?.[dataIndex]?.rate ?? 0 }}%</div>
-        <div class="tableRate">人数：{{ record?.[dataIndex]?.count ?? 0 }}</div>
-        <div class="tableRate">金额：{{ (record?.[dataIndex]?.sum / 100).toFixed(2) }}</div>
-      </template>
-    </BasicTable>
-  </PageWrapper>
-</template>
 <script setup lang="ts">
-  import { BasicTable, useTable } from '@/components/Table';
-  import PageWrapper from '@/components/Page/src/PageWrapper.vue';
-  import { consumerExport, consumerList } from '@/api/order/consumer';
-  import { Button } from 'ant-design-vue';
-  import { columns } from './data';
-  import { downloadByData } from '@/utils/file/download';
+  import { Card } from 'ant-design-vue';
+  import TableItem from './tableItem.vue';
+  import { ref } from 'vue';
 
-  async function handleExport() {
-    const data = await consumerExport({});
-    downloadByData(data, '消费行为数据.xlsx');
-  }
+  const key = ref('day');
 
-  const [registerTable] = useTable({
-    title: '消费行为数据',
-    showIndexColumn: false,
-    api: consumerList,
-    canResize: false,
-    showTableSetting: true,
-    scroll: {
-      x: 1600,
+  const tabList = [
+    {
+      tab: '日汇总数据',
+      key: 'day',
     },
-    defSort: {
-      orderBy: 'date',
-      orderType: 'desc',
+    {
+      tab: '月平均数据',
+      key: 'month',
     },
-    columns,
-  });
+  ];
+  const onTabChange = (value: string) => {
+    key.value = value;
+  };
 </script>
 
-<style lang="less" scoped>
-  .tableRate {
-    color: rgb(71 85 105);
-  }
-</style>
+<template>
+  <div class="p-2">
+    <Card :tab-list="tabList" :active-tab-key="key" @tab-change="onTabChange">
+      <component
+        :is="TableItem"
+        :key="key"
+        :activeKey="key"
+        :path="key === 'day' ? '/dashboard/analysis/table' : '/dashboard/analysis/table/month'"
+      />
+    </Card>
+  </div>
+</template>
