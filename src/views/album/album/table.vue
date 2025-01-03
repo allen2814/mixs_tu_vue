@@ -1,7 +1,13 @@
 <template>
   <BasicTable @register="registerTable">
     <template #toolbar>
-      <a-button type="primary" @click="handleCreate" v-auth="['album:album:save']">新增</a-button>
+      <a-button
+        type="primary"
+        @click="handleCreate"
+        v-auth="['album:album:save']"
+        v-if="platformType === '1'"
+        >新增</a-button
+      >
     </template>
     <template #bodyCell="{ column, record }">
       <template v-if="column.dataIndex === 'name'">
@@ -58,6 +64,7 @@
               auth: ['album:album:review', 'album:album:update'],
               color: 'warning',
               ifShow: platformType === '2',
+              disabled: record.review !== 3,
             },
             {
               label: '编辑',

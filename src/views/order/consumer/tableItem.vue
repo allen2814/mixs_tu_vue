@@ -1,5 +1,5 @@
 <template>
-  <PageWrapper :fixedHeight="true">
+  <div class="p-2">
     <BasicTable @register="registerTable">
       <template #toolbar>
         <Button v-auth="['promotion:code:export']" type="primary" @click="handleExport"
@@ -12,11 +12,10 @@
         <div class="tableRate">金额：{{ (record?.[dataIndex]?.sum / 100).toFixed(2) }}</div>
       </template>
     </BasicTable>
-  </PageWrapper>
+  </div>
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
-  import PageWrapper from '@/components/Page/src/PageWrapper.vue';
   import { consumerExport, consumerList } from '@/api/order/consumer';
   import { Button } from 'ant-design-vue';
   import { columns, monthColumns } from './data';
@@ -33,9 +32,10 @@
   }
 
   const column = computed(() => (activeKey === 'month' ? monthColumns : columns));
+  const title = computed(() => (activeKey === 'month' ? '月平均数据' : '日汇总数据'));
 
   const [registerTable] = useTable({
-    title: '消费行为数据',
+    title: title,
     showIndexColumn: false,
     api: (e) => consumerList(path, e),
     canResize: false,

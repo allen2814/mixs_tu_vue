@@ -4,7 +4,13 @@
       <a-button type="success" @click="noticeCreate({}, false)" v-if="platformType === '2'">
         多用户发送
       </a-button>
-      <a-button type="primary" @click="handleCreate" v-auth="['social:story:save']">新增</a-button>
+      <a-button
+        type="primary"
+        @click="handleCreate"
+        v-auth="['social:story:save']"
+        v-if="platformType === '1'"
+        >新增</a-button
+      >
     </template>
     <template #bodyCell="{ column, record }">
       <template v-if="column.key === 'cover_image'">
@@ -39,6 +45,7 @@
               auth: ['social:story:review', 'social:story:update'],
               color: 'warning',
               ifShow: platformType === '2',
+              disabled: record.review !== 3,
             },
             {
               label: '内容',

@@ -7,11 +7,11 @@
 
   const tabList = [
     {
-      tab: '日数据',
+      tab: '日汇总数据',
       key: 'day',
     },
     {
-      tab: '月数据',
+      tab: '月平均数据',
       key: 'month',
     },
   ];
