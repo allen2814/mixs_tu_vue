@@ -36,6 +36,13 @@ export function storyReview(id: number, params: any) {
   return defHttp.put<any>({ url: `/social/story/review/${id}`, params });
 }
 
+export function changeSpread(id: number, status: number) {
+  return defHttp.put<any>({
+    url: `/social/story/spread/${id}`,
+    params: { spread_status: status },
+  });
+}
+
 export function storyNoticeSave(data: any) {
   return defHttp.post({
     url: '/platform/notice/save',

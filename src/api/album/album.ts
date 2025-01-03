@@ -15,6 +15,13 @@ export function changeStatus(id: number, status: number) {
   });
 }
 
+export function changeSpread(id: number, status: number) {
+  return defHttp.put<any>({
+    url: `/album/album/spread/${id}`,
+    params: { spread_status: status },
+  });
+}
+
 export function updateAlbum(ids: number, params: any) {
   return defHttp.put<any>({ url: `/album/album/update/${ids}`, params });
 }
