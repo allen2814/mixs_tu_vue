@@ -89,3 +89,29 @@ export const columns: BasicColumn[] = [
     },
   },
 ];
+
+export const monthColumns: BasicColumn[] = [
+  {
+    title: '日期',
+    dataIndex: 'date',
+  },
+  {
+    title: '新增用户数',
+    dataIndex: 'new_users',
+    sorter: true,
+    sortDirections: ['descend'],
+  },
+  {
+    title: '新增付费用户数',
+    dataIndex: 'pay_users',
+    sorter: true,
+    sortDirections: ['descend'],
+  },
+  {
+    title: '订单金额',
+    dataIndex: 'pay_amount',
+    customRender: ({ value }) => {
+      return (value / 100).toFixed(2);
+    },
+  },
+];
