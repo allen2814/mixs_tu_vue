@@ -70,10 +70,11 @@ export const columns: BasicColumn[] = [
         unCheckedValue: 0,
         loading: record.pendingStatus,
         //@ts-ignore
-        onChange: async (checked: boolean) => {
+        onChange: async (checked: number) => {
           record.pendingStatus = true;
           try {
-            await changeStatus(record.user_story_id, checked ? 1 : 0);
+            await changeStatus(record.user_story_id, checked);
+            record.status = checked;
             message.success(`已成功修改状态`);
           } catch (e) {
             message.error('修改状态失败');
