@@ -55,7 +55,7 @@ export const columns: BasicColumn[] = [
   },
   {
     dataIndex: 'status',
-    title: '状态',
+    title: '上架状态',
     width: 80,
     auth: ['social:story:change_status'],
     customRender: ({ record }) => {
@@ -63,6 +63,7 @@ export const columns: BasicColumn[] = [
         record.pendingStatus = false;
       }
       return h(Switch, {
+        disabled: record.review !== 1,
         checked: record.status,
         checkedChildren: '上架',
         unCheckedChildren: '下架',
