@@ -5,7 +5,7 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { list } from '@/api/dashboard/month';
 
-  const [register] = useTable({
+  const [register, { getRawDataSource }] = useTable({
     showIndexColumn: false,
     api: list,
     canResize: false,
@@ -14,6 +14,16 @@
     defSort: {
       orderBy: 'date',
       orderType: 'desc',
+    },
+    showSummary: true,
+    summaryFunc: () => {
+      const res = getRawDataSource();
+      return [
+        {
+          date: '合计',
+          ...(res.sum ?? {}),
+        },
+      ];
     },
     columns: [
       {
@@ -39,6 +49,7 @@
         title: '毛利',
         dataIndex: 'earnings_money',
         customRender: ({ value }) => {
+          if (!value) return '';
           return (value / 100).toFixed(2);
         },
       },

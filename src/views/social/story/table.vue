@@ -107,7 +107,9 @@
   }
 
   const [registerTable, { reload }] = useTable({
-    columns: columns.filter((it) => (platformType === '2' ? it : it.key !== 'review')),
+    columns: columns(platformType).filter((it) =>
+      platformType === '2' ? it : it.key !== 'review',
+    ),
     showTableSetting: true,
     api: getStoryList,
     rowKey: 'user_story_id',

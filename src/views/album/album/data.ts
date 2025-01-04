@@ -1,11 +1,11 @@
-import { BasicColumn, FormSchema } from '@/components/Table';
+import { FormSchema } from '@/components/Table';
 import { h } from 'vue';
 import { Switch, Tag } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeSpread, changeStatus, updateAutoClick } from '@/api/album/album';
 import { listSort } from '@/api/album/sort';
 
-export const columns: BasicColumn[] = [
+export const columns = (platformType) => [
   {
     dataIndex: 'album_id',
     title: '剧集ID',
@@ -90,6 +90,7 @@ export const columns: BasicColumn[] = [
         record.pendingStatus = false;
       }
       return h(Switch, {
+        disabled: platformType === '2' && record.review !== 1,
         checked: record.status,
         checkedChildren: '上架',
         unCheckedChildren: '下架',
