@@ -90,7 +90,6 @@ export const columns: BasicColumn[] = [
         record.pendingStatus = false;
       }
       return h(Switch, {
-        disabled: record.review !== 1,
         checked: record.status,
         checkedChildren: '上架',
         unCheckedChildren: '下架',
