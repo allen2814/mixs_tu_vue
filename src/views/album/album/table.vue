@@ -155,7 +155,9 @@
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
-    columns: columns.filter((it) => (platformType === '2' ? it : it.key !== 'review')),
+    columns: columns(platformType).filter((it) =>
+      platformType === '2' ? it : it.key !== 'review',
+    ),
     api: pageAlbums,
     showTableSetting: true,
     rowKey: 'album_id',
