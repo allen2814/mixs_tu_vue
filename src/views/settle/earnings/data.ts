@@ -169,9 +169,13 @@ export const indexSearchSchemas: FormSchema[] = [
         resultField: 'items',
         labelField: 'info.name',
         valueField: 'album_id',
+        filterOption: false,
         immediate: true,
         showSearch: true,
         params: searchAdver,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
       };
     },
   },
