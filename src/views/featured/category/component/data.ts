@@ -1,6 +1,11 @@
-import { BasicColumn } from '@/components/Table';
-import { h } from 'vue';
+import { BasicColumn, FormSchema } from '@/components/Table';
+import { h, reactive } from 'vue';
 import { Tag, Image } from 'ant-design-vue';
+import { listAlbums } from '@/api/album/album';
+import { debounce } from 'lodash-es';
+import { getAudioList } from '@/api/album/audio';
+import { uploadImgApi } from '@/api/sys/upload';
+import dayjs, { Dayjs } from 'dayjs';
 
 export const columns: BasicColumn[] = [
   {
@@ -37,7 +42,7 @@ export const columns: BasicColumn[] = [
   {
     title: '状态',
     dataIndex: 'status',
-    width: 100,
+    width: 80,
     customRender: ({ record }) => {
       const text = record.status === 1 ? '正常' : '关闭';
       const color = record.status === 1 ? 'green' : 'red';
@@ -51,8 +56,124 @@ export const columns: BasicColumn[] = [
     ellipsis: true,
   },
   {
+    title: '有效时间',
+    dataIndex: 'date',
+  },
+  {
     title: '创建时间',
     dataIndex: 'created_at',
     width: 180,
+    defaultHidden: true,
+  },
+];
+
+export const schemas: FormSchema[] = [
+  {
+    field: 'category_id',
+    label: '分类',
+    component: 'InputNumber',
+    required: true,
+    show: false,
+  },
+  {
+    field: 'album_id',
+    label: '关联剧集',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: ({ formModel }) => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        params: searchAdver,
+        showSearch: true,
+        filterOption: false,
+        onChange: () => {
+          formModel.sound_id = [];
+        },
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
+    },
+  },
+  {
+    field: 'sound_id',
+    label: '关联音频',
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      if (!formModel.album_id) {
+        return {
+          options: [],
+        };
+      }
+      return {
+        api: getAudioList,
+        params: { album_id: formModel.album_id },
+        immediate: false,
+        resultField: 'items',
+        labelField: 'info.full_name',
+        valueField: 'album_sound_id',
+      };
+    },
+  },
+  {
+    field: 'thumb_url',
+    label: '图片',
+    component: 'ImageUpload',
+    required: true,
+    componentProps: {
+      maxSize: 10,
+      api: uploadImgApi,
+      uploadParams: {
+        storage_mode: 2,
+      },
+      name: 'image',
+      maxNumber: 1,
+      multiple: false,
+    },
+  },
+  {
+    field: 'sort_order',
+    label: '排序',
+    defaultValue: 1,
+    component: 'InputNumber',
+    required: true,
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'RadioGroup',
+    required: true,
+    defaultValue: 1,
+    componentProps: {
+      options: [
+        { label: '启用', value: 1 },
+        { label: '禁用', value: 0 },
+      ],
+    },
+  },
+  {
+    field: 'description',
+    label: '描述',
+    component: 'InputTextArea',
+  },
+  {
+    field: 'between_time',
+    label: '有效时间',
+    component: 'RangePicker',
+    required: true,
+    componentProps: {
+      showTime: true,
+      format: 'YYYY-MM-DD HH:mm',
+      disabledDate: (current: Dayjs) => {
+        //限制当前日期之前的时间不能选择
+        return current && current < dayjs();
+      },
+    },
   },
 ];

@@ -13,7 +13,19 @@
         >
       </template>
       <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'action'">
+        <template v-if="column.key === 'date'">
+          <div class="text-center">
+            <div>
+              <span class="text-gray-400">生效时间: </span>
+              <span class="whitespace-pre-wrap">{{ record.start_time }}</span>
+            </div>
+            <div>
+              <span class="text-gray-400">失效时间: </span>
+              <span class="whitespace-pre-wrap">{{ record.end_time }}</span>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'action'">
           <TableAction
             :actions="[
               {
