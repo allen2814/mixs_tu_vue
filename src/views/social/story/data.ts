@@ -1,6 +1,6 @@
 import { FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Badge, message, Switch, Tag } from 'ant-design-vue';
+import { Badge, message, Switch, Tag, Tooltip } from 'ant-design-vue';
 import { changeStatus, changeSpread } from '@/api/social/story';
 import { useMessage } from '@/hooks/web/useMessage';
 
@@ -62,28 +62,37 @@ export const columns = (platformType) => [
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;
       }
-      return h(Switch, {
-        disabled: platformType === '2' && record.review !== 1,
-        checked: record.status,
-        checkedChildren: '上架',
-        unCheckedChildren: '下架',
-        checkedValue: 1,
-        unCheckedValue: 0,
-        loading: record.pendingStatus,
-        //@ts-ignore
-        onChange: async (checked: number) => {
-          record.pendingStatus = true;
-          try {
-            await changeStatus(record.user_story_id, checked);
-            record.status = checked;
-            message.success(`已成功修改状态`);
-          } catch (e) {
-            message.error('修改状态失败');
-          } finally {
-            record.pendingStatus = false;
-          }
+      const tooltipTitle = platformType === '2' && record.review !== 1 ? '审核通过后即可上架' : '';
+      return h(
+        Tooltip,
+        {
+          title: tooltipTitle,
         },
-      });
+        [
+          h(Switch, {
+            disabled: platformType === '2' && record.review !== 1,
+            checked: record.status,
+            checkedChildren: '上架',
+            unCheckedChildren: '下架',
+            checkedValue: 1,
+            unCheckedValue: 0,
+            loading: record.pendingStatus,
+            //@ts-ignore
+            onChange: async (checked: number) => {
+              record.pendingStatus = true;
+              try {
+                await changeStatus(record.user_story_id, checked);
+                record.status = checked;
+                message.success(`已成功修改状态`);
+              } catch (e) {
+                message.error('修改状态失败');
+              } finally {
+                record.pendingStatus = false;
+              }
+            },
+          }),
+        ],
+      );
     },
   },
   {

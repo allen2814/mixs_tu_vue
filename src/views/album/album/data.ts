@@ -1,6 +1,6 @@
 import { FormSchema } from '@/components/Table';
 import { h } from 'vue';
-import { Switch, Tag } from 'ant-design-vue';
+import { Switch, Tag, Tooltip } from 'ant-design-vue';
 import { useMessage } from '@/hooks/web/useMessage';
 import { changeSpread, changeStatus, updateAutoClick } from '@/api/album/album';
 import { listSort } from '@/api/album/sort';
@@ -89,31 +89,40 @@ export const columns = (platformType) => [
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;
       }
-      return h(Switch, {
-        disabled: platformType === '2' && record.review !== 1,
-        checked: record.status,
-        checkedChildren: '上架',
-        unCheckedChildren: '下架',
-        checkedValue: 1,
-        unCheckedValue: 0,
-        loading: record.pendingStatus,
-        //@ts-ignore
-        onChange(checked: number) {
-          record.pendingStatus = true;
-          const { createMessage } = useMessage();
-          changeStatus(record.album_id, checked)
-            .then(() => {
-              record.status = checked;
-              createMessage.success(`已成功修改状态`);
-            })
-            .catch(() => {
-              createMessage.error('修改状态失败');
-            })
-            .finally(() => {
-              record.pendingStatus = false;
-            });
+      const tooltipTitle = platformType === '2' && record.review !== 1 ? '审核通过后即可上架' : '';
+      return h(
+        Tooltip,
+        {
+          title: tooltipTitle,
         },
-      });
+        [
+          h(Switch, {
+            disabled: platformType === '2' && record.review !== 1,
+            checked: record.status,
+            checkedChildren: '上架',
+            unCheckedChildren: '下架',
+            checkedValue: 1,
+            unCheckedValue: 0,
+            loading: record.pendingStatus,
+            //@ts-ignore
+            onChange(checked: number) {
+              record.pendingStatus = true;
+              const { createMessage } = useMessage();
+              changeStatus(record.album_id, checked)
+                .then(() => {
+                  record.status = checked;
+                  createMessage.success(`已成功修改状态`);
+                })
+                .catch(() => {
+                  createMessage.error('修改状态失败');
+                })
+                .finally(() => {
+                  record.pendingStatus = false;
+                });
+            },
+          }),
+        ],
+      );
     },
   },
   {
