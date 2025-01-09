@@ -1,48 +1,64 @@
 <script setup lang="ts">
-  import { BasicTable, useTable, TableAction } from '@/components/Table';
-  import { columns } from './data';
-  import Modal from '../conponent/Modal.vue';
-  import { useModal } from '@/components/Modal';
-  import { copyrightMusicGet } from '@/api/copyright/music';
+  import TableItem from '../conponent/tableItem.vue';
+  import { ref } from 'vue';
+  import { Card, Tooltip } from 'ant-design-vue';
+  import { copyrightAlbumGet } from '@/api/copyright/album';
+  import { CardTabListType } from 'ant-design-vue/es/card/Card';
 
-  const handleEdit = (record: Recordable) => {
-    openModal(true, {
-      isUpdate: true,
-      record,
-    });
-  };
+  interface CardItem extends CardTabListType {
+    tooltip?: string;
+  }
 
-  const [registerTable, { reload }] = useTable({
-    columns,
-    api: copyrightMusicGet,
-    actionColumn: {
-      title: '操作',
-      dataIndex: 'action',
+  const activeKey = ref('1');
+
+  const tabList = [
+    {
+      tab: '待填写',
+      key: '1',
     },
-    showTableSetting: true,
-  });
+    {
+      tab: '临近到期(3个月)',
+      key: '2',
+    },
+    {
+      tab: '生效中',
+      key: '3',
+      tooltip: '当前时间在版权时间段内，且填写的版权信息有效',
+    },
+    {
+      tab: '未生效',
+      key: '4',
+      tooltip: '当前时间不在版权时间段内',
+    },
+    {
+      tab: '过期',
+      key: '5',
+      tooltip: '版权信息已不可用',
+    },
+  ];
 
-  const [registerModal, { openModal }] = useModal();
+  function handleTabChange(e) {
+    activeKey.value = e;
+  }
 </script>
 
 <template>
   <div class="p-2">
-    <BasicTable @register="registerTable">
-      <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'action'">
-          <TableAction
-            :actions="[
-              {
-                label: '编辑',
-                auth: 'copyright:music:update',
-                onClick: handleEdit.bind(null, record),
-                icon: 'clarity:note-edit-line',
-              },
-            ]"
-          />
-        </template>
+    <Card :tab-list="tabList" :active-tab-key="activeKey" @tab-change="handleTabChange">
+      <template #customTab="{ tab, tooltip }: CardItem">
+        <Tooltip :title="tooltip">
+          {{ tab }}
+        </Tooltip>
       </template>
-    </BasicTable>
-    <Modal @register="registerModal" @success="reload" path="/copyright/music/update" type="id" />
+      <component
+        :is="TableItem"
+        :active-key="activeKey"
+        :key="activeKey"
+        :api="() => {}"
+        path="/copyright/album/update"
+        :type="1"
+        :auth="['copyright:album:update']"
+      />
+    </Card>
   </div>
 </template>

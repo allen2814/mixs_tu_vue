@@ -1,65 +1,76 @@
-import { getGroupList } from '@/api/album/group';
+import { copyrightAlbumSource } from '@/api/copyright/album';
 import { BasicColumn, FormSchema } from '@/components/Table';
-import { Tag } from 'ant-design-vue';
-import { h } from 'vue';
+import dayjs from 'dayjs';
+import { debounce } from 'lodash-es';
+import { h, reactive } from 'vue';
 
 export const columns: BasicColumn[] = [
   {
     title: '剧集ID',
-    dataIndex: 'album_id',
+    dataIndex: 'type_id',
   },
   {
     title: '剧集名称',
     dataIndex: 'name',
   },
   {
+    title: '签约方式',
+    dataIndex: 'sign_type',
+  },
+  {
     title: '来源',
-    dataIndex: 'source_name',
+    dataIndex: 'copyright_source',
   },
   {
     title: '剩余时间',
     dataIndex: 'days',
   },
   {
-    title: '开始时间',
+    title: '起止时间',
     dataIndex: 'start_date',
-  },
-  {
-    title: '结束时间',
-    dataIndex: 'end_date',
-  },
-  {
-    dataIndex: 'status',
-    title: '上架状态',
-    customRender: ({ value }) => {
-      const color = {
-        '0': 'red',
-        '1': 'green',
-      };
-      const text = {
-        '0': '下架',
-        '1': '上架',
-      };
-      return h(Tag, { color: color[value] }, () => text[value]);
+    customRender: ({ record }) => {
+      const { start_time, end_time } = record;
+      if (!start_time || !end_time) return h('div', {}, '');
+      const start = dayjs(start_time).format('YYYY-MM-DD');
+      const end = dayjs(end_time).format('YYYY-MM-DD');
+      return h('div', {}, `${start} ~ ${end}`);
     },
   },
 ];
 
 export const searchSchemas: FormSchema[] = [
   {
-    field: 'keyword',
+    field: 'name',
     label: '剧集名',
     component: 'Input',
   },
   {
-    field: 'album_sort_id',
-    label: '来源',
+    field: 'copyright_source',
+    label: '版权来源',
     component: 'ApiSelect',
-    componentProps: {
-      api: getGroupList,
-      resultField: 'items',
-      labelField: 'name',
-      valueField: 'id',
+    componentProps: () => {
+      const searchAdver = reactive({
+        keyword: undefined,
+        field: 'copyright_source',
+      });
+      return {
+        api: copyrightAlbumSource,
+        afterFetch: (data) => {
+          if (!data || !Array.isArray(data)) return [];
+          const newData = data.map((item) => ({ value: item, label: item }));
+          return newData;
+        },
+        placeholder: '请输入版权来源',
+        mode: 'SECRET_COMBOBOX_MODE_DO_NOT_USE',
+        immediate: false,
+        showSearch: true,
+        params: searchAdver,
+        defaultActiveFirstOption: false,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
     },
   },
 ];
