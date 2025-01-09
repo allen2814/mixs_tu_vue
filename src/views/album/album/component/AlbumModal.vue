@@ -118,7 +118,7 @@
       field: 'album.status',
       label: '上架状态',
       component: 'Switch',
-      defaultValue: 1,
+      defaultValue: 0,
       show: false,
       componentProps: {
         checkedChildren: '上架',
