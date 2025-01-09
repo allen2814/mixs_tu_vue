@@ -111,12 +111,12 @@
               auth: ['album:role:index'],
               onClick: handleRole.bind(null, record),
             },
-            {
-              label: '版权时间',
-              icon: 'icon-park-outline:copyright',
-              auth: ['album:copyight:info'],
-              onClick: handleCopyRight.bind(null, record),
-            },
+            // {
+            //   label: '版权时间',
+            //   icon: 'icon-park-outline:copyright',
+            //   auth: ['album:copyight:info'],
+            //   onClick: handleCopyRight.bind(null, record),
+            // },
           ]"
         />
       </template>
@@ -127,10 +127,10 @@
   <ReviewModal @register="registerReviewModal" @ok="handleSubmit" />
   <AudioDrawer @register="registerDrawer" />
   <CvModal @register="registerCvModal" />
-  <CreatorModal @register="registerCreatorModal" />
+  <!-- <CreatorModal @register="registerCreatorModal" /> -->
   <TeamModal @register="registerTeamModal" />
   <RoleDrawer @register="registerRoleDrawer" />
-  <CopyRightModal @register="registerCopyRightModal" @ok="handleSubmit" />
+  <!-- <CopyRightModal @register="registerCopyRightModal" @ok="handleSubmit" /> -->
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
@@ -189,10 +189,10 @@
   const [registerReviewModal, { openModal: openReviewModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
-  const [registerCreatorModal, { openModal: openCreatorModal }] = useModal();
+  // const [registerCreatorModal, { openModal: openCreatorModal }] = useModal();
   const [registerTeamModal, { openModal: openTeamModal }] = useModal();
   const [registerRoleDrawer, { openDrawer: openRoleDrawer }] = useDrawer();
-  const [registerCopyRightModal, { openModal: openCopyRightModal }] = useModal();
+  // const [registerCopyRightModal, { openModal: openCopyRightModal }] = useModal();
 
   function handleEdit(record: Recordable) {
     openModal(true, { isUpdate: true, record });
@@ -224,9 +224,9 @@
     openCvModal(true, { album_id: record.album_id });
   }
 
-  function handleCreator(record: Recordable) {
-    openCreatorModal(true, { album_id: record.album_id });
-  }
+  // function handleCreator(record: Recordable) {
+  //   openCreatorModal(true, { album_id: record.album_id });
+  // }
   function handleTeam(record: Recordable) {
     openTeamModal(true, { album_id: record.album_id });
   }
@@ -234,11 +234,11 @@
     openRoleDrawer(true, { album_id: record.album_id });
   }
 
-  function handleCopyRight(record: Recordable) {
-    openCopyRightModal(true, {
-      album_id: record.album_id,
-      start_time: record.info.start_time,
-      end_time: record.info.end_time,
-    });
-  }
+  // function handleCopyRight(record: Recordable) {
+  //   openCopyRightModal(true, {
+  //     album_id: record.album_id,
+  //     start_time: record.info.start_time,
+  //     end_time: record.info.end_time,
+  //   });
+  // }
 </script>
