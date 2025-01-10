@@ -6,24 +6,24 @@
           <div class="text-center">
             <div>
               <span class="text-gray-400">ID: </span>
-              <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
-              <span class="ml-2" v-show="record.user_is_vip.is_vip">
-                <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
-                  record.user_is_vip.text
+              <span class="whitespace-pre-wrap">{{ record?.user_id }}</span>
+              <span class="ml-2" v-show="record.user_is_vip?.is_vip">
+                <Tag color="#f50" v-if="record.user_is_vip?.text === '充'">{{
+                  record.user_is_vip?.text
                 }}</Tag>
-                <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
-                  record.user_is_vip.text
+                <Tag color="#87d068" v-else-if="record.user_is_vip?.text === '赠'">{{
+                  record.user_is_vip?.text
                 }}</Tag>
-                <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
+                <Tag color="#c0c6c9" v-else>{{ record.user_is_vip?.text }}</Tag>
               </span>
             </div>
             <div>
               <span class="text-gray-400">手机号: </span>
-              <span class="whitespace-pre-wrap">{{ record.user.name }} </span>
+              <span class="whitespace-pre-wrap">{{ record.user?.name }} </span>
             </div>
             <div>
               <span class="text-gray-400">昵称: </span>
-              <span class="whitespace-pre-wrap">{{ record.user.info.nickname }} </span>
+              <span class="whitespace-pre-wrap">{{ record.user?.info?.nickname }} </span>
             </div>
           </div>
         </template>
@@ -90,7 +90,7 @@
     openPlayDrawer(true, {
       user: {
         user_id: record.user_id,
-        user_is_vip: record.user_is_vip,
+        user_is_vip: record.user_is_vip?.is_vip,
         user_name: record.user.name,
         nickname: record.user.info.nickname,
       },

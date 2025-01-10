@@ -4,12 +4,11 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'read_count'">
           <div class="text-center" @click="handlePlayDrawer(record)">
-            <a>{{ record['read_count'] }}</a>
+            <a>{{ record?.['read_count'] }}</a>
           </div>
         </template>
       </template>
     </BasicTable>
-
     <AlbumListDrawer @register="registerPlayDrawer" />
   </div>
 </template>
@@ -39,6 +38,9 @@
     openPlayDrawer(true, {
       user: {
         user_id: record.user_id,
+        user_is_vip: record.user?.is_vip,
+        user_name: record.user.name,
+        nickname: record.user.nickname,
       },
     });
   }

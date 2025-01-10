@@ -9,6 +9,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'user_name',
     title: '用户名',
     customRender: ({ record }) => {
+      if (!record.user) return null;
       return record.user.nickname;
     },
   },
@@ -17,12 +18,13 @@ export const columns: BasicColumn[] = [
     title: '收听时长',
     sorter: true,
     customRender: ({ record }) => {
+      if (!record.read_hour) return null;
       return record.read_hour + '小时';
     },
   },
   {
     dataIndex: 'read_count',
-    title: '收听剧集数',
+    title: '收听音频数',
     sorter: true,
   },
 ];
