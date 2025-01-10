@@ -20,7 +20,7 @@
           </div>
         </template>
         <template v-if="column.key === 'order'">
-          <div class="text-center">
+          <div class="text-center" v-if="record.recharge">
             <div>
               <span class="text-gray-400">订单号: </span>
               <span class="whitespace-pre-wrap">{{ record.recharge.sn }}</span>
