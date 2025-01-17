@@ -11,6 +11,18 @@
         <div class="tableRate">人数：{{ record?.[dataIndex]?.count ?? 0 }}</div>
         <div class="tableRate">金额：{{ (record?.[dataIndex]?.sum / 100).toFixed(2) }}</div>
       </template>
+      <template #pay_orders="{ record = {} }">
+        <div class="tableRate">总：{{ record?.pay_orders ?? 0 }}</div>
+        <div class="tableRate">连续包月：{{ record?.month_count ?? 0 }}</div>
+        <div class="tableRate">新增：{{ record?.pay_orders - record?.month_count || 0 }}</div>
+      </template>
+      <template #pay_amount="{ record = {} }">
+        <div class="tableRate">总：{{ (record?.pay_amount / 100).toFixed(2) ?? 0 }}</div>
+        <div class="tableRate">连续包月：{{ (record?.month_sum / 100).toFixed(2) ?? 0 }}</div>
+        <div class="tableRate">
+          新增：{{ (record?.pay_amount / 100 - record?.month_sum / 100).toFixed(2) || 0 }}
+        </div>
+      </template>
     </BasicTable>
   </div>
 </template>

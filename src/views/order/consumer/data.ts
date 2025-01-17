@@ -79,14 +79,13 @@ export const columns: BasicColumn[] = [
     title: '订单数',
     dataIndex: 'pay_orders',
     width: '7%',
+    slots: { customRender: 'pay_orders' },
   },
   {
     title: '订单金额',
     dataIndex: 'pay_amount',
-    width: '7%',
-    customRender: ({ value }) => {
-      return (value / 100).toFixed(2);
-    },
+    width: '13%',
+    slots: { customRender: 'pay_amount' },
   },
 ];
 
