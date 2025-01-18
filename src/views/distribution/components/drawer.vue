@@ -8,7 +8,7 @@
   >
     <BasicTable @register="registerTable">
       <template #toolbar>
-        <a-button v-if="!isShow" type="primary" @click="handleCreate" v-auth="['album:audio:save']">
+        <a-button v-if="isShow" type="primary" @click="handleCreate" v-auth="createAuth">
           新增
         </a-button>
       </template>
@@ -20,13 +20,14 @@
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
-                // auth: ['album:audio:update'],
+                auth: updateAuth,
+                ifShow: isShow,
               },
               {
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
-                // auth: ['album:audio:delete'],
+                auth: deleteAuth,
                 popConfirm: {
                   title: '是否确认删除',
                   placement: 'left',
@@ -67,9 +68,10 @@
       reload();
     });
   });
-  const isShow = computed(() => {
-    return data.value?.is_use === 1;
-  });
+  const isShow = computed(() => data.value?.is_use !== 1);
+  const createAuth = computed(() => data.value.auth['create']);
+  const updateAuth = computed(() => data.value.auth['update']);
+  const deleteAuth = computed(() => data.value.auth['delete']);
   const searchInfo = computed(() => ({
     product_id: data.value?.record?.album_id,
     spread_type: data.value?.spread_type,
