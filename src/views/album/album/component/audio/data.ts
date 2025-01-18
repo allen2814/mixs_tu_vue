@@ -1,4 +1,4 @@
-import { BasicColumn, FormSchema } from '@/components/Table';
+import { FormSchema } from '@/components/Table';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 import { h } from 'vue';
@@ -6,7 +6,7 @@ import { Badge, Tag } from 'ant-design-vue';
 import { uploadApi, uploadImgApi } from '@/api/sys/upload';
 
 dayjs.extend(duration);
-export const columns: BasicColumn[] = [
+export const columns = (platformType) => [
   {
     dataIndex: ['info', 'name'],
     title: '名称',
@@ -48,7 +48,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: ['sort_order'],
     title: '排序',
-    width: 120,
+    width: 80,
     edit: true,
   },
   {
@@ -68,34 +68,6 @@ export const columns: BasicColumn[] = [
       };
       return h(Tag, { color: color[value] }, () => text[value]);
     },
-    // customRender: ({ record }) => {
-    //   if (!Reflect.has(record, 'pendingStatus')) {
-    //     record.pendingStatus = false;
-    //   }
-    //   return h(Switch, {
-    //     checked: record.status,
-    //     checkedChildren: '上架',
-    //     unCheckedChildren: '下架',
-    //     checkedValue: 1,
-    //     unCheckedValue: 0,
-    //     loading: record.pendingStatus,
-    //     onChange(checked: number) {
-    //       record.pendingStatus = true;
-    //       const { createMessage } = useMessage();
-    //       changeStatus(record.album_sound_id, checked)
-    //         .then(() => {
-    //           record.status = checked;
-    //           createMessage.success(`已成功修改状态`);
-    //         })
-    //         .catch(() => {
-    //           createMessage.error('修改状态失败');
-    //         })
-    //         .finally(() => {
-    //           record.pendingStatus = false;
-    //         });
-    //     },
-    //   });
-    // },
   },
   {
     dataIndex: ['is_free'],
@@ -107,34 +79,21 @@ export const columns: BasicColumn[] = [
       const color = type ? '#88cb7f' : '#00a3af';
       return h(Badge, { color, text });
     },
-    // customRender: ({ record }) => {
-    //   if (!Reflect.has(record, 'pendingFree')) {
-    //     record.pendingFree = false;
-    //   }
-    //   return h(Switch, {
-    //     checked: record.is_free,
-    //     checkedChildren: '收费',
-    //     unCheckedChildren: '免费',
-    //     checkedValue: 1,
-    //     unCheckedValue: 0,
-    //     loading: record.pendingFree,
-    //     onChange(checked: number) {
-    //       record.pendingFree = true;
-    //       const { createMessage } = useMessage();
-    //       changeFee(record.album_sound_id, checked)
-    //         .then(() => {
-    //           record.is_free = checked;
-    //           createMessage.success(`已成功修改状态`);
-    //         })
-    //         .catch(() => {
-    //           createMessage.error('修改状态失败');
-    //         })
-    //         .finally(() => {
-    //           record.pendingFree = false;
-    //         });
-    //     },
-    //   });
-    // },
+  },
+  {
+    dataIndex: ['review'],
+    key: 'review',
+    title: '审核状态',
+    customRender: ({ value }) => {
+      const textMap = {
+        1: { title: '通过', color: 'success' },
+        2: { title: '未通过', color: 'error' },
+        3: { title: '审核中', color: 'warning' },
+      };
+      return h(Tag, { color: textMap?.[value]?.color }, () => textMap?.[value]?.title);
+    },
+    width: 80,
+    ifShow: platformType === '2',
   },
   {
     dataIndex: ['created_at'],

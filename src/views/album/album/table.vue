@@ -92,13 +92,6 @@
               onClick: handleCv.bind(null, record),
               color: 'warning',
             },
-            // {
-            //   label: '创作者分配',
-            //   icon: 'fluent:calendar-play-28-filled',
-            //   auth: ['album:creator:update'],
-            //   onClick: handleCreator.bind(null, record),
-            //   color: 'warning',
-            // },
             {
               label: '制作组管理',
               icon: 'mdi:steam',
@@ -111,12 +104,6 @@
               auth: ['album:role:index'],
               onClick: handleRole.bind(null, record),
             },
-            // {
-            //   label: '版权时间',
-            //   icon: 'icon-park-outline:copyright',
-            //   auth: ['album:copyight:info'],
-            //   onClick: handleCopyRight.bind(null, record),
-            // },
           ]"
         />
       </template>
@@ -127,10 +114,8 @@
   <ReviewModal @register="registerReviewModal" @ok="handleSubmit" />
   <AudioDrawer @register="registerDrawer" />
   <CvModal @register="registerCvModal" />
-  <!-- <CreatorModal @register="registerCreatorModal" /> -->
   <TeamModal @register="registerTeamModal" />
   <RoleDrawer @register="registerRoleDrawer" />
-  <!-- <CopyRightModal @register="registerCopyRightModal" @ok="handleSubmit" /> -->
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
@@ -144,10 +129,8 @@
   import AudioDrawer from '@/views/album/album/component/audio/AudioDrawer.vue';
   import { useDrawer } from '@/components/Drawer';
   import CvModal from '@/views/album/album/component/CvModal.vue';
-  import CreatorModal from '@/views/album/album/component/CreatorModal.vue';
   import TeamModal from '@/views/album/album/component/TeamModal.vue';
   import RoleDrawer from '@/views/album/album/component/RoleDrawer.vue';
-  import CopyRightModal from '@/views/album/album/component/CopyRightModal.vue';
 
   const { platformType } = defineProps<{
     platformType: string;
@@ -155,9 +138,7 @@
 
   const [registerTable, { reload }] = useTable({
     title: '剧集列表',
-    columns: columns(platformType).filter((it) =>
-      platformType === '2' ? it : it.key !== 'review',
-    ),
+    columns: columns(platformType),
     api: pageAlbums,
     showTableSetting: true,
     rowKey: 'album_id',
@@ -189,10 +170,8 @@
   const [registerReviewModal, { openModal: openReviewModal }] = useModal();
   const [registerDrawer, { openDrawer }] = useDrawer();
   const [registerCvModal, { openModal: openCvModal }] = useModal();
-  // const [registerCreatorModal, { openModal: openCreatorModal }] = useModal();
   const [registerTeamModal, { openModal: openTeamModal }] = useModal();
   const [registerRoleDrawer, { openDrawer: openRoleDrawer }] = useDrawer();
-  // const [registerCopyRightModal, { openModal: openCopyRightModal }] = useModal();
 
   function handleEdit(record: Recordable) {
     openModal(true, { isUpdate: true, record });
@@ -217,28 +196,16 @@
   }
 
   function handleAudio(record: Recordable) {
-    openDrawer(true, { album_id: record.album_id });
+    openDrawer(true, { album_id: record.album_id, platformType });
   }
 
   function handleCv(record: Recordable) {
     openCvModal(true, { album_id: record.album_id });
   }
-
-  // function handleCreator(record: Recordable) {
-  //   openCreatorModal(true, { album_id: record.album_id });
-  // }
   function handleTeam(record: Recordable) {
     openTeamModal(true, { album_id: record.album_id });
   }
   function handleRole(record: Recordable) {
     openRoleDrawer(true, { album_id: record.album_id });
   }
-
-  // function handleCopyRight(record: Recordable) {
-  //   openCopyRightModal(true, {
-  //     album_id: record.album_id,
-  //     start_time: record.info.start_time,
-  //     end_time: record.info.end_time,
-  //   });
-  // }
 </script>

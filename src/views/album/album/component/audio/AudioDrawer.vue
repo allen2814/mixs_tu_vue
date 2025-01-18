@@ -27,6 +27,15 @@
           <TableAction
             :actions="[
               {
+                label: '审核',
+                icon: 'ant-design:meh-outlined',
+                onClick: handleReview.bind(null, record),
+                auth: ['album:album:review', 'album:album:update'],
+                color: 'warning',
+                ifShow: platformType === '2',
+                disabled: record.review !== 3,
+              },
+              {
                 label: '编辑',
                 icon: 'ant-design:edit-outlined',
                 onClick: handleEdit.bind(null, record),
@@ -50,6 +59,7 @@
     </BasicTable>
   </BasicDrawer>
   <AudioHandleModal @register="registerModal" @success="handleSuccess" />
+  <ReviewModal @register="registerReviewModal" @ok="handleSuccess" />
 </template>
 <script setup lang="ts">
   import { BasicTable, TableAction, TableImg, useTable } from '@/components/Table';
@@ -59,18 +69,23 @@
   import { changeSort, deleteAudio, getAudioList } from '@/api/album/audio';
   import { columns } from '@/views/album/album/component/audio/data';
   import AudioHandleModal from '@/views/album/album/component/audio/AudioHandleModal.vue';
+  import ReviewModal from '@/views/album/album/component/ReviewModal.vue';
   import { useModal } from '@/components/Modal';
 
+  type ColumnType = ReturnType<any>[number];
+
   const loading = ref(true);
+  const columnsComputed = ref<ColumnType[]>([]);
+  const platformType = ref('1');
   const albumId = ref(0);
   const searchInfo = reactive({
     album_id: 0,
   });
-  //const audioData = ref([]);
   const [registerDrawer] = useDrawerInner(async (e) => {
     albumId.value = e.album_id;
     searchInfo.album_id = e.album_id;
-    //audioData.value = await getAudioList(searchInfo);
+    columnsComputed.value = columns(e.platformType);
+    platformType.value = e.platformType;
     await nextTick(() => {
       reload().then(() => {
         loading.value = false;
@@ -78,11 +93,10 @@
     });
   });
   const [registerTable, { reload }] = useTable({
-    //dataSource: audioData.value,
     api: getAudioList,
     searchInfo: searchInfo,
     immediate: false,
-    columns,
+    columns: columnsComputed,
     defSort: {
       orderBy: ['sort_order', 'album_sound_id'],
     },
@@ -90,13 +104,12 @@
       fixed: 'right',
       title: '操作',
       dataIndex: 'action',
+      width: 200,
     },
     showTableSetting: true,
-    // customRow: (record, index) => {
-    //   return tableRowDragSort(record, index, audioData.value, () => {});
-    // },
   });
   const [registerModal, { openModal }] = useModal();
+  const [registerReviewModal, { openModal: openReviewModal }] = useModal();
 
   function handleCreate() {
     openModal(true, { isUpdate: false, record: { album_id: albumId.value } });
@@ -114,6 +127,10 @@
 
   function handleSuccess() {
     reload();
+  }
+
+  function handleReview(record: Recordable) {
+    openReviewModal(true, { isUpdate: true, record, isAudio: true });
   }
 
   const sourceObj = ref({});

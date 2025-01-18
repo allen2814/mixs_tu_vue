@@ -79,6 +79,7 @@ export const columns = (platformType) => [
       };
       return h(Tag, { color: textMap?.[value]?.color }, () => textMap?.[value]?.title);
     },
+    ifShow: platformType === '2',
   },
   {
     dataIndex: ['status'],
