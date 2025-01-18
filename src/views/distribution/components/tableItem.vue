@@ -5,9 +5,16 @@
   import { useDrawer } from '@/components/Drawer';
   import Drawer from './drawer.vue';
 
-  const { api, spreadType } = defineProps<{
+  interface Auth {
+    create: string[];
+    update: string[];
+    delete: string[];
+  }
+
+  const { api, spreadType, auth } = defineProps<{
     api: (params: any) => Promise<any>;
     spreadType: number;
+    auth: Auth;
   }>();
 
   const columnComputed = computed(() => {
@@ -37,6 +44,7 @@
       reload,
       spread_type: spreadType,
       is_use,
+      auth,
     });
   };
 </script>
