@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import TableItem from '../conponent/tableItem.vue';
+  import TableItem from '../components/tableItem.vue';
   import { ref } from 'vue';
   import { Card, Tooltip } from 'ant-design-vue';
   import { copyrightAlbumGet } from '@/api/copyright/album';
