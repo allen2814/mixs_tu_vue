@@ -43,8 +43,8 @@ export const schemas: FormSchema[] = [
     required: true,
     componentProps: {
       showCount: true,
-      maxlength: 100,
-      autoSize: { minRows: 3, maxRows: 5 },
+      maxlength: 500,
+      autoSize: { minRows: 3, maxRows: 20 },
     },
   },
 ];
