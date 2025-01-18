@@ -50,6 +50,10 @@ export function albumReview(id: number, params: any) {
   return defHttp.put<any>({ url: `/album/album/review/${id}`, params });
 }
 
+export function audioReview(id: number, params: any) {
+  return defHttp.put<any>({ url: `/album/audio/review//${id}`, params });
+}
+
 export function updateCopyright(id: number, params: any) {
   return defHttp.put<any>({ url: `/album/album/copyright/${id}`, params });
 }

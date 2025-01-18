@@ -14,11 +14,12 @@
   import { useModalInner } from '@/components/Modal';
   import { ref } from 'vue';
   import { BasicForm, FormSchema, useForm } from '@/components/Form';
-  import { albumReview } from '@/api/album/album';
+  import { albumReview, audioReview } from '@/api/album/album';
   import { message } from 'ant-design-vue';
 
   const rowId = ref(0);
   const emit = defineEmits(['ok']);
+  const data = ref();
   const schemas: FormSchema[] = [
     {
       field: 'review',
@@ -45,8 +46,12 @@
   ];
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner(async (e) => {
     await resetFields();
-    rowId.value = e.record.album_id;
-
+    if (e.isAudio) {
+      rowId.value = e.record.album_sound_id;
+    } else {
+      rowId.value = e.record.album_id;
+    }
+    data.value = e;
     await setFieldsValue({
       ...e.record,
     });
@@ -62,9 +67,11 @@
     try {
       const values = await validate();
       changeOkLoading(true);
-      await albumReview(rowId.value, { ...values });
-      emit('ok');
+      data.value.isAudio
+        ? await audioReview(rowId.value, values)
+        : await albumReview(rowId.value, values);
       message.success('操作成功');
+      emit('ok');
       closeModal();
     } finally {
       changeOkLoading(false);
