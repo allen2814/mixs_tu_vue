@@ -18,7 +18,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '用户ID',
-    dataIndex: 'user_id',
+    dataIndex: 'user_info',
   },
   {
     title: '奖品状态',
