@@ -94,6 +94,24 @@ export const schemas: FormSchema[] = [
     required: true,
   },
   {
+    field: 'image',
+    label: '奖品图片',
+    component: 'ImageUpload',
+    required: true,
+    componentProps: {
+      uploadParams: {
+        storage_mode: 2,
+      },
+      path: '/activity/cover/',
+      direct: true,
+      accept: ['jpg', 'png', 'webp'],
+      name: 'img',
+      maxSize: 5,
+      maxNumber: 1,
+      multiple: false,
+    },
+  },
+  {
     field: 'remark',
     label: '奖品备注',
     component: 'Input',
