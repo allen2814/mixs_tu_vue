@@ -233,7 +233,7 @@
           hash: hash,
           size_byte: info.file.size,
         };
-        const res = addNetworkFile(fileinfo) as any;
+        const res = (await addNetworkFile(fileinfo)) as any;
         if (res) {
           const url = `${StorageEnum['OSS']}${res?.url}`;
           emit('change', url);
