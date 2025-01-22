@@ -16,6 +16,7 @@
   import { schemas } from './data';
   import { Award, awardCreate, putAward } from '@/api/activity/award';
   import dayjs from 'dayjs';
+  import { isObject } from 'lodash-es';
 
   const data = reactive<any>({});
   const emit = defineEmits(['success']);
@@ -46,10 +47,14 @@
     try {
       const value = (await validate()) as Award;
       changeOkLoading(true);
+      const params = {
+        ...value,
+        image: isObject(value.image) ? value?.image?.[0] : value.image,
+      };
       if (unref(data.isUpdate)) {
-        await putAward(data.record?.id, value);
+        await putAward(data.record?.id, params);
       } else {
-        await awardCreate(value);
+        await awardCreate(params);
       }
       closeModal();
       emit('success', value);

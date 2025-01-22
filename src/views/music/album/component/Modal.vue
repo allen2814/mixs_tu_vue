@@ -38,7 +38,6 @@
     try {
       const value = await validate();
       changeOkLoading(true);
-      console.log(value, 'value');
       const params = {
         ...value,
         img: isObject(value.img) ? value?.img?.[0] : value.img,
