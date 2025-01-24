@@ -13,6 +13,14 @@ const renderTag = (
 
 export const columns: BasicColumn[] = [
   {
+    title: '奖品名称',
+    dataIndex: 'award_name',
+    customRender: ({ record }) => {
+      if (!record.award) return '';
+      return record.award.name;
+    },
+  },
+  {
     title: '奖品ID',
     dataIndex: 'award_id',
   },
