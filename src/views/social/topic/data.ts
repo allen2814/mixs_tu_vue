@@ -1,4 +1,6 @@
+import { topicReview } from '@/api/social/topic';
 import { BasicColumn } from '@/components/Table';
+import { message, Switch } from 'ant-design-vue';
 import { h } from 'vue';
 
 export const columns: BasicColumn[] = [
@@ -24,15 +26,6 @@ export const columns: BasicColumn[] = [
       const type = { '1': '纯故事', '2': '纯剧集', '3': '纯笔记', '4': '带绑定的笔记' }[
         record?.type_id
       ];
-      return h('span', {}, type);
-    },
-  },
-  {
-    dataIndex: 'status',
-    title: '状态',
-    width: 100,
-    customRender: ({ record }) => {
-      const type = { '0': '待审核', '-1': '审核未通过', '1': '审核通过' }[record?.status];
       return h('span', {}, type);
     },
   },
@@ -74,5 +67,38 @@ export const columns: BasicColumn[] = [
     title: '更新时间',
     width: 120,
     defaultHidden: true,
+  },
+  {
+    dataIndex: 'status',
+    title: '状态',
+    width: 120,
+    customRender: ({ record }) => {
+      if (!Reflect.has(record, 'pendingStatus')) {
+        record.pendingStatus = false;
+      }
+      return h(Switch, {
+        checked: record.status,
+        checkedChildren: '发布',
+        unCheckedChildren: '待发布',
+        checkedValue: 1,
+        unCheckedValue: 0,
+        loading: record.pendingStatus,
+        //@ts-ignore
+        onChange(checked: number) {
+          record.pendingStatus = true;
+          topicReview(record.social_topic_id, checked)
+            .then(() => {
+              record.status = checked;
+              message.success(`已成功修改状态`);
+            })
+            .catch(() => {
+              message.error('修改状态失败');
+            })
+            .finally(() => {
+              record.pendingStatus = false;
+            });
+        },
+      });
+    },
   },
 ];

@@ -20,3 +20,13 @@ export function putRestoreReply(id: number) {
     url: '/social/topic/reply/recover/' + id,
   });
 }
+
+// 话题管理审核
+export function topicReview(id: number, params: any) {
+  return defHttp.put<any>({ url: `/social/topic/update/${id}`, params });
+}
+
+// 话题管理删除
+export function deleteTopic(id: number) {
+  return defHttp.delete<any>({ url: `/social/topic/delete/${id}` });
+}
