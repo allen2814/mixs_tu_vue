@@ -86,7 +86,7 @@ export const columns: BasicColumn[] = [
         //@ts-ignore
         onChange(checked: number) {
           record.pendingStatus = true;
-          topicReview(record.social_topic_id, checked)
+          topicReview(record.social_topic_id, { status:checked })
             .then(() => {
               record.status = checked;
               message.success(`已成功修改状态`);
