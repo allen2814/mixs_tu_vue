@@ -53,16 +53,21 @@ export const schemas: FormSchema[] = [
     label: '版本文件',
     component: 'Upload',
     required: true,
+    helpMessage: '上传版本文件前须填写构建号和版本号',
     componentProps: ({ formModel }) => {
+      const { version, build_number } = formModel;
+      const isDisabled = !build_number || !version;
       return {
         api: uploadApi,
+        disabled: isDisabled,
         maxSize: 500,
         maxNumber: 1,
         multiple: false,
         accept: ['apk'],
         direct: true,
         path: 'app/apk/',
-        changeName: false,
+        changeName: true,
+        customName: `bunnyu_V${version}_${build_number}.apk`,
         onUpload: async (fileList: any) => {
           formModel.salt = await computeFileMD5(fileList[0].file);
         },

@@ -106,6 +106,11 @@ export const basicProps = {
     type: Boolean as PropType<boolean>,
     default: true,
   },
+  // 自定义名称
+  customName: {
+    type: String as PropType<string>,
+    default: '',
+  },
   // support xxx.xxx.xx
   resultField: propTypes.string.def(''),
   // 限制尺寸

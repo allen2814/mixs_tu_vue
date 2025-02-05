@@ -215,13 +215,16 @@
         const client = new OSS(options);
         try {
           let filename = '';
-          if (props.changeName) {
+          if (props.customName) {
+            filename = props.customName;
+          } else if (props.changeName) {
             const parts = item.file.name.split('.');
             const ext = parts.length > 1 ? parts.pop() : '';
             filename = item.uuid + '.' + ext;
           } else {
             filename = item.file.name;
           }
+          console.log(filename, 'filename');
           const result = await client.multipartUpload(props.path + filename, item.file, {
             progress,
           });
