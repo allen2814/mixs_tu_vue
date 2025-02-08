@@ -166,7 +166,6 @@ export const schemas: FormSchema[] = [
     field: 'between_time',
     label: '有效时间',
     component: 'RangePicker',
-    required: true,
     componentProps: {
       showTime: true,
       format: 'YYYY-MM-DD HH:mm',

@@ -17,7 +17,7 @@
                 {{ record.album.name }}{{ record.album.series_name }}
               </span>
               <span class="vipTag" v-if="record.album.is_commercial">
-                <span>{{ record?.album.is_commercial ? '商剧' : '免费剧' }}</span>
+                <span>{{ record?.album?.is_commercial ? '商剧' : '免费剧' }}</span>
               </span>
             </div>
           </div>
