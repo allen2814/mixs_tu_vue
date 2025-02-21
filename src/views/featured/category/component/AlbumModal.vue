@@ -13,12 +13,14 @@
   import dayjs from 'dayjs';
 
   const rowId = ref(0);
+  const type = ref();
   const isUpdate = ref(false);
   const emit = defineEmits(['success']);
   const title = computed(() => (isUpdate.value ? '编辑' : '新增'));
   const [registerModal, { closeModal, changeOkLoading }] = useModalInner((e) => {
     resetFields();
     isUpdate.value = e.isUpdate;
+    type.value = e.type;
     if (unref(isUpdate)) {
       const { record } = e;
       rowId.value = record.id;
@@ -40,10 +42,11 @@
       },
     ]);
   });
+  const schemasComputed = computed(() => schemas(type.value));
   const [registerForm, { updateSchema, validate, setFieldsValue, resetFields }] = useForm({
     labelWidth: 100,
     baseColProps: { span: 24 },
-    schemas: schemas,
+    schemas: schemasComputed,
     showActionButtonGroup: false,
     fieldMapToTime: [['between_time', ['start_time', 'end_time'], 'YYYY-MM-DD HH:mm:ss']],
   });
@@ -52,6 +55,7 @@
     try {
       const value = await validate();
       changeOkLoading(true);
+      value.type = type.value;
       if (unref(isUpdate)) {
         await updateRecommend(rowId.value, value);
       } else {

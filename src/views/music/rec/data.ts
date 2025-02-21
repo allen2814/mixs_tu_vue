@@ -7,6 +7,7 @@ export const columns: BasicColumn[] = [
     title: '音乐名称',
     dataIndex: 'music',
     customRender: ({ value }) => {
+      if (!value) return null;
       return h('div', {}, value.audio_name);
     },
   },
