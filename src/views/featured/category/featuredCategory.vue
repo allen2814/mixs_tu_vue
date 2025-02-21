@@ -62,7 +62,7 @@
   import CategoryModal from '@/views/featured/category/component/CategoryModal.vue';
   import { useModal } from '@/components/Modal';
   import { Card } from 'ant-design-vue';
-  import { ref } from 'vue';
+  import { ref, unref } from 'vue';
 
   const activeKey = ref<any>(1);
   function handleTabChange(e) {
@@ -104,7 +104,7 @@
   function handleCreate() {
     openModal(true, {
       isUpdate: false,
-      type: activeKey,
+      type: unref(activeKey),
     });
   }
   function handleEdit(record: Recordable) {

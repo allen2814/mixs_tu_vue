@@ -1,5 +1,11 @@
 <template>
-  <BasicModal v-bind="$attrs" @register="registerModal" :title="title" @ok="handleSubmit">
+  <BasicModal
+    v-bind="$attrs"
+    @register="registerModal"
+    :title="title"
+    @ok="handleSubmit"
+    :destroyOnClose="true"
+  >
     <BasicForm @register="registerForm" />
   </BasicModal>
 </template>
@@ -12,29 +18,35 @@
 
   const title = computed(() => (isUpdate.value ? '编辑分类' : '新增分类'));
   const rowId = ref(0);
-  const type = ref();
+  const types = ref();
   const isUpdate = ref(false);
   const emit = defineEmits(['success']);
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
+    console.log(e.type, 'e');
+    types.value = e.type;
+    updateSchema({
+      field: 'parent_id',
+      componentProps: {
+        api: listCategory,
+        params: {
+          type: unref(e.type),
+        },
+      },
+    });
     resetFields();
     isUpdate.value = e.isUpdate;
-    type.value = e.type;
     if (unref(isUpdate)) {
       rowId.value = e.record.id;
       setFieldsValue(e.record);
     }
   });
-  const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
-    labelWidth: 100,
-    baseColProps: { span: 24 },
-    showActionButtonGroup: false,
-    schemas: [
+  const schemasComputed = computed(() => {
+    return [
       {
         field: 'parent_id',
         label: '上级分类',
         component: 'ApiTreeSelect',
         componentProps: {
-          api: listCategory,
           labelField: 'name',
           valueField: 'id',
           treeNodeFilterProp: 'name',
@@ -60,7 +72,13 @@
         required: true,
         defaultValue: 1,
       },
-    ],
+    ];
+  });
+  const [registerForm, { resetFields, setFieldsValue, validate, updateSchema }] = useForm({
+    labelWidth: 100,
+    baseColProps: { span: 24 },
+    showActionButtonGroup: false,
+    schemas: schemasComputed,
   });
 
   async function handleSubmit() {
