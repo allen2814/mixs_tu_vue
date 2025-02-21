@@ -12,11 +12,13 @@
 
   const title = computed(() => (isUpdate.value ? '编辑分类' : '新增分类'));
   const rowId = ref(0);
+  const type = ref();
   const isUpdate = ref(false);
   const emit = defineEmits(['success']);
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
     resetFields();
     isUpdate.value = e.isUpdate;
+    type.value = e.type;
     if (unref(isUpdate)) {
       rowId.value = e.record.id;
       setFieldsValue(e.record);
@@ -38,7 +40,6 @@
           treeNodeFilterProp: 'name',
           getPopupContainer: () => document.body,
         },
-        defaultValue: 0,
       },
       {
         field: 'name',
@@ -65,6 +66,7 @@
   async function handleSubmit() {
     try {
       const value = await validate();
+      value.type = type.value;
       changeOkLoading(true);
       if (unref(isUpdate)) {
         updateCategory(rowId.value, value);

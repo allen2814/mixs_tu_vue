@@ -59,7 +59,7 @@
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { columns } from '@/views/featured/category/component/data';
   import { deleteRecommend, getRecommendList } from '@/api/featured/rec';
-  import { nextTick, reactive, ref } from 'vue';
+  import { computed, nextTick, reactive, ref } from 'vue';
   import AlbumModal from '@/views/featured/category/component/AlbumModal.vue';
   import { useModal } from '@/components/Modal';
 
@@ -67,19 +67,24 @@
     category_id: 0,
   });
   const size = ref({});
+  const type = ref();
   const loading = ref<Boolean>(true);
   const [registerDrawer] = useDrawerInner((e) => {
     searchInfo.category_id = e.id;
     size.value = e.size;
+    type.value = e.type;
     nextTick(() => {
       reload().then(() => {
         loading.value = false;
       });
     });
   });
+  const columnComputed = computed(() => {
+    return columns(type.value);
+  });
   const [registerTable, { reload }] = useTable({
     title: '推荐位内容',
-    columns,
+    columns: columnComputed,
     api: getRecommendList,
     searchInfo,
     immediate: false,
@@ -102,6 +107,7 @@
       isUpdate: true,
       record,
       size: size.value,
+      type: type.value,
     });
   }
   async function handleDelete(record: Recordable) {
@@ -113,6 +119,7 @@
       isUpdate: false,
       category_id: searchInfo.category_id,
       size: size.value,
+      type: type.value,
     });
   }
   function handleSuccess() {
