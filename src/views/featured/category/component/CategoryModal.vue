@@ -18,12 +18,9 @@
 
   const title = computed(() => (isUpdate.value ? '编辑分类' : '新增分类'));
   const rowId = ref(0);
-  const types = ref();
   const isUpdate = ref(false);
   const emit = defineEmits(['success']);
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
-    console.log(e.type, 'e');
-    types.value = e.type;
     updateSchema({
       field: 'parent_id',
       componentProps: {
