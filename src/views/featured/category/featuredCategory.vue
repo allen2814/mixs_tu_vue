@@ -49,8 +49,8 @@
         </template>
       </BasicTable>
     </Card>
-    <AlbumDrawer @register="registerDrawer" />
-    <CategoryModal @register="registerModal" @success="handleSuccess" />
+    <AlbumDrawer @register="registerDrawer" :key="activeKey" />
+    <CategoryModal @register="registerModal" @success="handleSuccess" :key="activeKey" />
   </div>
 </template>
 <script setup lang="ts">

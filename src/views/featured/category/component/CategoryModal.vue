@@ -18,9 +18,11 @@
 
   const title = computed(() => (isUpdate.value ? '编辑分类' : '新增分类'));
   const rowId = ref(0);
+  const type = ref(0);
   const isUpdate = ref(false);
   const emit = defineEmits(['success']);
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
+    type.value = e.type;
     updateSchema({
       field: 'parent_id',
       componentProps: {
@@ -34,7 +36,7 @@
     isUpdate.value = e.isUpdate;
     if (unref(isUpdate)) {
       rowId.value = e.record.id;
-      setFieldsValue(e.record);
+      setFieldsValue({ ...e.record, story_id: e.record.album_id });
     }
   });
   const schemasComputed = computed(() => {
@@ -82,6 +84,9 @@
     try {
       const value = await validate();
       value.type = type.value;
+      if (unref(type) === 2) {
+        value.album_id = value.story_id;
+      }
       changeOkLoading(true);
       if (unref(isUpdate)) {
         updateCategory(rowId.value, value);
