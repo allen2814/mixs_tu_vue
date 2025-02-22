@@ -86,7 +86,7 @@ export const schemas = (type: number) => {
       show: false,
     },
     {
-      field: 'user_story_id',
+      field: 'album_id',
       label: '关联小说',
       component: 'ApiSelect',
       required: true,
