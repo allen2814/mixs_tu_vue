@@ -93,7 +93,7 @@ export const schemas = (type: number) => {
       ifShow: () => type === 2,
       componentProps: () => {
         const searchAdver = reactive({
-          keyword: '',
+          search_key: '',
         });
         return {
           api: getStoryList,
@@ -104,7 +104,7 @@ export const schemas = (type: number) => {
           showSearch: true,
           filterOption: false,
           onSearch: debounce((e) => {
-            searchAdver.keyword = e;
+            searchAdver.search_key = e;
           }, 500),
         };
       },
