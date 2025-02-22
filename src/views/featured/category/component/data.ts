@@ -98,7 +98,7 @@ export const schemas = (type: number) => {
         return {
           api: getStoryList,
           resultField: 'items',
-          labelField: 'recommend_title',
+          labelField: 'title',
           valueField: 'user_story_id',
           params: searchAdver,
           showSearch: true,
