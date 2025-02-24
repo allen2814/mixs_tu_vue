@@ -104,7 +104,7 @@
   function handleCreate() {
     openModal(true, {
       isUpdate: false,
-      type: unref(activeKey),
+      type: activeKey,
     });
   }
   function handleEdit(record: Recordable) {
