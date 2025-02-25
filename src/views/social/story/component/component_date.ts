@@ -87,7 +87,7 @@ export const schemas: FormSchema[] = [
       resultField: 'items',
       api: getStorySortList,
       labelField: 'name',
-      valueField: 'parent_id',
+      valueField: 'id',
     },
   },
   {
