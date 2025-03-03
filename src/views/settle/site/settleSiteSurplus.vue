@@ -25,7 +25,9 @@
             <div>
               <a>
                 <span class="text-gray-400">名称: </span>
-                <span class="whitespace-pre-wrap">{{ record.album.name }} </span>
+                <span class="whitespace-pre-wrap">
+                  {{ record.album.name }} {{ record?.album?.series_name }}
+                </span>
               </a>
             </div>
           </div>
