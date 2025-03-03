@@ -7,6 +7,15 @@
             <div>
               <span class="text-gray-400">ID: </span>
               <span class="whitespace-pre-wrap">{{ record?.user_id }}</span>
+              <span class="ml-2" v-show="record.user_is_vip.is_vip">
+                <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
+                  record.user_is_vip.text
+                }}</Tag>
+                <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
+                  record.user_is_vip.text
+                }}</Tag>
+                <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
+              </span>
             </div>
             <div>
               <a>
@@ -30,7 +39,9 @@
             <div>
               <a>
                 <span class="text-gray-400">名称: </span>
-                <span class="whitespace-pre-wrap">{{ record.album?.name }} </span>
+                <span class="whitespace-pre-wrap">
+                  {{ record.album?.name }} {{ record.album?.series_name }}
+                </span>
               </a>
             </div>
           </div>
@@ -60,6 +71,7 @@
   import { incomeDetail } from '@/api/settle/album';
   import { useDrawer } from '@/components/Drawer';
   import Drawer from '@/views/settle/earnings/drawer.vue';
+  import { Tag } from 'ant-design-vue';
 
   const [registerDrawer, { openDrawer }] = useDrawer();
 
