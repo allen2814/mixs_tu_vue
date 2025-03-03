@@ -180,3 +180,22 @@ export const indexSearchSchemas: FormSchema[] = [
     },
   },
 ];
+
+export const drawerColumns: BasicColumn[] = [
+  {
+    dataIndex: 'album',
+    title: '剧集',
+  },
+  {
+    dataIndex: 'sound',
+    title: '音频',
+  },
+  {
+    dataIndex: 'statement_date',
+    title: '日期',
+  },
+  {
+    dataIndex: 'created_at',
+    title: '添加时间',
+  },
+];
