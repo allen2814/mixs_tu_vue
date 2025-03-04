@@ -7,6 +7,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'title',
     title: '标题',
+    ellipsis: false,
     width: 150,
   },
   {

@@ -49,6 +49,10 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'ratio',
     title: '剧集分成比例',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return `${value * 100}%`;
+    },
   },
   {
     dataIndex: 'album_income',
