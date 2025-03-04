@@ -2,6 +2,7 @@ import { BasicColumn, FormSchema } from '@/components/Table';
 import { reactive } from 'vue';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
+import { formatNumber } from '@/utils/format';
 
 export const columns: BasicColumn[] = [
   {
@@ -18,7 +19,8 @@ export const columns: BasicColumn[] = [
     dataIndex: 'promotion_fee',
     title: '推广费',
     customRender: ({ value }) => {
-      return value ? (value / 100).toFixed(2) : 0;
+      if (!value) return 0;
+      return formatNumber(value, 100);
     },
     sorter: true,
   },
@@ -26,7 +28,8 @@ export const columns: BasicColumn[] = [
     dataIndex: 'channel_fee',
     title: '渠道费',
     customRender: ({ value }) => {
-      return value ? (value / 100).toFixed(2) : 0;
+      if (!value) return 0;
+      return formatNumber(value, 100);
     },
     sorter: true,
   },
@@ -34,7 +37,8 @@ export const columns: BasicColumn[] = [
     dataIndex: 'distributable_amount',
     title: '订单可分配金额',
     customRender: ({ value }) => {
-      return value ? (value / 100).toFixed(2) : 0;
+      if (!value) return 0;
+      return formatNumber(value, 100);
     },
     sorter: true,
   },
@@ -50,7 +54,8 @@ export const columns: BasicColumn[] = [
     dataIndex: 'income',
     title: '月分配收益',
     customRender: ({ value }) => {
-      return value ? (value / 100).toFixed(2) : 0;
+      if (!value) return 0;
+      return formatNumber(value, 100);
     },
     sorter: true,
   },

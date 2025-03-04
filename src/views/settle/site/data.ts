@@ -3,6 +3,7 @@ import { reactive } from 'vue';
 import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
+import { formatNumber } from '@/utils/format';
 
 export const columns: BasicColumn[] = [
   {
@@ -18,7 +19,7 @@ export const columns: BasicColumn[] = [
     title: '金额',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -77,7 +78,7 @@ export const surplusColumns: BasicColumn[] = [
     title: '用户月可分配收益',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -86,7 +87,7 @@ export const surplusColumns: BasicColumn[] = [
     title: '用户月已分配收益',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -95,7 +96,7 @@ export const surplusColumns: BasicColumn[] = [
     title: '平台结余',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -104,7 +105,7 @@ export const surplusColumns: BasicColumn[] = [
     title: '平台分成收入',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -113,7 +114,7 @@ export const surplusColumns: BasicColumn[] = [
     title: '平台总收入',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -164,7 +165,7 @@ export const earningsColumns: BasicColumn[] = [
     title: '当月总收益',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
