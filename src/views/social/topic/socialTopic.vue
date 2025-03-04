@@ -38,7 +38,6 @@
             <TableImg :imgList="record.photo" :simpleShow="true" />
           </div>
         </template>
-        <<<<<<< HEAD =======
         <template v-if="column.dataIndex === 'user_info'">
           <div class="text-center">
             <div>
@@ -51,7 +50,6 @@
             </div>
           </div>
         </template>
-        >>>>>>> main
         <template v-else-if="column.dataIndex === 'action'">
           <TableAction
             :actions="[
