@@ -13,6 +13,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'statement_date',
     title: '日期',
+    sorter: true,
   },
   {
     dataIndex: 'statement_income',

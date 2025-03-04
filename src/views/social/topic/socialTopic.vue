@@ -11,7 +11,6 @@
     api: getTopicList,
     canResize: false,
     showTableSetting: true,
-    ellipsis: false,
     actionColumn: {
       title: '操作',
       dataIndex: 'action',
