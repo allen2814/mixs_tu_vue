@@ -49,7 +49,7 @@ export const columns: BasicColumn[] = [
     width: 150,
   },
   {
-    dataIndex: 'user',
+    dataIndex: 'user_info',
     title: '用户',
     width: 150,
   },
