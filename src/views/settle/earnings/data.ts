@@ -5,6 +5,7 @@ import { reactive } from 'vue';
 import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import { listUser } from '@/api/user/user';
+import { formatNumber } from '@/utils/format';
 
 export const columns: BasicColumn[] = [
   {
@@ -32,7 +33,7 @@ export const columns: BasicColumn[] = [
     title: '用户当月可分配收益',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -41,20 +42,24 @@ export const columns: BasicColumn[] = [
     title: '剧集分成前收入',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
   {
     dataIndex: 'ratio',
     title: '剧集分成比例',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return `${value * 100}%`;
+    },
   },
   {
     dataIndex: 'album_income',
     title: '剧集收入',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -63,7 +68,7 @@ export const columns: BasicColumn[] = [
     title: '平台收入',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -145,7 +150,7 @@ export const indexColumns: BasicColumn[] = [
     title: '结算金额',
     customRender: ({ value }) => {
       if (!value) return 0;
-      return (value / 10000).toFixed(4);
+      return formatNumber(value, 10000);
     },
     sorter: true,
   },
@@ -178,5 +183,24 @@ export const indexSearchSchemas: FormSchema[] = [
         }, 500),
       };
     },
+  },
+];
+
+export const drawerColumns: BasicColumn[] = [
+  {
+    dataIndex: 'album',
+    title: '剧集',
+  },
+  {
+    dataIndex: 'sound',
+    title: '音频',
+  },
+  {
+    dataIndex: 'statement_date',
+    title: '日期',
+  },
+  {
+    dataIndex: 'created_at',
+    title: '添加时间',
   },
 ];

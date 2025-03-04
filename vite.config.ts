@@ -16,13 +16,17 @@ export default defineApplicationConfig({
     },
     server: {
       proxy: {
+        // '/basic-api': {
+        //   target: 'http://manage.xiread.cn/basic-api',
+        //   changeOrigin: true,
+        //   ws: true,
+        //   rewrite: (path) => path.replace(new RegExp(`^/basic-api`), ''),
+        // },
         '/basic-api': {
           target: 'http://dev.test.mixs.cn/basic-api',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/basic-api`), ''),
-          // only https
-          // secure: false
         },
         '/uploadFile': {
           target: 'http://127.0.0.1:9505/system/uploadFile',

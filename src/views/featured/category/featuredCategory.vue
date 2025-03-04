@@ -49,8 +49,13 @@
         </template>
       </BasicTable>
     </Card>
+    <<<<<<< HEAD
     <AlbumDrawer @register="registerDrawer" :key="activeKey" />
     <CategoryModal @register="registerModal" @success="handleSuccess" :key="activeKey" />
+    =======
+    <AlbumDrawer @register="registerDrawer" />
+    <CategoryModal @register="registerModal" @success="handleSuccess" />
+    >>>>>>> main
   </div>
 </template>
 <script setup lang="ts">
@@ -62,7 +67,7 @@
   import CategoryModal from '@/views/featured/category/component/CategoryModal.vue';
   import { useModal } from '@/components/Modal';
   import { Card } from 'ant-design-vue';
-  import { ref, unref } from 'vue';
+  import { ref } from 'vue';
 
   const activeKey = ref<any>(1);
   function handleTabChange(e) {
@@ -104,7 +109,7 @@
   function handleCreate() {
     openModal(true, {
       isUpdate: false,
-      type: unref(activeKey),
+      type: activeKey,
     });
   }
   function handleEdit(record: Recordable) {

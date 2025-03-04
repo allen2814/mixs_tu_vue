@@ -177,6 +177,7 @@ export const searchFormSchema: FormSchema[] = [
         { label: '包月', value: 2 },
         { label: '连续包月', value: 3 },
         { label: '包年', value: 4 },
+        { label: '天', value: 5 },
       ],
     },
   },

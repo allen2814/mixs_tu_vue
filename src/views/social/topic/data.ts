@@ -7,6 +7,7 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'title',
     title: '标题',
+    ellipsis: false,
     width: 150,
   },
   {
@@ -46,7 +47,12 @@ export const columns: BasicColumn[] = [
   {
     dataIndex: 'tags',
     title: '标签',
-    width: 200,
+    width: 150,
+  },
+  {
+    dataIndex: 'user_info',
+    title: '用户',
+    width: 150,
   },
   {
     dataIndex: 'is_draft',
@@ -86,7 +92,7 @@ export const columns: BasicColumn[] = [
         //@ts-ignore
         onChange(checked: number) {
           record.pendingStatus = true;
-          topicReview(record.social_topic_id, { status:checked })
+          topicReview(record.social_topic_id, { status: checked })
             .then(() => {
               record.status = checked;
               message.success(`已成功修改状态`);

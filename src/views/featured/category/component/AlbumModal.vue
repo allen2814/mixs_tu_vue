@@ -23,6 +23,9 @@
     type.value = e.type;
     if (unref(isUpdate)) {
       const { record } = e;
+      if (e.type === 2) {
+        record.story_id = record.album_id;
+      }
       rowId.value = record.id;
       if (record.start_time) {
         record.between_time = [dayjs(record.start_time), dayjs(record.end_time)];
@@ -56,6 +59,10 @@
       const value = await validate();
       changeOkLoading(true);
       value.type = type.value;
+      if (unref(type) === 2) {
+        value.album_id = value.story_id;
+        value.story_id = undefined;
+      }
       if (unref(isUpdate)) {
         await updateRecommend(rowId.value, value);
       } else {

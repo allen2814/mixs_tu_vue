@@ -13,7 +13,7 @@
   const userInfo = ref({});
   const userId = ref(0);
   const [registerDrawer] = useDrawerInner((e) => {
-    if (e.user.user_id) {
+    if (e.user?.user_id) {
       userId.value = e.user.user_id;
     }
     userInfo.value = e.user;

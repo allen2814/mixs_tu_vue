@@ -6,14 +6,28 @@
           <div class="text-center">
             <div>
               <span class="text-gray-400">ID: </span>
-              <span class="whitespace-pre-wrap">{{ record.user_id }}</span>
+              <span class="whitespace-pre-wrap">{{ record?.user_id }}</span>
+              <span class="ml-2" v-show="record.user_is_vip.is_vip">
+                <Tag color="#f50" v-if="record.user_is_vip.text === '充'">{{
+                  record.user_is_vip.text
+                }}</Tag>
+                <Tag color="#87d068" v-else-if="record.user_is_vip.text === '赠'">{{
+                  record.user_is_vip.text
+                }}</Tag>
+                <Tag color="#c0c6c9" v-else>{{ record.user_is_vip.text }}</Tag>
+              </span>
             </div>
             <div>
               <a>
                 <span class="text-gray-400">昵称: </span>
-                <span class="whitespace-pre-wrap">{{ record.user.nickname }} </span>
+                <span class="whitespace-pre-wrap">{{ record?.user?.nickname }} </span>
               </a>
             </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'total_amount'">
+          <div class="text-center" @click="handleDrawer(record)">
+            <a>{{ record['total_amount'] }}</a>
           </div>
         </template>
         <template v-else-if="column.key === 'album'">
@@ -25,7 +39,9 @@
             <div>
               <a>
                 <span class="text-gray-400">名称: </span>
-                <span class="whitespace-pre-wrap">{{ record.album.name }} </span>
+                <span class="whitespace-pre-wrap">
+                  {{ record.album?.name }} {{ record.album?.series_name }}
+                </span>
               </a>
             </div>
           </div>
@@ -39,19 +55,34 @@
             <div>
               <a>
                 <span class="text-gray-400">名称: </span>
-                <span class="whitespace-pre-wrap">{{ record.sound.full_name }} </span>
+                <span class="whitespace-pre-wrap">{{ record.sound?.full_name }} </span>
               </a>
             </div>
           </div>
         </template>
       </template>
     </BasicTable>
+    <Drawer @register="registerDrawer" />
   </div>
 </template>
 <script setup lang="ts">
   import { BasicTable, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/settle/earnings/data';
   import { incomeDetail } from '@/api/settle/album';
+  import { useDrawer } from '@/components/Drawer';
+  import Drawer from '@/views/settle/earnings/drawer.vue';
+  import { Tag } from 'ant-design-vue';
+
+  const [registerDrawer, { openDrawer }] = useDrawer();
+
+  function handleDrawer(record) {
+    openDrawer(true, {
+      searchInfo: {
+        user_id: record.user_id,
+        date: [record.statement_date, record.statement_date],
+      },
+    });
+  }
 
   const [registerTable, { getRawDataSource }] = useTable({
     title: '结算详情列表',

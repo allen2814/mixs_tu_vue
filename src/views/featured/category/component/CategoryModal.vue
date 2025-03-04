@@ -84,9 +84,6 @@
     try {
       const value = await validate();
       value.type = type.value;
-      if (unref(type) === 2) {
-        value.album_id = value.story_id;
-      }
       changeOkLoading(true);
       if (unref(isUpdate)) {
         updateCategory(rowId.value, value);
