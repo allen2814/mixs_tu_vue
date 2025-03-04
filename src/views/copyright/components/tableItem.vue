@@ -1,10 +1,12 @@
 <script setup lang="ts">
   import { BasicTable, useTable, TableAction } from '@/components/Table';
-  import { columns, searchSchemas } from '../album/data';
+  import { columns } from '../album/data';
   import Modal from './Modal.vue';
   import reModal from './reviewModal.vue';
   import { useModal } from '@/components/Modal';
-  import { computed } from 'vue';
+  import { computed, reactive } from 'vue';
+  import { copyrightAlbumSource } from '@/api/copyright/album';
+  import { debounce } from 'lodash-es';
 
   const { activeKey, api } = defineProps<{
     activeKey: string;
@@ -40,7 +42,7 @@
       dataIndex: 'action',
     },
     showTableSetting: true,
-    useSearchForm: false,
+    useSearchForm: true,
     searchInfo: {
       show_type: activeKey,
     },
@@ -49,7 +51,43 @@
       baseColProps: {
         span: 6,
       },
-      schemas: searchSchemas,
+      schemas: [
+        {
+          field: 'keyword',
+          label: '剧集名',
+          component: 'Input',
+        },
+        {
+          field: 'copyright_source',
+          label: '版权来源',
+          component: 'ApiSelect',
+          ifShow: activeKey !== '1',
+          componentProps: () => {
+            const searchAdver = reactive({
+              keyword: undefined,
+              field: 'copyright_source',
+            });
+            return {
+              api: copyrightAlbumSource,
+              afterFetch: (data) => {
+                if (!data || !Array.isArray(data)) return [];
+                const newData = data.map((item) => ({ value: item, label: item }));
+                return newData;
+              },
+              placeholder: '请输入版权来源',
+              mode: 'SECRET_COMBOBOX_MODE_DO_NOT_USE',
+              immediate: false,
+              showSearch: true,
+              params: searchAdver,
+              defaultActiveFirstOption: false,
+              filterOption: false,
+              onSearch: debounce((e) => {
+                searchAdver.keyword = e;
+              }, 500),
+            };
+          },
+        },
+      ],
       autoSubmitOnEnter: true,
     },
   });
