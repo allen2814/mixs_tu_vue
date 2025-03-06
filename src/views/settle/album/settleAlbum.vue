@@ -1,6 +1,14 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <ExportButton
+          name="剧集有效播放管理"
+          page="/settle/album"
+          :auth="['settle:album:export']"
+          :params="getExportParams"
+        />
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user'">
           <div class="text-center">
@@ -52,9 +60,12 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/settle/album/data';
   import { playList } from '@/api/settle/album';
+  import ExportButton from '@/views/setting/config/components/exportButton.vue';
+  import { computed } from 'vue';
 
-  const [registerTable] = useTable({
-    title: '有效播放列表',
+  const [registerTable, { getForm }] = useTable({
+    title: '剧集有效播放管理',
+    showTableSetting: true,
     columns,
     api: playList,
     useSearchForm: true,
@@ -70,5 +81,9 @@
       orderBy: 'statement_album_history_id',
       orderType: 'desc',
     },
+  });
+  const getExportParams = computed(() => {
+    const formValues = getForm().getFieldsValue();
+    return formValues;
   });
 </script>

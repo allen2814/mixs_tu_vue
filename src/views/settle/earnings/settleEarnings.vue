@@ -1,6 +1,14 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <ExportButton
+          name="剧集结算详情管理"
+          page="/settle/earnings/detail"
+          :auth="['settle:earnings:export']"
+          :params="getExportParams"
+        />
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user'">
           <div class="text-center">
@@ -71,7 +79,10 @@
   import { incomeDetail } from '@/api/settle/album';
   import { useDrawer } from '@/components/Drawer';
   import Drawer from '@/views/settle/earnings/drawer.vue';
+  import ExportButton from '@/views/setting/config/components/exportButton.vue';
   import { Tag } from 'ant-design-vue';
+
+  import { computed } from 'vue';
 
   const [registerDrawer, { openDrawer }] = useDrawer();
 
@@ -84,10 +95,10 @@
     });
   }
 
-  const [registerTable, { getRawDataSource }] = useTable({
-    title: '结算详情列表',
-    showTableSetting: false,
-    columns: columns,
+  const [registerTable, { getRawDataSource, getForm }] = useTable({
+    title: '剧集结算详情管理',
+    showTableSetting: true,
+    columns,
     useSearchForm: true,
     api: incomeDetail,
     rowKey: 'statement_album_detail_id',
@@ -120,5 +131,10 @@
         span: 6,
       },
     },
+  });
+
+  const getExportParams = computed(() => {
+    const formValues = getForm().getFieldsValue();
+    return formValues;
   });
 </script>

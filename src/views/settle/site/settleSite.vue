@@ -1,6 +1,14 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <ExportButton
+          name="剧集平台月收益列表"
+          page="/settle/site/album"
+          :auth="['settle:album:export']"
+          :params="getExportParams"
+        />
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'album'">
           <div class="text-center">
@@ -26,10 +34,12 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { columns, searchSchemas } from '@/views/settle/site/data';
   import { siteAlbumIncomeList } from '@/api/settle/site';
+  import ExportButton from '@/views/setting/config/components/exportButton.vue';
+  import { computed } from 'vue';
 
-  const [registerTable, { getRawDataSource }] = useTable({
+  const [registerTable, { getRawDataSource, getForm }] = useTable({
     title: '剧集平台月收益列表',
-    showTableSetting: false,
+    showTableSetting: true,
     columns,
     useSearchForm: true,
     api: siteAlbumIncomeList,
@@ -63,5 +73,10 @@
       orderBy: 'statement_album_platform_income_id',
       orderType: 'desc',
     },
+  });
+
+  const getExportParams = computed(() => {
+    const formValues = getForm().getFieldsValue();
+    return formValues;
   });
 </script>

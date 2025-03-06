@@ -1,6 +1,14 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <ExportButton
+          name="包月收益分配管理"
+          page="/settle/month"
+          :auth="['settle:month:export']"
+          :params="getExportParams"
+        />
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user'">
           <div class="text-center">
@@ -52,6 +60,8 @@
   import { columns, searchSchemas } from '@/views/settle/month/data';
   import { incomeList } from '@/api/settle/earnings';
   import dayjs from 'dayjs';
+  import ExportButton from '@/views/setting/config/components/exportButton.vue';
+  import { computed } from 'vue';
 
   const payText = {
     1: '微信',
@@ -60,8 +70,8 @@
     4: '苹果内购',
   };
 
-  const [registerTable, { getRawDataSource }] = useTable({
-    title: '收益分配列表',
+  const [registerTable, { getRawDataSource, getForm }] = useTable({
+    title: '包月收益分配管理',
     showTableSetting: true,
     columns,
     useSearchForm: true,
@@ -96,6 +106,11 @@
       orderBy: 'statement_month_income_id',
       orderType: 'desc',
     },
+  });
+
+  const getExportParams = computed(() => {
+    const formValues = getForm().getFieldsValue();
+    return formValues;
   });
 
   function dateFormat(date: number) {
