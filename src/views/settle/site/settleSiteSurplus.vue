@@ -1,6 +1,14 @@
 <template>
   <div class="p-2">
     <BasicTable @register="registerTable">
+      <template #toolbar>
+        <ExportButton
+          name="平台结余收益管理"
+          page="/settle/site/surplus"
+          :auth="['settle:site:export']"
+          :params="getExportParams"
+        />
+      </template>
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'user'">
           <div class="text-center">
@@ -40,10 +48,12 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { surplusColumns, surplusSearchSchemas } from '@/views/settle/site/data';
   import { siteSurplusList } from '@/api/settle/site';
+  import ExportButton from '@/views/setting/config/components/exportButton.vue';
+  import { computed } from 'vue';
 
-  const [registerTable, { getRawDataSource }] = useTable({
-    title: '用户结余详情列表',
-    showTableSetting: false,
+  const [registerTable, { getRawDataSource, getForm }] = useTable({
+    title: '平台结余收益管理',
+    showTableSetting: true,
     columns: surplusColumns,
     rowKey: 'statement_album_platform_balance_id',
     api: siteSurplusList,
@@ -78,5 +88,10 @@
       },
       autoSubmitOnEnter: true,
     },
+  });
+
+  const getExportParams = computed(() => {
+    const formValues = getForm().getFieldsValue();
+    return formValues;
   });
 </script>
