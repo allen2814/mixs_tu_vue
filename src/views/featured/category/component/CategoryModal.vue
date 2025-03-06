@@ -65,6 +65,12 @@
         required: true,
       },
       {
+        field: 'recommend_text',
+        label: '推荐语',
+        component: 'Input',
+        required: true,
+      },
+      {
         field: 'sort_order',
         label: '排序',
         component: 'InputNumber',
