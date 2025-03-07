@@ -155,6 +155,26 @@ export const indexColumns: BasicColumn[] = [
     sorter: true,
   },
   {
+    dataIndex: 'subsidy_income',
+    title: '平台补贴',
+    edit: true,
+    editRule: true,
+    editRender: ({ currentValue }) => {
+      if (!currentValue) return 0;
+      return formatNumber(Number(currentValue), 1);
+    },
+    editComponent: 'InputNumber',
+    auth: ['settle:earnings:subsidy'],
+  },
+  {
+    dataIndex: 'total_income',
+    title: '平台结算',
+    customRender: ({ value }) => {
+      if (!value) return 0;
+      return formatNumber(value, 10000);
+    },
+  },
+  {
     dataIndex: 'created_at',
     title: '添加时间',
   },
