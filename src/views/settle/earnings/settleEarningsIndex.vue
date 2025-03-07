@@ -1,6 +1,6 @@
 <template>
   <div class="p-2">
-    <BasicTable @register="registerTable">
+    <BasicTable @register="registerTable" @edit-end="handleEditEnd">
       <template #toolbar>
         <ExportButton
           name="剧集结算管理"
@@ -34,8 +34,10 @@
   import { incomeList } from '@/api/settle/album';
   import ExportButton from '@/views/setting/config/components/exportButton.vue';
   import { computed } from 'vue';
+  import { message } from 'ant-design-vue';
+  import { incomeUpdate } from '@/api/settle/earnings';
 
-  const [registerTable, { getRawDataSource, getForm }] = useTable({
+  const [registerTable, { getRawDataSource, getForm, reload }] = useTable({
     title: '剧集结算管理',
     showTableSetting: true,
     columns: indexColumns,
@@ -77,4 +79,14 @@
     const formValues = getForm().getFieldsValue();
     return formValues;
   });
+
+  async function handleEditEnd(e) {
+    const statement_album_id = e.record.statement_album_id;
+    try {
+      await incomeUpdate(statement_album_id, { subsidy_income: e.value });
+      message.success('操作成功');
+    } finally {
+      reload();
+    }
+  }
 </script>
