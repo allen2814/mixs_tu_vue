@@ -151,7 +151,7 @@
 
   function handleContent(record: Recordable) {
     router.push({
-      path: '/social/story/menu',
+      path: '/social/menu',
       query: {
         user_story_id: record.user_story_id,
       },
