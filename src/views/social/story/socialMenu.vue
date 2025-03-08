@@ -63,9 +63,9 @@
   const { loading, run } = useRequest(getStoryMenuList, {
     defaultParams: [route.query.user_story_id as string | number],
     onSuccess: (res) => {
-      if (!res.items || !res.items.length) return;
-      menuState.menuList = res.items;
-      const firstItem = res.items[0];
+      if (!res || !res.length) return;
+      menuState.menuList = res;
+      const firstItem = res[0];
       menuState.selectedKeys = [String(firstItem.id)];
       menuState.content = firstItem.content;
       menuState.title = firstItem.title;
@@ -180,7 +180,10 @@
             </Menu.Item>
           </Menu>
         </div>
-        <Card class="ml-2 w-full" style="max-height: 100%; margin-right: 20px; overflow-y: auto">
+        <Card
+          class="ml-2 w-full content-card"
+          style="max-height: 100%; margin-right: 20px; overflow-y: auto"
+        >
           <template #title v-if="menuState.title">
             <div class="text-lg font-medium">
               {{ menuState.title }}
@@ -202,11 +205,11 @@
           </template>
           <div
             v-if="!editState.isEditing"
-            class="flex justify-center whitespace-pre-wrap text-base"
+            class="flex justify-center whitespace-pre-wrap text-base content-area"
           >
             {{ menuState.content }}
           </div>
-          <div v-else class="flex justify-center w-full">
+          <div v-else class="flex justify-center w-full content-area">
             <Input.TextArea
               v-model:value="editState.editContent"
               :auto-size="{ minRows: 10, maxRows: 30 }"
@@ -233,5 +236,21 @@
 
   .menu-item-container:hover .edit-button {
     visibility: visible;
+  }
+
+  .content-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content-card :deep(.ant-card-head) {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    background-color: white;
+  }
+
+  .content-area {
+    overflow-y: auto;
   }
 </style>
