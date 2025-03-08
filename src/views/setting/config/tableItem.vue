@@ -42,6 +42,7 @@
   import { downloadByData } from '@/utils/file/download';
   import { deleteExport, downloadExport, exportApi, exportList } from '@/api/setting/config';
   import { message } from 'ant-design-vue';
+  import { onMounted, onActivated } from 'vue';
 
   const { type } = defineProps<{
     type: string;
@@ -68,6 +69,10 @@
       schemas: searchSchemas,
       autoSubmitOnEnter: true,
     },
+  });
+
+  onActivated(() => {
+    reload();
   });
 
   async function handleDelete(record: Recordable) {
