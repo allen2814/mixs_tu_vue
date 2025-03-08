@@ -1,0 +1,237 @@
+<script setup lang="ts">
+  import { Menu, type ItemType, Card, Modal, Button, Input, message } from 'ant-design-vue';
+  import { LeftOutlined } from '@ant-design/icons-vue';
+  import { reactive, computed, ref } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
+  import { useRequest } from '@vben/hooks';
+  import DetailHeader from './detailHeader.vue';
+  import Banner from '@/components/Banner/index.vue';
+  import { getStoryMenuDetail, getStoryMenuList, storyMenuUpdate } from '@/api/social/story';
+  import { useModal } from '@/components/Modal';
+  import MenuModal from './menuModal.vue';
+
+  // 改进类型定义
+  interface StoryMenuItem {
+    id: number;
+    title: string;
+    content: string;
+    url?: string;
+    words?: any;
+    is_free?: number;
+  }
+
+  type CustomItemType = ItemType & {
+    title?: string;
+    is_free?: number;
+  };
+
+  const router = useRouter();
+  const route = useRoute();
+
+  // 目录数据
+  const menuState = reactive({
+    selectedKeys: [] as string[],
+    menuList: [] as StoryMenuItem[],
+    content: '',
+    title: '',
+    words: 0,
+    is_free: 0,
+  });
+
+  // 详情数据
+  const detailState = ref();
+
+  // 编辑状态管理
+  const editState = reactive({
+    isEditing: false,
+    editContent: '',
+  });
+
+  // 目录计算属性
+  const menuItems = computed<CustomItemType[]>(() =>
+    menuState.menuList.map((item) => ({
+      ...item,
+      key: String(item.id),
+      title: item.title,
+    })),
+  );
+
+  const handleBack = () => {
+    router.push({ path: '/social/story' });
+  };
+
+  const { loading, run } = useRequest(getStoryMenuList, {
+    defaultParams: [route.query.user_story_id as string | number],
+    onSuccess: (res) => {
+      if (!res.items || !res.items.length) return;
+      menuState.menuList = res.items;
+      const firstItem = res.items[0];
+      menuState.selectedKeys = [String(firstItem.id)];
+      menuState.content = firstItem.content;
+      menuState.title = firstItem.title;
+      menuState.words = firstItem.words;
+    },
+  });
+
+  const runInit = () => {
+    run(route.query.user_story_id as string | number);
+  };
+
+  const { loading: detailLoading } = useRequest(getStoryMenuDetail, {
+    defaultParams: [route.query.user_story_id as string | number],
+    onSuccess: (res) => {
+      if (!res) return;
+      detailState.value = res;
+    },
+  });
+
+  // 保存内容的方法
+  const saveContent = async () => {
+    const findItem = menuState.menuList.find(
+      (item) => item.id === Number(menuState.selectedKeys[0]),
+    );
+    try {
+      await storyMenuUpdate(findItem?.id || 0, {
+        content: editState.editContent,
+      });
+      runInit();
+      // 退出编辑模式
+      editState.isEditing = false;
+      message.success('操作成功');
+    } catch (error) {
+      console.error('操作失败', error);
+    }
+  };
+
+  // 取消编辑
+  const cancelEdit = () => {
+    Modal.confirm({
+      title: '提示',
+      content: '是否放弃已编辑内容？',
+      okText: '确认',
+      cancelText: '取消',
+      onOk: () => {
+        editState.isEditing = false;
+        editState.editContent = menuState.content;
+      },
+    });
+  };
+
+  // 进入编辑模式
+  const startEdit = () => {
+    editState.editContent = menuState.content;
+    editState.isEditing = true;
+  };
+
+  // 改进菜单点击处理
+  const clickMenu = (e: CustomItemType) => {
+    if (!e?.key) return;
+    const selectedItem = menuState.menuList.find((item) => item.id === Number(e.key));
+    if (!selectedItem) return;
+    menuState.selectedKeys = [String(selectedItem.id)];
+    menuState.content = selectedItem.content;
+    menuState.title = selectedItem.title;
+    menuState.words = selectedItem.words;
+    menuState.is_free = selectedItem.is_free || 0;
+  };
+
+  const [menuModal, { openModal }] = useModal();
+
+  function menuUpdate(record = {}) {
+    openModal(true, { ...record, runInit });
+  }
+</script>
+
+<template>
+  <div class="p-2">
+    <Card :loading="detailLoading">
+      <template #title>
+        <span class="text-xl font-semibold">
+          <a class="mr-2 flex items-center cursor-pointer" @click="handleBack">
+            <LeftOutlined />
+            {{ detailState.title }}
+          </a>
+        </span>
+      </template>
+      <div class="flex h-[calc(100vh-200px)]">
+        <div class="border-slate-200 border rounded-lg min-w-[400px]">
+          <DetailHeader :item="detailState" :menu-list="menuState.menuList" />
+          <Banner :style="{ margin: '0', marginTop: '10px' }" is-circle title="目录" />
+          <MenuModal @register="menuModal" />
+          <Menu
+            style="max-height: 52%; margin-right: 20px; overflow-y: auto"
+            :loading="loading"
+            v-model:selected-keys="menuState.selectedKeys"
+            mode="inline"
+            @click="clickMenu"
+          >
+            <Menu.Item v-for="it in menuItems" :key="it.key">
+              <div class="menu-item-container">
+                <span class="text-base font-semibold">
+                  {{ it?.title }}
+                  <span class="text-sm" style="color: #ea5506" v-if="it?.is_free === 2">
+                    收费
+                  </span>
+                </span>
+                <Button class="edit-button" type="link" size="small" @click="() => menuUpdate(it)">
+                  编辑
+                </Button>
+              </div>
+            </Menu.Item>
+          </Menu>
+        </div>
+        <Card class="ml-2 w-full" style="max-height: 100%; margin-right: 20px; overflow-y: auto">
+          <template #title v-if="menuState.title">
+            <div class="text-lg font-medium">
+              {{ menuState.title }}
+              <span class="text-sm text-gray-500" v-if="menuState.words">
+                {{ menuState.words }}字
+              </span>
+            </div>
+          </template>
+          <template #extra>
+            <div>
+              <template v-if="!editState.isEditing">
+                <Button type="primary" @click="startEdit">修改</Button>
+              </template>
+              <template v-else>
+                <Button type="primary" class="mr-2" @click="saveContent">确认</Button>
+                <Button @click="cancelEdit">取消</Button>
+              </template>
+            </div>
+          </template>
+          <div
+            v-if="!editState.isEditing"
+            class="flex justify-center whitespace-pre-wrap text-base"
+          >
+            {{ menuState.content }}
+          </div>
+          <div v-else class="flex justify-center w-full">
+            <Input.TextArea
+              v-model:value="editState.editContent"
+              :auto-size="{ minRows: 10, maxRows: 30 }"
+              class="w-full"
+            />
+          </div>
+        </Card>
+      </div>
+    </Card>
+  </div>
+</template>
+
+<style scoped>
+  .menu-item-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .edit-button {
+    visibility: hidden;
+  }
+
+  .menu-item-container:hover .edit-button {
+    visibility: visible;
+  }
+</style>

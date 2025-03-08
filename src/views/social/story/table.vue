@@ -48,7 +48,7 @@
               disabled: record.review !== 3,
             },
             {
-              label: '内容',
+              label: '目录',
               icon: 'streamline:interface-content-book-page-pages-content-books-book-open',
               onClick: handleContent.bind(null, record),
               auth: ['social:story:update'],
@@ -78,7 +78,6 @@
   </BasicTable>
   <HandleModal @register="registerModal" @success="reload" />
   <NoticeModal @register="noticeModal" @success="reload" />
-  <HandleContentModal @register="registerContentModal" @success="reload" />
   <ReviewModal @register="registerReviewModal" @success="reload" />
 </template>
 <script setup lang="ts">
@@ -87,10 +86,12 @@
   import HandleModal from '@/views/social/story/component/HandleBaseModal.vue';
   import { useModal } from '@/components/Modal';
   import { getStoryList, storyDelete, storyUpdate } from '@/api/social/story';
-  import HandleContentModal from '@/views/social/story/component/HandleContentModal.vue';
   import { Tag } from 'ant-design-vue';
   import NoticeModal from '@/views/social/story/component/NoticeModal.vue';
   import ReviewModal from '@/views/social/story/component/ReviewModal.vue';
+  import { useRouter } from 'vue-router';
+
+  const router = useRouter();
 
   const { platformType } = defineProps<{
     platformType: string;
@@ -136,7 +137,6 @@
   });
 
   const [registerModal, { openModal }] = useModal();
-  const [registerContentModal, { openModal: openContentModal }] = useModal();
   function handleCreate() {
     openModal(true, {
       isUpdate: false,
@@ -150,9 +150,11 @@
   }
 
   function handleContent(record: Recordable) {
-    openContentModal(true, {
-      isUpdate: true,
-      record,
+    router.push({
+      path: '/social/story/menu',
+      query: {
+        user_story_id: record.user_story_id,
+      },
     });
   }
   function handleDelete(record: Recordable) {
