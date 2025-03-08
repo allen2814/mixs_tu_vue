@@ -108,6 +108,7 @@
     try {
       await storyMenuUpdate(findItem?.id || 0, {
         content: editState.editContent,
+        story_id: route.query.user_story_id,
       });
       runInit();
       // 退出编辑模式
