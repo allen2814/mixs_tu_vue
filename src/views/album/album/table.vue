@@ -164,6 +164,9 @@
       schemas: searchSchemas,
       autoSubmitOnEnter: true,
     },
+    pagination: {
+      pageSize: 50,
+    },
   });
 
   const [registerModal, { openModal }] = useModal();

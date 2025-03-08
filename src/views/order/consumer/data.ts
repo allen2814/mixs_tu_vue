@@ -1,10 +1,11 @@
-import { BasicColumn } from '@/components/Table';
+import { BasicColumn, FormSchema } from '@/components/Table';
 
 export const columns: BasicColumn[] = [
   {
     title: '日期',
     dataIndex: 'date',
     width: '7%',
+    sorter: true,
   },
   {
     title: '新增用户数',
@@ -93,6 +94,7 @@ export const monthColumns: BasicColumn[] = [
   {
     title: '日期',
     dataIndex: 'date',
+    sorter: true,
   },
   {
     title: '新增用户数',
@@ -119,6 +121,18 @@ export const monthColumns: BasicColumn[] = [
     dataIndex: 'pay_amount',
     customRender: ({ value }) => {
       return (value / 100).toFixed(2);
+    },
+  },
+];
+
+export const searchSchemas: FormSchema[] = [
+  {
+    field: 'date',
+    label: '日期',
+    component: 'RangePicker',
+    componentProps: {
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
     },
   },
 ];
