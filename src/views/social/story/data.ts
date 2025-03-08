@@ -267,3 +267,42 @@ export const searchFormSchema: FormSchema[] = [
     },
   },
 ];
+
+export const menuSchema: FormSchema[] = [
+  {
+    field: 'title',
+    label: '标题',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'sort',
+    label: '排序',
+    component: 'InputNumber',
+    required: true,
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'RadioGroup',
+    componentProps: {
+      options: [
+        { label: '上架', value: 1 },
+        { label: '下架', value: 2 },
+      ],
+    },
+    required: true,
+  },
+  {
+    field: 'is_free',
+    label: '是否免费',
+    component: 'RadioGroup',
+    componentProps: {
+      options: [
+        { label: '免费', value: 1 },
+        { label: '收费', value: 2 },
+      ],
+    },
+    required: true,
+  },
+];

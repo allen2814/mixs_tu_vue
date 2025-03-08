@@ -6,6 +6,26 @@ export function getStoryList(params: any) {
     params,
   });
 }
+// 获取章节详情
+export function getStoryMenuDetail(id: number | string) {
+  return defHttp.get({
+    url: `/novel/novel/detail/${id}`,
+  });
+}
+// 获取章节列表
+export function getStoryMenuList(id: number | string) {
+  return defHttp.get({
+    url: `/novel/chapter/list/${id}`,
+  });
+}
+
+// 章节编辑
+export function storyMenuUpdate(id: number | string, params: any) {
+  return defHttp.put({
+    url: `/novel/chapter/update/${id}`,
+    params,
+  });
+}
 
 export function storySave(params: any) {
   return defHttp.post({
