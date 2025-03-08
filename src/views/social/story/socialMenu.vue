@@ -1,12 +1,26 @@
 <script setup lang="ts">
-  import { Menu, type ItemType, Card, Modal, Button, Input, message } from 'ant-design-vue';
+  import {
+    Menu,
+    type ItemType,
+    Card,
+    Modal,
+    Button,
+    Input,
+    message,
+    Popconfirm,
+  } from 'ant-design-vue';
   import { LeftOutlined } from '@ant-design/icons-vue';
   import { reactive, computed, ref } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
   import { useRequest } from '@vben/hooks';
   import DetailHeader from './detailHeader.vue';
   import Banner from '@/components/Banner/index.vue';
-  import { getStoryMenuDetail, getStoryMenuList, storyMenuUpdate } from '@/api/social/story';
+  import {
+    getStoryMenuDetail,
+    getStoryMenuList,
+    storyMenuUpdate,
+    storyMenuDelete,
+  } from '@/api/social/story';
   import { useModal } from '@/components/Modal';
   import MenuModal from './menuModal.vue';
 
@@ -23,6 +37,7 @@
   type CustomItemType = ItemType & {
     title?: string;
     is_free?: number;
+    id?: number;
   };
 
   const router = useRouter();
@@ -137,9 +152,15 @@
 
   const [menuModal, { openModal }] = useModal();
 
-  function menuUpdate(record = {}) {
-    openModal(true, { ...record, runInit });
+  function menuUpdate(record = {}, isUpdate = false) {
+    openModal(true, { isUpdate, ...record, story_id: route.query.user_story_id, runInit });
   }
+
+  const menuDelete = async (ids: number) => {
+    await storyMenuDelete(ids);
+    runInit();
+    message.success('删除成功');
+  };
 </script>
 
 <template>
@@ -156,7 +177,13 @@
       <div class="flex h-[calc(100vh-200px)]">
         <div class="border-slate-200 border rounded-lg min-w-[400px]">
           <DetailHeader :item="detailState" :menu-list="menuState.menuList" />
-          <Banner :style="{ margin: '0', marginTop: '10px' }" is-circle title="目录" />
+          <Banner :style="{ margin: '0', marginTop: '10px' }" is-circle title="目录">
+            <template #extra>
+              <Button type="text" class="mr-2 text-[#0891b2]" @click="menuUpdate({}, false)">
+                添加
+              </Button>
+            </template>
+          </Banner>
           <MenuModal @register="menuModal" />
           <Menu
             style="max-height: 52%; margin-right: 20px; overflow-y: auto"
@@ -173,9 +200,28 @@
                     收费
                   </span>
                 </span>
-                <Button class="edit-button" type="link" size="small" @click="() => menuUpdate(it)">
-                  编辑
-                </Button>
+                <div class="flex items-center gap-2">
+                  <Button
+                    class="edit-button"
+                    :class="{ 'selected-item-button': menuState.selectedKeys.includes(it.key) }"
+                    type="link"
+                    size="small"
+                    @click="menuUpdate(it, true)"
+                  >
+                    编辑
+                  </Button>
+                  <Popconfirm title="确定删除该章节吗？" @confirm="menuDelete(it.id)">
+                    <Button
+                      class="edit-button"
+                      :class="{ 'selected-item-button': menuState.selectedKeys.includes(it.key) }"
+                      type="link"
+                      size="small"
+                      danger
+                    >
+                      删除
+                    </Button>
+                  </Popconfirm>
+                </div>
               </div>
             </Menu.Item>
           </Menu>
@@ -235,6 +281,10 @@
   }
 
   .menu-item-container:hover .edit-button {
+    visibility: visible;
+  }
+
+  .selected-item-button {
     visibility: visible;
   }
 

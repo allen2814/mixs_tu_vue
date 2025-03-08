@@ -8,7 +8,7 @@
 </script>
 
 <template>
-  <div>
+  <div class="flex items-center justify-between">
     <div
       :class="[isCircle ? 'circle' : 'rectangle']"
       :style="style"
@@ -20,6 +20,7 @@
         <QuestionCircleOutlined class="ml-2" />
       </Tooltip>
     </div>
+    <slot name="extra"></slot>
   </div>
 </template>
 

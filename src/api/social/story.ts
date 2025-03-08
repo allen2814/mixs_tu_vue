@@ -26,6 +26,20 @@ export function storyMenuUpdate(id: number | string, params: any) {
     params,
   });
 }
+// 章节创建
+export function storyMenuCreate(params: any) {
+  return defHttp.post({
+    url: '/novel/chapter/save',
+    params,
+  });
+}
+// 章节删除
+export function storyMenuDelete(ids: number) {
+  return defHttp.delete({
+    url: '/novel/chapter/delete',
+    params: { ids },
+  });
+}
 
 export function storySave(params: any) {
   return defHttp.post({
