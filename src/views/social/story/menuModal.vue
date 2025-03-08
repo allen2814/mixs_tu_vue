@@ -1,5 +1,5 @@
 <template>
-  <BasicModal v-bind="$attrs" @register="registerModal" title="编辑" @ok="handleSubmit">
+  <BasicModal v-bind="$attrs" @register="registerModal" :title="title" @ok="handleSubmit">
     <BasicForm @register="registerForm" />
   </BasicModal>
 </template>
@@ -7,17 +7,19 @@
 <script setup lang="ts">
   import BasicModal from '@/components/Modal/src/BasicModal.vue';
   import { useModalInner } from '@/components/Modal';
-  import { ref } from 'vue';
+  import { computed, ref } from 'vue';
   import { BasicForm, useForm } from '@/components/Form';
   import { menuSchema } from '@/views/social/story/data';
-  import { storyMenuUpdate } from '@/api/social/story';
+  import { storyMenuCreate, storyMenuUpdate } from '@/api/social/story';
   import { message } from 'ant-design-vue';
 
   const data = ref<any>({});
   const [registerModal, { changeOkLoading, closeModal }] = useModalInner((e) => {
     resetFields();
     data.value = e;
-    setFieldsValue(e);
+    if (e.isUpdate) {
+      setFieldsValue(e);
+    }
   });
 
   const [registerForm, { setFieldsValue, resetFields, validate }] = useForm({
@@ -33,7 +35,12 @@
   async function handleSubmit() {
     try {
       const value = await validate();
-      await storyMenuUpdate(data.value.id, value);
+      value.story_id = data.value.story_id;
+      if (data.value.isUpdate) {
+        await storyMenuUpdate(data.value.id, value);
+      } else {
+        await storyMenuCreate(value);
+      }
       changeOkLoading(true);
       data.value.runInit();
       message.success('操作成功');
@@ -42,4 +49,7 @@
       changeOkLoading(false);
     }
   }
+  const title = computed(() => {
+    return data.value.isUpdate ? '编辑' : '添加';
+  });
 </script>
