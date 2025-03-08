@@ -30,7 +30,7 @@
   import { BasicTable, useTable } from '@/components/Table';
   import { consumerExport, consumerList } from '@/api/order/consumer';
   import { Button } from 'ant-design-vue';
-  import { columns, monthColumns } from './data';
+  import { columns, monthColumns, searchSchemas } from './data';
   import { downloadByData } from '@/utils/file/download';
   import { computed } from 'vue';
 
@@ -49,9 +49,25 @@
   const [registerTable] = useTable({
     title: title,
     showIndexColumn: false,
+    beforeFetch: (params) => {
+      const { field, order, ...res } = params;
+      if (field && order) {
+        res.orderBy = field;
+        res.orderType = order === 'ascend' ? 'asc' : 'desc';
+      }
+      return res;
+    },
     api: (e) => consumerList(path, e),
-    canResize: false,
+    canResize: true,
     showTableSetting: true,
+    useSearchForm: true,
+    formConfig: {
+      baseColProps: {
+        span: 8,
+      },
+      schemas: searchSchemas,
+      autoSubmitOnEnter: true,
+    },
     defSort: {
       orderBy: 'date',
       orderType: 'desc',
