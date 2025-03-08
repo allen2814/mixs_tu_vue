@@ -36,6 +36,7 @@
   import { computed } from 'vue';
   import { message } from 'ant-design-vue';
   import { incomeUpdate } from '@/api/settle/earnings';
+  import { formatNumber } from '@/utils/format';
 
   const [registerTable, { getRawDataSource, getForm, reload }] = useTable({
     title: '剧集结算管理',
@@ -66,6 +67,7 @@
         {
           _index: '合计',
           ...(res.sum ?? {}),
+          subsidy_income: formatNumber(Number(res.sum?.subsidy_income), 10000),
         },
       ];
     },
