@@ -204,6 +204,15 @@ export const indexSearchSchemas: FormSchema[] = [
       };
     },
   },
+  {
+    field: 'statement_date',
+    label: '日期',
+    component: 'RangePicker',
+    componentProps: {
+      valueFormat: 'YYYY-MM',
+      picker: 'month',
+    },
+  },
 ];
 
 export const drawerColumns: BasicColumn[] = [
