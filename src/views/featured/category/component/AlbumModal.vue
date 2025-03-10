@@ -26,6 +26,9 @@
       if (e.type === 2) {
         record.story_id = record.album_id;
       }
+      if (e.type === 3) {
+        record.music_id = record.album_id;
+      }
       rowId.value = record.id;
       if (record.start_time) {
         record.between_time = [dayjs(record.start_time), dayjs(record.end_time)];
@@ -62,6 +65,10 @@
       if (unref(type) === 2) {
         value.album_id = value.story_id;
         value.story_id = undefined;
+      }
+      if (unref(type) === 3) {
+        value.album_id = value.music_id;
+        value.music_id = undefined;
       }
       if (unref(isUpdate)) {
         await updateRecommend(rowId.value, value);
