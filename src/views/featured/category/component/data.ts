@@ -7,6 +7,7 @@ import { getAudioList } from '@/api/album/audio';
 import { uploadImgApi } from '@/api/sys/upload';
 import dayjs, { Dayjs } from 'dayjs';
 import { getStoryList } from '@/api/social/story';
+import { getMusicAudioList } from '@/api/music/audio';
 
 export const columns = (type: number) => {
   const text = {
@@ -130,6 +131,31 @@ export const schemas = (type: number) => {
           onChange: () => {
             formModel.sound_id = [];
           },
+          onSearch: debounce((e) => {
+            searchAdver.keyword = e;
+          }, 500),
+        };
+      },
+    },
+    {
+      field: 'music_id',
+      label: '关联音乐',
+      component: 'ApiSelect',
+      required: true,
+      ifShow: () => type === 3,
+      componentProps: () => {
+        const searchAdver = reactive({
+          keyword: '',
+        });
+        return {
+          api: getMusicAudioList,
+          resultField: 'items',
+          labelField: 'audio_name',
+          valueField: 'id',
+          immediate: true,
+          showSearch: true,
+          params: searchAdver,
+          filterOption: false,
           onSearch: debounce((e) => {
             searchAdver.keyword = e;
           }, 500),

@@ -36,7 +36,7 @@
     isUpdate.value = e.isUpdate;
     if (unref(isUpdate)) {
       rowId.value = e.record.id;
-      setFieldsValue({ ...e.record, story_id: e.record.album_id });
+      setFieldsValue({ ...e.record, story_id: e.record.album_id, music_id: e.record.album_id });
     }
   });
   const schemasComputed = computed(() => {
