@@ -84,7 +84,7 @@
     let url = attachUrl(record.url, storeMode);
     try {
       if (storeMode === 'LOCAL') {
-        download('system/downloadById?id=' + record.id).then((res) => {
+        download('/system/downloadById?id=' + record.id).then((res) => {
           downloadByData(res, record.object_name);
         });
       } else {
