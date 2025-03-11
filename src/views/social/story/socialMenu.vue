@@ -9,7 +9,7 @@
     message,
     Popconfirm,
   } from 'ant-design-vue';
-  import { LeftOutlined } from '@ant-design/icons-vue';
+  import { LeftOutlined, RedoOutlined } from '@ant-design/icons-vue';
   import { reactive, computed, ref } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
   import { useRequest } from '@vben/hooks';
@@ -23,6 +23,7 @@
   } from '@/api/social/story';
   import { useModal } from '@/components/Modal';
   import MenuModal from './menuModal.vue';
+  import { c } from 'node_modules/vite/dist/node/types.d-aGj9QkWt';
 
   // 改进类型定义
   interface StoryMenuItem {
@@ -88,17 +89,18 @@
     },
   });
 
-  const runInit = () => {
-    run(route.query.user_story_id as string | number);
-  };
-
-  const { loading: detailLoading } = useRequest(getStoryMenuDetail, {
+  const { loading: detailLoading, run: runDetail } = useRequest(getStoryMenuDetail, {
     defaultParams: [route.query.user_story_id as string | number],
     onSuccess: (res) => {
       if (!res) return;
       detailState.value = res;
     },
   });
+
+  const runInit = () => {
+    run(route.query.user_story_id as string | number);
+    runDetail(route.query.user_story_id as string | number);
+  };
 
   // 保存内容的方法
   const saveContent = async () => {
@@ -174,6 +176,9 @@
             {{ detailState.title }}
           </a>
         </span>
+      </template>
+      <template #extra>
+        <Button @click="runInit()"><RedoOutlined />刷新</Button>
       </template>
       <div class="flex h-[calc(100vh-200px)]">
         <div class="border-slate-200 border rounded-lg min-w-[400px]">

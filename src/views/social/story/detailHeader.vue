@@ -18,7 +18,7 @@
     </div>
     <div class="my-1.5 text-gray-400">Story_Id：{{ item?.user_story_id }}</div>
     <div class="mb-1.5 text-gray-400">
-      {{ String(item?.status) === '1' ? '已完结' : '连载中' }} | 共{{ menuList?.length }}章
+      {{ String(item?.status) === '1' ? '已发布' : '待发布' }} | 共{{ menuList?.length }}章
     </div>
   </div>
   <Banner
