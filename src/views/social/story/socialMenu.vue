@@ -23,7 +23,6 @@
   } from '@/api/social/story';
   import { useModal } from '@/components/Modal';
   import MenuModal from './menuModal.vue';
-  import { c } from 'node_modules/vite/dist/node/types.d-aGj9QkWt';
 
   // 改进类型定义
   interface StoryMenuItem {
@@ -38,7 +37,8 @@
   type CustomItemType = ItemType & {
     title?: string;
     is_free?: number;
-    id?: number;
+    id: number;
+    key: string;
   };
 
   const router = useRouter();
@@ -67,7 +67,7 @@
   const menuItems = computed<CustomItemType[]>(() =>
     menuState.menuList.map((item) => ({
       ...item,
-      key: String(item.id),
+      key: String(item.id) as string,
       title: item.title,
     })),
   );
@@ -108,6 +108,10 @@
       (item) => item.id === Number(menuState.selectedKeys[0]),
     );
     try {
+      if (editState.editContent.length < 2000) {
+        message.error('内容不能少于2000字');
+        return;
+      }
       await storyMenuUpdate(findItem?.id || 0, {
         content: editState.editContent,
         story_id: route.query.user_story_id,
@@ -264,7 +268,8 @@
           <div v-else class="flex justify-center w-full content-area">
             <Input.TextArea
               v-model:value="editState.editContent"
-              :auto-size="{ minRows: 10, maxRows: 30 }"
+              :auto-size="{ minRows: 10, maxRows: 30, minLength: 2000 }"
+              show-count
               class="w-full"
             />
           </div>
@@ -306,7 +311,30 @@
     background-color: white;
   }
 
+  .content-card :deep(.ant-card-body) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px;
+  }
+
   .content-area {
+    flex: 1;
+    width: 100%;
+  }
+
+  /* 非编辑状态下允许滚动 */
+  .content-area:not(:has(.ant-input-textarea)) {
     overflow-y: auto;
+  }
+
+  /* 编辑状态下的样式 */
+  .content-area :deep(.ant-input-textarea) {
+    height: 100%;
+  }
+
+  .content-area :deep(.ant-input) {
+    height: 100% !important;
+    resize: none;
   }
 </style>
