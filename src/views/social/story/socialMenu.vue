@@ -99,6 +99,10 @@
 
   const runInit = () => {
     run(route.query.user_story_id as string | number);
+  };
+
+  const runRefresh = () => {
+    runInit();
     runDetail(route.query.user_story_id as string | number);
   };
 
@@ -145,16 +149,49 @@
     editState.isEditing = true;
   };
 
+  // 修改类型定义
+  type MenuClickEventHandler = {
+    key: string;
+    keyPath: string[];
+    item: CustomItemType;
+    domEvent: MouseEvent;
+  };
+
   // 改进菜单点击处理
-  const clickMenu = (e: CustomItemType) => {
+  const clickMenu = (e: MenuClickEventHandler) => {
     if (!e?.key) return;
-    const selectedItem = menuState.menuList.find((item) => item.id === Number(e.key));
+
+    // 如果正在编辑，提示用户
+    if (editState.isEditing) {
+      Modal.confirm({
+        title: '提示',
+        content: '切换章节将丢失当前编辑的内容，是否继续？',
+        okText: '确认',
+        cancelText: '取消',
+        onOk: () => {
+          editState.isEditing = false;
+          updateMenuContent(e.key);
+        },
+      });
+      return;
+    }
+
+    updateMenuContent(e.key);
+  };
+
+  // 抽取更新内容的逻辑到单独的函数
+  const updateMenuContent = (key: string) => {
+    const selectedItem = menuState.menuList.find((item) => item.id === Number(key));
     if (!selectedItem) return;
+
     menuState.selectedKeys = [String(selectedItem.id)];
     menuState.content = selectedItem.content;
     menuState.title = selectedItem.title;
     menuState.words = selectedItem.words;
     menuState.is_free = selectedItem.is_free || 0;
+
+    // 重置编辑状态
+    editState.editContent = selectedItem.content;
   };
 
   const [menuModal, { openModal }] = useModal();
@@ -182,7 +219,7 @@
         </span>
       </template>
       <template #extra>
-        <Button @click="runInit()"><RedoOutlined />刷新</Button>
+        <Button @click="runRefresh()"><RedoOutlined />刷新</Button>
       </template>
       <div class="flex h-[calc(100vh-200px)]">
         <div class="border-slate-200 border rounded-lg min-w-[400px]">
