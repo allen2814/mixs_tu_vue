@@ -79,27 +79,6 @@ export const schemas: FormSchema[] = [
     required: true,
   },
   {
-    field: 'singer_ids',
-    label: '关联歌手',
-    component: 'ApiSelect',
-    componentProps: () => {
-      return {
-        api: getMusicSingerList,
-        resultField: 'items',
-        labelField: 'name',
-        valueField: 'id',
-        immediate: true,
-        filterOption: false,
-        mode: 'multiple',
-      };
-    },
-  },
-  {
-    field: 'singer_names',
-    label: '新增歌手',
-    slot: 'singer_names',
-  },
-  {
     field: 'seconds',
     label: '时长/秒',
     component: 'InputNumber',
@@ -127,6 +106,7 @@ export const schemas: FormSchema[] = [
         }, 500),
       };
     },
+    required: true,
   },
   {
     field: 'status',
@@ -208,5 +188,26 @@ export const schemas: FormSchema[] = [
       maxNumber: 1,
       direct: true,
     },
+  },
+  {
+    field: 'singer_ids',
+    label: '关联歌手',
+    component: 'ApiSelect',
+    componentProps: () => {
+      return {
+        api: getMusicSingerList,
+        resultField: 'items',
+        labelField: 'name',
+        valueField: 'id',
+        immediate: true,
+        filterOption: false,
+        mode: 'multiple',
+      };
+    },
+  },
+  {
+    field: 'singer_names',
+    label: '新增歌手',
+    slot: 'singer_names',
   },
 ];
