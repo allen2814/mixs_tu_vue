@@ -78,7 +78,7 @@
         img: isObject(value.img) ? value?.img?.[0] : value.img,
         url: isObject(value.url) ? (value.url[0]?.url ?? value.url[0]) : value.url,
         lyric: isObject(value.lyric) ? value.lyric?.[0] : value.lyric,
-        singer_ids: value.singer_ids.join(','),
+        singer_ids: Array.isArray(value.singer_ids) ? value.singer_ids?.join(',') : undefined,
       };
 
       if (unref(data.isUpdate)) {
