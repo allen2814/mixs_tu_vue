@@ -46,6 +46,7 @@ export const columns: BasicColumn[] = [
     title: '展示',
     helpMessage: '开启后将展示给用户',
     width: 100,
+    auth: ['album:barrage:status'],
     customRender: ({ record }) => {
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;
