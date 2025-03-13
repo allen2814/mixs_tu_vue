@@ -3,6 +3,8 @@ import { reactive } from 'vue';
 import { listAlbums } from '@/api/album/album';
 import { debounce } from 'lodash-es';
 import dayjs from 'dayjs';
+import { getAudioList } from '@/api/album/audio';
+import { getStoryList } from '@/api/social/story';
 
 export const schemas: FormSchema[] = [
   {
@@ -92,12 +94,12 @@ export const schemas: FormSchema[] = [
           value: 'work_detail',
         },
         {
-          label: '开通会员页',
-          value: 'become_vip',
+          label: '播放页',
+          value: 'album_player',
         },
         {
-          label: '活动页面',
-          value: 'activity',
+          label: '小说详情页',
+          value: 'novel_details',
         },
       ],
     },
@@ -129,6 +131,85 @@ export const schemas: FormSchema[] = [
     },
     ifShow: ({ values }) => {
       return values.path === 'work_detail';
+    },
+  },
+  {
+    field: 'album_id',
+    label: '剧集',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: ({ formModel }) => {
+      const search = reactive({
+        keyword: '',
+      });
+      return {
+        api: listAlbums,
+        resultField: 'items',
+        labelField: 'info.name',
+        valueField: 'album_id',
+        params: search,
+        showSearch: true,
+        filterOption: false,
+        onChange: () => {
+          formModel.album_sound_id = [];
+        },
+        onSearch: debounce((e) => {
+          search.keyword = e;
+        }, 500),
+      };
+    },
+    ifShow: ({ values }) => {
+      return values.path === 'album_player';
+    },
+  },
+  {
+    field: 'album_sound_id',
+    label: '音频',
+    component: 'ApiSelect',
+    componentProps: ({ formModel }) => {
+      if (!formModel.album_id) {
+        return {
+          options: [],
+        };
+      }
+      return {
+        immediate: false,
+        api: getAudioList,
+        params: { album_id: formModel.album_id },
+        resultField: 'items',
+        labelField: 'info.full_name',
+        valueField: 'album_sound_id',
+      };
+    },
+    ifShow: ({ values }) => {
+      return values.path === 'album_player' && values.album_id;
+    },
+    required: true,
+  },
+  {
+    field: 'novel_id',
+    label: '小说',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: () => {
+      const search = reactive({
+        search_key: '',
+      });
+      return {
+        api: getStoryList,
+        resultField: 'items',
+        labelField: 'title',
+        valueField: 'user_story_id',
+        params: search,
+        showSearch: true,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          search.search_key = e;
+        }, 500),
+      };
+    },
+    ifShow: ({ values }) => {
+      return values.path === 'novel_details';
     },
   },
   {
