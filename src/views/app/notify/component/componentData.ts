@@ -163,7 +163,7 @@ export const schemas: FormSchema[] = [
     },
   },
   {
-    field: 'album_sound_id',
+    field: 'sound_id',
     label: '音频',
     component: 'ApiSelect',
     componentProps: ({ formModel }) => {

@@ -78,6 +78,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'status',
     title: '状态',
     width: 120,
+    auth: ['social:topic:update'],
     customRender: ({ record }) => {
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;

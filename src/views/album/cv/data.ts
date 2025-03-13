@@ -87,6 +87,7 @@ export const columns: BasicColumn[] = [
     title: '是否推荐',
     dataIndex: 'is_rec',
     fixed: 'right',
+    auth: ['album:cv:update'],
     customRender: ({ record }) => {
       if (!Reflect.has(record, 'pendingStatus')) {
         record.pendingStatus = false;
