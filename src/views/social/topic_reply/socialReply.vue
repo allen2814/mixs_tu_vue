@@ -43,6 +43,7 @@
               {
                 label: '内容恢复',
                 icon: 'mdi:restore',
+                auth: ['social:topic:reply:update'],
                 onClick: handleRestore.bind(null, record),
                 color: 'warning',
                 ifShow: record.is_recover === 1,

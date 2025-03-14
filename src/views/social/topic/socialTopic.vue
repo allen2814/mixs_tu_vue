@@ -57,6 +57,7 @@
                 label: '删除',
                 icon: 'ant-design:delete-outlined',
                 color: 'error',
+                auth: 'social:topic:delete',
                 tooltip: '删除此评论',
                 popConfirm: {
                   title: '是否确认删除',

@@ -19,7 +19,7 @@
           </div>
         </template>
         <template #heatValueRender="{ record = {} }">
-          <Popover trigger="hover" @click="handleModel(record)">
+          <Popover trigger="hover" @click="handleModel(record)" v-auth="['rank:album:update']">
             <template #content>
               <p>初始值：{{ record.initial_value ?? '--' }}</p>
               <p>最低值：{{ record.minimum_value ?? '--' }}</p>
