@@ -33,6 +33,10 @@ export const columns: BasicColumn[] = [
         text: '包年',
         value: '4',
       },
+      {
+        text: '天',
+        value: '5',
+      },
     ],
     filterMultiple: true,
   },
