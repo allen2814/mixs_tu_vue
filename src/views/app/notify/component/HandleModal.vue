@@ -102,7 +102,15 @@
         await scrollToField('test_uid');
         return;
       }
-      const value = await validateFields(['title', 'alert', 'path', 'work_detail_id']);
+      const value = await validateFields([
+        'title',
+        'alert',
+        'path',
+        'work_detail_id',
+        'album_id',
+        'sound_id',
+        'novel_id',
+      ]);
       loadingTest.value = true;
       await pushMessage({ ...value, uid: uIds }, true);
       await pushMessage({ ...value, uid: uIds }, false);
