@@ -1,8 +1,10 @@
 import { FormSchema } from '@/components/Table';
-import { h } from 'vue';
+import { h, reactive } from 'vue';
 import { Badge, message, Switch, Tag, Tooltip } from 'ant-design-vue';
 import { changeStatus, changeSpread } from '@/api/social/story';
 import { useMessage } from '@/hooks/web/useMessage';
+import { debounce } from 'lodash-es';
+import { copyrightStoryOriginGet } from '@/api/copyright/story';
 
 export const columns = (platformType) => [
   {
@@ -264,6 +266,29 @@ export const searchFormSchema: FormSchema[] = [
         { label: '是', value: 1 },
         { label: '否', value: 0 },
       ],
+    },
+  },
+  {
+    field: 'source_id',
+    label: '来源',
+    component: 'ApiSelect',
+    componentProps: () => {
+      const searchAdver = reactive({
+        keyword: '',
+      });
+      return {
+        api: copyrightStoryOriginGet,
+        resultField: 'items',
+        labelField: 'name',
+        valueField: 'id',
+        immediate: true,
+        showSearch: true,
+        params: searchAdver,
+        filterOption: false,
+        onSearch: debounce((e) => {
+          searchAdver.keyword = e;
+        }, 500),
+      };
     },
   },
 ];
