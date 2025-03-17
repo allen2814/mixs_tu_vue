@@ -4,6 +4,8 @@ import duration from 'dayjs/plugin/duration';
 import { h } from 'vue';
 import { Badge, Tag } from 'ant-design-vue';
 import { uploadApi, uploadImgApi } from '@/api/sys/upload';
+import { getCoverColor } from '@/api/album/album';
+import { formatRgbString } from '@/utils/color';
 
 dayjs.extend(duration);
 export const columns = (platformType) => [
@@ -122,21 +124,35 @@ export const schemas: FormSchema[] = [
     required: true,
   },
   {
+    field: 'info.cover_color',
+    label: '颜色',
+    slot: 'info_color',
+    required: true,
+    colProps: { span: 12 },
+    helpMessage: '点击选择颜色',
+  },
+  {
     field: 'info.cover',
     label: '封面',
     component: 'ImageUpload',
     colProps: { span: 12 },
-    componentProps: {
-      api: uploadImgApi,
+    componentProps: ({ formActionType }) => ({
+      path: '/album/sound/cover/',
+      direct: true,
       uploadParams: {
         storage_mode: 2,
+      },
+      onChange: async (res) => {
+        const color = await getCoverColor(res);
+        formActionType.setFieldsValue({ 'info.cover_color': formatRgbString(color.rgb) });
       },
       name: 'image',
       maxSize: 5,
       maxNumber: 1,
       multiple: false,
       accept: ['jpg', 'png'],
-    },
+    }),
+    required: true,
   },
   {
     field: 'sound_type',

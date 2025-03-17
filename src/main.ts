@@ -16,6 +16,8 @@ import { router, setupRouter } from '@/router';
 import { setupRouterGuard } from '@/router/guard';
 import { setupStore } from '@/store';
 
+import ColorPicker from 'vue3-colorpicker';
+import 'vue3-colorpicker/style.css';
 import App from './App.vue';
 
 async function bootstrap() {
@@ -24,6 +26,8 @@ async function bootstrap() {
   // Configure store
   // 配置 store
   setupStore(app);
+
+  app.use(ColorPicker);
 
   // Initialize internal system configuration
   // 初始化内部系统配置
