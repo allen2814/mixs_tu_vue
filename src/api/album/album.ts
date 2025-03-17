@@ -61,3 +61,10 @@ export function updateCopyright(id: number, params: any) {
 export function updateAutoClick(id: number, status: number) {
   return defHttp.put<any>({ url: `/album/album/click/${id}`, params: { status } });
 }
+
+export function getCoverColor(url: string) {
+  return defHttp.get({
+    url: '/album/audio/color',
+    params: { url },
+  });
+}

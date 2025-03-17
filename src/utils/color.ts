@@ -149,3 +149,61 @@ function subtractLight(color: string, amount: number) {
   const c = cc < 0 ? 0 : cc;
   return c.toString(16).length > 1 ? c.toString(16) : `0${c.toString(16)}`;
 }
+
+/**
+ * 判断颜色是RGB格式还是HEX格式
+ * 支持的格式:
+ * - HEX: #fff, #ffffff
+ * - RGB: rgb(255,255,255), rgba(255,255,255,0.5)
+ *
+ * @param {string} color 需要判断的颜色字符串
+ * @returns {'rgb' | 'hex' | null} 颜色格式类型，无法识别时返回null
+ */
+export function getColorFormat(color: string): 'rgb' | 'hex' | null {
+  if (!color) return null;
+  // 去除所有空格
+  const trimmedColor = color.trim();
+  // 判断是否为HEX格式
+  if (isHexColor(trimmedColor)) {
+    return 'hex';
+  }
+  // 判断是否为RGB/RGBA格式
+  const rgbRegex = /^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d*(?:\.\d+)?))?\)$/i;
+  if (rgbRegex.test(trimmedColor)) {
+    return 'rgb';
+  }
+  return null;
+}
+
+/**
+ * 将逗号分隔的RGB值字符串转换为标准RGB格式
+ * 例如: "0,255,210" => "rgb(0,255,210)"
+ *
+ * @param {string} rgbString 逗号分隔的RGB值字符串
+ * @returns {string} 标准RGB格式字符串
+ */
+export function formatRgbString(rgbString: string): string {
+  return `rgb(${rgbString})`;
+}
+
+/**
+ * 从RGB格式字符串中提取数字部分
+ * 例如: "rgb(0,255,210)" => "0,255,210"
+ *
+ * @param {string} rgbString RGB格式字符串
+ * @returns {string} 提取出的数字部分，格式无效时返回空字符串
+ */
+export function extractRgbValues(rgbString: string): string {
+  if (!rgbString) return '';
+  // 匹配rgb(x,y,z)或rgba(x,y,z,a)格式
+  const match = rgbString.match(/rgba?\(([^)]+)\)/);
+  // 如果匹配成功，返回括号内的内容
+  if (match && match[1]) {
+    return match[1];
+  }
+  // 如果输入已经是逗号分隔的数字，直接返回
+  if (/^\d+,\d+,\d+$/.test(rgbString)) {
+    return rgbString;
+  }
+  return '';
+}

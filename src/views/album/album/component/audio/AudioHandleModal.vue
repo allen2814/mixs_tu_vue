@@ -27,6 +27,15 @@
           v-model:value="model[field]"
         />
       </template>
+      <template #info_color="{ model, field }">
+        <color-picker
+          v-model:pureColor="model[field]"
+          pickerType="chrome"
+          format="rgb"
+          :debounce="200"
+          @update:pure-color="updatePureColor"
+        />
+      </template>
     </BasicForm>
   </BasicModal>
 </template>
@@ -39,8 +48,10 @@
   import BasicUpload from '@/components/Upload/src/BasicUpload.vue';
   import { uploadApi } from '@/api/sys/upload';
   import { addAudio, audioDuration, counts, updateAudio } from '@/api/album/audio';
+  import { extractRgbValues, formatRgbString } from '@/utils/color';
 
   const rowId = ref(0);
+  const cover_color = ref('');
   const isUpdate = ref(false);
   const path = ref('');
   const albumId = ref(0);
@@ -53,7 +64,6 @@
     albumId.value = album_id;
     path.value = 'audio/' + Math.floor(album_id / 1000) + '/' + album_id;
     await setFieldsValue({ album_id: album_id });
-
     await updateSchema([
       {
         field: 'info.lrc_url',
@@ -77,8 +87,10 @@
         //判断是否为空或者为null,则改为数组类型
         info.lrc_url = info.lrc_url ? [info.lrc_url] : [];
       }
+      const color = formatRgbString(e.record.info.cover_color);
+      cover_color.value = color;
       info.duration = e.record.duration;
-      await setFieldsValue({ ...e.record });
+      await setFieldsValue({ ...e.record, 'info.cover_color': color });
     } else {
       const order = await counts(album_id);
       await setFieldsValue({ sort_order: order.count + 1 });
@@ -97,6 +109,7 @@
       if (values.sound_type == 2) {
         values.info.url = values.info.video_url;
       }
+      values.info.cover_color = extractRgbValues(values.info.cover_color);
       changeOkLoading(true);
       if (unref(isUpdate)) {
         await updateAudio(values);
@@ -116,4 +129,9 @@
     const duration = response.data.data.seconds;
     await setFieldsValue({ 'info.duration': duration });
   }
+
+  const updatePureColor = (newColor) => {
+    setFieldsValue({ 'info.cover_color': newColor });
+    cover_color.value = newColor;
+  };
 </script>
