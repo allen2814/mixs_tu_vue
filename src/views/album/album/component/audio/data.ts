@@ -137,8 +137,7 @@ export const schemas: FormSchema[] = [
     component: 'ImageUpload',
     colProps: { span: 12 },
     componentProps: ({ formActionType }) => ({
-      path: '/album/sound/cover/',
-      direct: true,
+      api: uploadImgApi,
       uploadParams: {
         storage_mode: 2,
       },
