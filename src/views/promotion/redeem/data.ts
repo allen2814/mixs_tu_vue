@@ -174,7 +174,7 @@ export const schemas: FormSchema[] = [
     component: 'InputNumber',
     componentProps: {
       min: 1,
-      max: 365,
+      max: 1200,
     },
     required: true,
   },
