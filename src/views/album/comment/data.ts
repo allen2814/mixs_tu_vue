@@ -160,7 +160,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'user.status',
     title: '禁言',
     width: 80,
-    auth: 'album:comment:user',
+    auth: 'user:user:lock',
     helpMessage: '开启后用户无法发布评论',
     customRender: ({ record }) => {
       if (!Reflect.has(record, 'pendingBan')) {
