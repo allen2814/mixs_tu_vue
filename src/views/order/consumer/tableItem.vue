@@ -23,6 +23,10 @@
           新增：{{ (record?.pay_amount / 100 - record?.month_sum / 100).toFixed(2) || 0 }}
         </div>
       </template>
+      <template #origin="{ record = {} }">
+        <div class="tableRate">IOS：{{ (record?.ios / 100).toFixed(2) ?? 0 }}</div>
+        <div class="tableRate">安卓：{{ (record?.android / 100).toFixed(2) ?? 0 }}</div>
+      </template>
     </BasicTable>
   </div>
 </template>
