@@ -204,6 +204,17 @@ export const searchFormSchema: FormSchema[] = [
     },
   },
   {
+    label: '广告用户',
+    field: 'is_ad',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 2 },
+      ],
+    },
+  },
+  {
     label: '下单时间',
     field: 'pay_time',
     component: 'RangePicker',
