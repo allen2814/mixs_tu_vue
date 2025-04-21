@@ -13,6 +13,13 @@
         <TableAction
           :actions="[
             {
+              color: 'success',
+              label: '记录',
+              onClick: handleRecord.bind(null, record),
+              icon: 'streamline:interface-content-book-page-pages-content-books-book-open',
+              ifShow: String(record.status) === '2',
+            },
+            {
               label: '编辑',
               auth: 'promotion:redeem:update',
               onClick: handleEdit.bind(null, record),
@@ -24,6 +31,7 @@
     </template>
   </BasicTable>
   <Modal @register="registerModal" @success="reload" />
+  <LogModal @register="registerLogModal" />
 </template>
 
 <script setup lang="ts">
@@ -33,6 +41,7 @@
   import { getRedeemList, postRedeemExport } from '@/api/promotion/redeem';
   import { useModal } from '@/components/Modal';
   import Modal from './Modal.vue';
+  import LogModal from './logModal.vue';
 
   const { activeKey } = defineProps({
     activeKey: {
@@ -51,6 +60,13 @@
   const handleEdit = (record: Recordable) => {
     openModal(true, {
       isUpdate: true,
+      record,
+    });
+  };
+
+  const [registerLogModal, { openModal: openLogModal }] = useModal();
+  const handleRecord = (record: Recordable) => {
+    openLogModal(true, {
       record,
     });
   };

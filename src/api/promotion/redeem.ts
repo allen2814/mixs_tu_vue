@@ -25,3 +25,7 @@ export function createRedeem(params = {}) {
 export function editRedeem(id: number, params = {}) {
   return defHttp.put({ url: '/promotion/redeem/update/' + id, params });
 }
+
+export function getRedeemRecord(id: number) {
+  return defHttp.get({ url: `/promotion/redeem/log/${id}` });
+}
