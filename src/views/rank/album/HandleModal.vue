@@ -54,8 +54,8 @@
     resetFields();
     setFieldsValue(record);
     setFieldsValue({
-      max_value: series_type === 2 ? 6 : 5.5,
-      min_value: series_type === 2 ? 3 : 2.5,
+      max_value: series_type === 2 ? 2.5 : 2,
+      min_value: series_type === 2 ? 1.5 : 1,
     });
   });
   const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
