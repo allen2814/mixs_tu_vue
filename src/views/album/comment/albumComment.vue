@@ -14,9 +14,9 @@
           <div class="text-center">
             <div class="flex flex-col items-center">
               <span class="whitespace-pre-wrap">
-                {{ record.album.name }}{{ record.album.series_name }}
+                {{ record.album?.name }}{{ record.album?.series_name }}
               </span>
-              <span class="vipTag" v-if="record.album.is_commercial">
+              <span class="vipTag" v-if="record.album?.is_commercial">
                 <span>{{ record?.album?.is_commercial ? '商剧' : '免费剧' }}</span>
               </span>
             </div>
