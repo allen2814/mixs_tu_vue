@@ -5,7 +5,7 @@
         type="primary"
         @click="handleCreate"
         v-auth="['album:album:save']"
-        v-if="platformType === '1'"
+        v-if="platformType === 'true'"
         >新增</a-button
       >
     </template>
